@@ -18,3 +18,9 @@ data/*.csv
 .vscode/
 .DS_Store
 Thumbs.db
+
+
+# Generated results
+results/*.joblib
+results/*.png
+results/*.csv
