@@ -56,3 +56,16 @@ Formal contracts, preconditions, postconditions, assertions, and invariants
 will be added during the Ada/SPARK implementation.
 
 GNATprove will be used to verify selected security properties.
+
+## Preliminary Security Rules
+
+The Ada/SPARK security layer will enforce the following deterministic rules:
+
+1. Reject malformed or invalid commands.
+2. Reject commands from unauthorized sources.
+3. Reject replayed commands based on sequence numbers.
+4. Reject invalid temperature requests.
+5. Reject unauthorized system-state transitions.
+6. Validate the ML assessment before using it.
+7. Never allow the ML result to override deterministic security rules.
+8. Return a final ACCEPT or REJECT decision with a reason.
