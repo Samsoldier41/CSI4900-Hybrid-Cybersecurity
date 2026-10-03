@@ -25,12 +25,12 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 RESULTS_DIR = ROOT_DIR / "results"
 
-DATASET_FILE = DATA_DIR / "development_ml_dataset.csv"
+DATASET_FILE = DATA_DIR / "ml_dataset_full.csv"
 
 RESULTS_DIR.mkdir(exist_ok=True)
 
 
-print("Loading development ML dataset...")
+print("Loading full ML dataset...")
 
 df = pd.read_csv(DATASET_FILE)
 

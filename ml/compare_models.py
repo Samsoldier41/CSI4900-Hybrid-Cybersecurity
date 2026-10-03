@@ -19,7 +19,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DATA_FILE = ROOT_DIR / "data" / "development_ml_dataset.csv"
+DATA_FILE = ROOT_DIR / "data" / "ml_dataset_full.csv"
 RESULTS_DIR = ROOT_DIR / "results"
 
 RESULTS_DIR.mkdir(exist_ok=True)
