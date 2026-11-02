@@ -1,0 +1,13 @@
+name = "spark_security"
+description = "SPARK security command validation"
+version = "0.1.0-dev"
+
+authors = ["Ibrahim"]
+maintainers = ["Ibrahim <ibadiane687@gmail.com>"]
+maintainers-logins = ["Ibrahim-44"]
+licenses = "MIT"
+website = ""
+tags = ["spark", "security", "ada", "validation", "cybersecurity"]
+
+[[depends-on]]
+gnatprove = "^16.1.0"
