@@ -1,0 +1,7 @@
+/obj/
+/lib/
+/alire/
+/config/
+/share/
+*.o
+*.ali

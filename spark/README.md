@@ -69,3 +69,29 @@ The Ada/SPARK security layer will enforce the following deterministic rules:
 6. Validate the ML assessment before using it.
 7. Never allow the ML result to override deterministic security rules.
 8. Return a final ACCEPT or REJECT decision with a reason.
+
+## Implementation Status
+
+The deterministic rules and ML validation are implemented in
+`src/security.ads` and `src/security.adb`. `Validate_Command` returns a
+`Validation_Result` (`Decision`, `Reason`); the decision is `ALLOW` or
+`REJECT` because `accept` is an Ada reserved word.
+
+The ML assessment is only consulted after rules 1-5 pass. A malformed
+assessment is rejected (fail-safe), and a `SUSPICIOUS` classification
+rejects the command.
+
+The postcondition of `Validate_Command` states, and GNATprove proves, that:
+
+- a command failing any deterministic rule is always rejected, with a
+  deterministic reason, whatever the ML result (rule 7);
+- a command is allowed exactly when all rules pass and the valid ML
+  assessment is `NORMAL`;
+- the reason is `VALID_COMMAND` exactly when the decision is `ALLOW`.
+
+### Build and prove
+
+```bash
+alr build
+alr exec -- gnatprove -P spark_security.gpr --level=2
+```
