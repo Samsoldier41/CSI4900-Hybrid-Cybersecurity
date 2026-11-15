@@ -1,0 +1,54 @@
+=========================
+Summary of SPARK analysis
+=========================
+
+--------------------------------------------------------------------------------------------------
+SPARK Analysis results        Total        Flow                     Provers   Justified   Unproved
+--------------------------------------------------------------------------------------------------
+Data Dependencies                 .           .                           .           .          .
+Flow Dependencies                 .           .                           .           .          .
+Initialization                    1           1                           .           .          .
+Non-Aliasing                      .           .                           .           .          .
+Run-time Checks                   2           .                    2 (CVC5)           .          .
+Assertions                        .           .                           .           .          .
+Functional Contracts              2           .    2 (CVC5 91%, Trivial 9%)           .          .
+LSP Verification                  .           .                           .           .          .
+Termination                      11          11                           .           .          .
+Concurrency                       .           .                           .           .          .
+--------------------------------------------------------------------------------------------------
+Total                            16    12 (75%)                     4 (25%)           .          .
+
+
+max steps used for successful proof: 2
+
+============================
+Most difficult proved checks
+============================
+
+No check found with max time greater than 1 second
+
+========================
+Detailed analysis report
+========================
+
+Analyzed 5 units
+in unit command_codec, 0 subprograms and packages out of 0 analyzed
+in unit json_lite, 0 subprograms and packages out of 0 analyzed
+in unit security, 9 subprograms and packages out of 9 analyzed
+  Security at security.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Security.Deterministic_Rules_Pass at security.ads:102 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Security.Is_Authorized at security.ads:79 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Security.Is_Fresh at security.ads:83 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Security.ML_Allows at security.ads:122 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Security.ML_Assessment_Valid at security.ads:111 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Security.Valid_Temperature at security.ads:88 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Security.Valid_Transition at security.ads:95 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Security.Validate_Command at security.ads:128 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+in unit security-controller, 5 subprograms and packages out of 5 analyzed
+  Security.Controller at security-controller.ads:5 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Security.Controller.Consistent at security-controller.ads:21 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Security.Controller.Effective at security-controller.ads:36 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Security.Controller.Next_State at security-controller.ads:25 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Security.Controller.Process at security-controller.ads:43 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)
+in unit spark_security_main, 0 subprograms and packages out of 1 analyzed
+  Spark_Security_Main at spark_security_main.adb:16 skipped; SPARK_Mode => Off

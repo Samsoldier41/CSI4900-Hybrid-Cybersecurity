@@ -1,21 +1,15 @@
 with "config/spark_security_config.gpr";
 project Spark_Security is
 
-   for Library_Name use "Spark_Security";
-   for Library_Version use Project'Library_Name & ".so." & Spark_Security_Config.Crate_Version;
-
    for Source_Dirs use ("src/", "config/");
    for Object_Dir use "obj/" & Spark_Security_Config.Build_Profile;
    for Create_Missing_Dirs use "True";
-   for Library_Dir use "lib";
-
-   type Library_Type_Type is ("relocatable", "static", "static-pic");
-   Library_Type : Library_Type_Type :=
-     external ("SPARK_SECURITY_LIBRARY_TYPE", external ("LIBRARY_TYPE", "static"));
-   for Library_Kind use Library_Type;
+   for Exec_Dir use "bin";
+   for Main use ("spark_security_main.adb");
 
    package Compiler is
-      for Default_Switches ("Ada") use Spark_Security_Config.Ada_Compiler_Switches;
+      for Default_Switches ("Ada") use
+        Spark_Security_Config.Ada_Compiler_Switches & ("-gnat2022");
    end Compiler;
 
    package Binder is
