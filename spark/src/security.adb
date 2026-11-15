@@ -11,7 +11,7 @@ is
       end if;
 
       --  Reject unauthorized commands
-      if not Data.Authorized then
+      if not Is_Authorized (Data) then
          return (REJECT, UNAUTHORIZED_SOURCE);
       end if;
 
@@ -31,7 +31,11 @@ is
       end if;
 
       --  The ML assessment is only consulted once the deterministic rules
-      --  pass; a malformed assessment is treated as untrusted (fail-safe)
+      --  pass. Without an assessment the deterministic decision stands.
+      if Data.ML.Status = ML_UNAVAILABLE then
+         return (ALLOW, VALID_COMMAND);
+      end if;
+
       if not ML_Assessment_Valid (Data.ML) then
          return (REJECT, INVALID_ML_ASSESSMENT);
       end if;

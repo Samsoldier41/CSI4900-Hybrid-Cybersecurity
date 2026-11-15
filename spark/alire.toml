@@ -8,6 +8,7 @@ maintainers-logins = ["Ibrahim-44"]
 licenses = "MIT"
 website = ""
 tags = ["spark", "security", "ada", "validation", "cybersecurity"]
+executables = ["spark_security_main"]
 
 [[depends-on]]
 gnatprove = "^16.1.0"

@@ -8,90 +8,72 @@ of the hybrid cybersecurity architecture.
 The machine-learning component provides an advisory security assessment,
 but the Ada/SPARK layer makes the final ACCEPT or REJECT decision.
 
-## Responsibilities
+The rules, proved properties, assumptions and limitations are described in
+[VERIFICATION.md](VERIFICATION.md).
 
-The security layer will:
+## Build and prove
 
-- Validate command structure and parameters.
-- Verify source authorization.
-- Detect and reject replayed commands using sequence numbers.
-- Enforce permitted system-state transitions.
-- Validate ML outputs before using them.
-- Prevent ML output from overriding deterministic security rules.
-- Make the final security-critical ACCEPT or REJECT decision.
-
-## Planned Inputs
-
-The Ada/SPARK security layer will receive command information including:
-
-- `command`
-- `requested_temperature`
-- `source`
-- `sequence_number`
-- `system_state`
-- `previous_state`
-- `authorized`
-- `message_valid`
-
-The ML component provides the following advisory information:
-
-- `classification`
-- `threat_score`
-- `confidence`
-- `model`
-
-The exact serialization and communication mechanism between Python and
-Ada/SPARK will be finalized during integration.
-
-## Planned Output
-
-The Ada/SPARK security layer will produce:
-
-- `decision`: ACCEPT or REJECT
-- `reason`: reason for the security decision
-
-## Formal Verification
-
-Formal contracts, preconditions, postconditions, assertions, and invariants
-will be added during the Ada/SPARK implementation.
-
-GNATprove will be used to verify selected security properties.
-
-## Preliminary Security Rules
-
-The Ada/SPARK security layer will enforce the following deterministic rules:
-
-1. Reject malformed or invalid commands.
-2. Reject commands from unauthorized sources.
-3. Reject replayed commands based on sequence numbers.
-4. Reject invalid temperature requests.
-5. Reject unauthorized system-state transitions.
-6. Validate the ML assessment before using it.
-7. Never allow the ML result to override deterministic security rules.
-8. Return a final ACCEPT or REJECT decision with a reason.
-
-## Implementation Status
-
-The deterministic rules and ML validation are implemented in
-`src/security.ads` and `src/security.adb`. `Validate_Command` returns a
-`Validation_Result` (`Decision`, `Reason`); the decision is `ALLOW` or
-`REJECT` because `accept` is an Ada reserved word.
-
-The ML assessment is only consulted after rules 1-5 pass. A malformed
-assessment is rejected (fail-safe), and a `SUSPICIOUS` classification
-rejects the command.
-
-The postcondition of `Validate_Command` states, and GNATprove proves, that:
-
-- a command failing any deterministic rule is always rejected, with a
-  deterministic reason, whatever the ML result (rule 7);
-- a command is allowed exactly when all rules pass and the valid ML
-  assessment is `NORMAL`;
-- the reason is `VALID_COMMAND` exactly when the decision is `ALLOW`.
-
-### Build and prove
+Requires [Alire](https://alire.ada.dev). From this directory:
 
 ```bash
 alr build
+```
+
+```bash
 alr exec -- gnatprove -P spark_security.gpr --level=2
+```
+
+The executable is written to `bin/spark_security_main`.
+
+## Protocol
+
+The program reads one JSON object per line on standard input and writes one
+JSON object per line on standard output. Requests use the format produced
+by `integration/spark_adapter.py` (`build_spark_request`):
+
+```json
+{"Command": "SET_TEMPERATURE", "Authorized": true, "Message_Valid": true,
+ "Sequence_Number": 6, "Previous_Sequence": 5,
+ "Requested_Temperature": 22.5, "Current_State": "RUNNING",
+ "Classification": "NORMAL", "Threat_Score": 0.12, "Confidence": 0.88}
+```
+
+| Field | Required | Notes |
+|-------|----------|-------|
+| `Command` | yes | `STATUS`, `SET_TEMPERATURE`, `START`, `STOP` |
+| `Authorized`, `Message_Valid` | yes | `true`/`false` or `1`/`0` |
+| `Sequence_Number` | yes | non-negative integer |
+| `Previous_Sequence`, `Current_State` | stateless mode only | ignored with `--stateful` |
+| `Requested_Temperature` | for `SET_TEMPERATURE` | °C, at most one decimal |
+| `Source` | no | must be `authorized_user` when present |
+| `Classification`, `Threat_Score`, `Confidence` | no | omit all three when the ML is unavailable |
+
+Response:
+
+```json
+{"decision": "ALLOW", "reason": "VALID_COMMAND", "ml_status": "ML_AVAILABLE"}
+```
+
+`decision` is `ALLOW` or `REJECT` (`accept` is an Ada reserved word;
+`normalize_spark_response` maps it to `ACCEPT`). A request that cannot be
+decoded is still rejected by SPARK, with reason `INVALID_MESSAGE` and an
+`error` field.
+
+### Modes
+
+- `bin/spark_security_main` (stateless): each request is evaluated on its
+  own, using the `Previous_Sequence` and `Current_State` it carries. Use it
+  to evaluate dataset rows.
+- `bin/spark_security_main --stateful`: SPARK keeps the last sequence
+  number, the system state and the safe state between requests. Responses
+  also contain `state`, `last_sequence`, `safe_mode` and
+  `recent_rejections`. Use it for live simulation.
+
+### From Python
+
+```python
+from integration.spark_process import SparkSecurityLayer
+
+with SparkSecurityLayer(stateful=True) as spark:
+    result = spark.decide(request)   # {"decision": "ACCEPT", "accepted": True, ...}
 ```
