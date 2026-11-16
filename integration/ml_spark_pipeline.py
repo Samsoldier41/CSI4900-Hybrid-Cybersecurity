@@ -1,16 +1,17 @@
+
 import json
 
 from ml.detector import MLThreatDetector
 from integration.spark_adapter import build_spark_request
+from integration.spark_process import SparkSecurityLayer
 
 
 class MLSparkPipeline:
     """
-    Connects the Random Forest threat detector
-    to the Python-SPARK adapter.
+    Connects the Random Forest threat detector to Ada/SPARK.
 
     The ML model provides an advisory assessment.
-    Ada/SPARK will make the final security decision.
+    Ada/SPARK makes the final security decision.
     """
 
     def __init__(self):
@@ -18,8 +19,8 @@ class MLSparkPipeline:
 
     def analyze_command(self, command_data, previous_sequence):
         """
-        Analyze a simulator command using the trained
-        Random Forest model and prepare a SPARK request.
+        Run the Random Forest model and prepare a SPARK request.
+        This method does not execute SPARK.
         """
 
         # Step 1: Run the real ML model
@@ -47,6 +48,39 @@ class MLSparkPipeline:
         return {
             "ml_assessment": ml_assessment,
             "spark_request": spark_request,
+        }
+
+    def execute_command(self, command_data, previous_sequence, spark=None):
+        """
+        Run the full hybrid security pipeline:
+
+        Random Forest -> SPARK adapter -> Ada/SPARK -> final decision.
+
+        An existing SparkSecurityLayer can be supplied for repeated
+        commands, including stateful simulation.
+        """
+
+        analysis = self.analyze_command(
+            command_data,
+            previous_sequence
+        )
+
+        if spark is None:
+            with SparkSecurityLayer() as layer:
+                spark_decision = layer.decide(
+                    analysis["spark_request"]
+                )
+        else:
+            spark_decision = spark.decide(
+                analysis["spark_request"]
+            )
+
+        return {
+            "ml_assessment": analysis["ml_assessment"],
+            "spark_request": analysis["spark_request"],
+            "spark_decision": spark_decision,
+            "final_decision": spark_decision["decision"],
+            "accepted": spark_decision["accepted"],
         }
 
 
@@ -87,14 +121,14 @@ if __name__ == "__main__":
     }
 
     print("NORMAL COMMAND:")
-    normal_result = pipeline.analyze_command(
+    normal_result = pipeline.execute_command(
         normal_command,
         previous_sequence=499
     )
     print(json.dumps(normal_result, indent=4))
 
     print("\nSUSPICIOUS COMMAND:")
-    suspicious_result = pipeline.analyze_command(
+    suspicious_result = pipeline.execute_command(
         suspicious_command,
         previous_sequence=500
     )

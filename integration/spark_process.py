@@ -6,7 +6,7 @@ from integration.spark_adapter import normalize_spark_response
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
-SPARK_BINARY = ROOT_DIR / "spark" / "bin" / "spark_security_main"
+SPARK_BINARY = ROOT_DIR / "spark" / "bin" / "spark_security_main.exe"
 
 
 class SparkSecurityLayer:
