@@ -2,24 +2,24 @@
 Summary of SPARK analysis
 =========================
 
---------------------------------------------------------------------------------------------------
-SPARK Analysis results        Total        Flow                     Provers   Justified   Unproved
---------------------------------------------------------------------------------------------------
-Data Dependencies                 .           .                           .           .          .
-Flow Dependencies                 .           .                           .           .          .
-Initialization                    1           1                           .           .          .
-Non-Aliasing                      .           .                           .           .          .
-Run-time Checks                   2           .                    2 (CVC5)           .          .
-Assertions                        .           .                           .           .          .
-Functional Contracts              2           .    2 (CVC5 91%, Trivial 9%)           .          .
-LSP Verification                  .           .                           .           .          .
-Termination                      11          11                           .           .          .
-Concurrency                       .           .                           .           .          .
---------------------------------------------------------------------------------------------------
-Total                            16    12 (75%)                     4 (25%)           .          .
+---------------------------------------------------------------------------------------------------
+SPARK Analysis results        Total        Flow                      Provers   Justified   Unproved
+---------------------------------------------------------------------------------------------------
+Data Dependencies                 .           .                            .           .          .
+Flow Dependencies                 .           .                            .           .          .
+Initialization                    1           1                            .           .          .
+Non-Aliasing                      .           .                            .           .          .
+Run-time Checks                   2           .                     2 (CVC5)           .          .
+Assertions                        .           .                            .           .          .
+Functional Contracts              2           .    2 (CVC5 89%, Trivial 11%)           .          .
+LSP Verification                  .           .                            .           .          .
+Termination                      11          11                            .           .          .
+Concurrency                       .           .                            .           .          .
+---------------------------------------------------------------------------------------------------
+Total                            16    12 (75%)                      4 (25%)           .          .
 
 
-max steps used for successful proof: 2
+max steps used for successful proof: 16
 
 ============================
 Most difficult proved checks

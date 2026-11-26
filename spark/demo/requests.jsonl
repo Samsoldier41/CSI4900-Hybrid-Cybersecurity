@@ -1,0 +1,11 @@
+{"Command": "START", "Authorized": true, "Message_Valid": true, "Sequence_Number": 1, "Source": "authorized_user", "Classification": "NORMAL", "Threat_Score": 0.1, "Confidence": 0.9}
+{"Command": "SET_TEMPERATURE", "Authorized": true, "Message_Valid": true, "Sequence_Number": 2, "Requested_Temperature": 24.5, "Classification": "NORMAL", "Threat_Score": 0.1, "Confidence": 0.9}
+{"Command": "STATUS", "Authorized": true, "Message_Valid": true, "Sequence_Number": 2, "Classification": "NORMAL", "Threat_Score": 0.0, "Confidence": 1.0}
+{"Command": "STOP", "Authorized": false, "Message_Valid": true, "Sequence_Number": 3, "Source": "unauthorized_user", "Classification": "NORMAL", "Threat_Score": 0.2, "Confidence": 0.8}
+{"Command": "SET_TEMPERATURE", "Authorized": true, "Message_Valid": true, "Sequence_Number": 4, "Requested_Temperature": 80, "Classification": "NORMAL", "Threat_Score": 0.1, "Confidence": 0.9}
+{"Command": "START", "Authorized": true, "Message_Valid": true, "Sequence_Number": 5, "Classification": "NORMAL", "Threat_Score": 0.1, "Confidence": 0.9}
+{"Command": "STATUS", "Authorized": true, "Message_Valid": true, "Sequence_Number": 6, "Classification": "NORMAL", "Threat_Score": 7.0, "Confidence": 0.9}
+{"Command": "STATUS", "Authorized": true, "Message_Valid": true, "Sequence_Number": 7}
+not even json
+{"Command": "STATUS", "Authorized": true, "Message_Valid": true, "Sequence_Number": 8}
+{"Command": "STOP", "Authorized": true, "Message_Valid": true, "Sequence_Number": 9}
