@@ -1,5 +1,7 @@
+import json
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
@@ -28,7 +30,7 @@ def make_request(data, ml):
 class LiveSystem:
     # sim -> ML -> SPARK -> run only if ACCEPT
 
-    def __init__(self, use_ml=True, use_spark=True, detector=None):
+    def __init__(self, use_ml=True, use_spark=True, detector=None, log_file=None):
         self.sim = TemperatureControlSystem()
         self.use_ml=use_ml
         self.use_spark = use_spark
@@ -48,6 +50,13 @@ class LiveSystem:
         self.prev_state = "STOPPED"
         self.recent = []     # 1 = bad cmd
         self.log = []
+        self.spark_down = False
+
+        # security log file, one json line per command
+        self.log_file = log_file
+        if log_file :
+            Path(log_file).parent.mkdir(parents=True, exist_ok=True)
+            open(log_file, "w").close()     # fresh file each run
 
 
     def handle(self, command, source="authorized_user", value=None, seq=None, gap=3.0, valid=1):
@@ -90,10 +99,20 @@ class LiveSystem:
         if self.use_spark:
             req = make_request(data, ml)   # stateful spark keeps seq + state
             t2 = time.perf_counter()
-            res = self.spark.decide(req)
+            try:
+                if self.spark_down:
+                    raise RuntimeError("spark is down")
+                res = self.spark.decide(req)
+                accepted = res["accepted"]
+                reason = res["reason"]
+            except Exception:
+                # no spark = no decision, so reject all (fail closed)
+                self.spark_down = True
+                res = {}
+                accepted = False
+                reason = "SPARK_UNAVAILABLE"
+                self.sim.system_state = "STOPPED"
             spark_ms = (time.perf_counter() - t2) * 1000
-            accepted = res["accepted"]
-            reason = res["reason"]
         else:
             # ML only, no rules at all
             accepted = ml["classification"] == "normal"
@@ -127,11 +146,18 @@ class LiveSystem:
             "executed": executed,
             "state_after": self.sim.system_state,
             "safe_mode": bool(res.get("safe_mode", False)),
+            "spark_down": self.spark_down,
             "ml_ms": ml_ms,
             "spark_ms": spark_ms,
             "total_ms": (time.perf_counter() - t0) * 1000,
         }
         self.log.append(rec)
+
+        if self.log_file :
+            line = dict(rec, time=datetime.now().isoformat())
+            with open(self.log_file, "a") as f:
+                f.write(json.dumps(line) + "\n")
+
         return rec
 
 
@@ -147,7 +173,10 @@ class LiveSystem:
 
     def close(self):
         if self.spark:
-            self.spark.close()
+            try:
+                self.spark.close()
+            except Exception:
+                pass    # process already dead
 
     def __enter__(self):
         return self
@@ -164,7 +193,9 @@ if __name__ == "__main__":
     print("live sim - normal then attacks")
     print("-" * 95)
 
-    with LiveSystem() as s:
+    log_path = Path(__file__).resolve().parent.parent / "results" / "security_log.jsonl"
+
+    with LiveSystem(log_file=log_path) as s:
         show(s.handle("START", gap=2.0))
         show(s.handle("STATUS", gap=3.1))
         show(s.handle("SET_TEMPERATURE", value=24.5, gap=2.2))
@@ -180,3 +211,4 @@ if __name__ == "__main__":
         show(s.handle("SET_TEMPERATURE", value=80.0, gap=3.0))
         print("-" * 95)
         print("final state:", s.sim.system_state, "| target:", s.sim.target_temperature)
+        print("log saved to:", log_path)

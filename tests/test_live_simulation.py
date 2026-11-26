@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from integration.live_simulation import LiveSystem, make_request
@@ -110,3 +112,38 @@ def test_request_with_ml_is_uppercase():
 
     assert req["Classification"] == "NORMAL"
     assert req["Requested_Temperature"] == 22.5
+
+
+def test_spark_crash_rejects_everything(system):
+    system.handle("START", gap=2.0)
+
+    system.spark.process.kill()      # spark dies
+    system.spark.process.wait()
+
+    r1 = system.handle("STATUS", gap=3.0)
+    r2 = system.handle("SET_TEMPERATURE", value=23.0, gap=3.0)
+
+    assert r1["decision"] == "REJECT"
+    assert r1["reason"] == "SPARK_UNAVAILABLE"
+    assert r2["decision"] == "REJECT"
+    assert r2["executed"] is False
+    assert system.sim.system_state == "STOPPED"
+    assert system.sim.target_temperature == 22.0
+
+
+def test_security_log_file_written(tmp_path):
+    path = tmp_path / "logs" / "log.jsonl"
+
+    with LiveSystem(detector=FakeML(), log_file=path) as s:
+        s.handle("START", gap=2.0)
+        s.handle("STOP", source="unauthorized_user", gap=2.5)
+
+    lines = path.read_text().splitlines()
+    first = json.loads(lines[0])
+    second = json.loads(lines[1])
+
+    assert len(lines) == 2
+    assert first["decision"] == "ACCEPT"
+    assert second["decision"] == "REJECT"
+    assert second["reason"] == "UNAUTHORIZED_SOURCE"
+    assert "time" in second
