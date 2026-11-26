@@ -1,0 +1,13 @@
+Original code: all checks proved
+[1] Replay check removed: detected
+      high: postcondition might fail, cannot prove Validate_Command'Result.Decision = REJECT
+[2] Temperature upper bound off by one degree: detected
+      high: postcondition might fail, cannot prove Data.Requested_Temperature in 160 .. 300
+[3] Confident ML allowed to override the rules: detected
+      high: postcondition might fail, cannot prove Validate_Command'Result.Decision = REJECT
+[4] Accepted sequence number not recorded: detected
+      medium: postcondition might fail, cannot prove C.Last_Sequence = Data.Sequence_Number
+[5] Safe state entered without stopping the process: detected
+      medium: postcondition might fail, cannot prove Consistent (C)
+
+5/5 injected security bugs detected by GNATprove

@@ -231,6 +231,18 @@ The ML component does not make the final security decision.
 
 Its output is intended to be passed to the Ada/SPARK security layer, which applies deterministic security rules and makes the final accept/reject decision.
 
+## Ada/SPARK Security Layer
+
+Requires [Alire](https://alire.ada.dev). Build the decision program and run the proofs:
+
+```bash
+cd spark
+alr build
+alr exec -- gnatprove -P spark_security.gpr --level=2
+```
+
+The program is written to `spark/bin/` and used from Python through `integration/spark_process.py`. See [spark/README.md](spark/README.md) for the protocol, [spark/VERIFICATION.md](spark/VERIFICATION.md) for the proved properties, and [spark/demo/README.md](spark/demo/README.md) for the demonstrations.
+
 ## Current Development Results
 
 Using the temporary synthetic development dataset:

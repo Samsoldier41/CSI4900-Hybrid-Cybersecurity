@@ -58,7 +58,7 @@ for every possible input. Mapping to section 6 of the session plan:
 
 | Plan property | Where it is proved |
 |---------------|--------------------|
-| 1. Out-of-range temperatures are never accepted | `Validate_Command` Post: `ALLOW` ⇔ `Deterministic_Rules_Pass` ∧ `ML_Allows`; `Valid_Temperature` is part of the rules |
+| 1. Out-of-range temperatures are never accepted | `Validate_Command` Post: `ALLOW` ⇔ `Deterministic_Rules_Pass` ∧ `ML_Allows`; `Valid_Temperature` is part of the rules. Also restated with literal bounds (160 .. 300 tenths) so that a wrong `Min/Max_Temperature` constant is caught (section 9) |
 | 2. Invalid or malformed commands are rejected | Same Post (`Message_Valid`); the codec maps every decoding failure to `Message_Valid = False` |
 | 3. Replayed sequence numbers are rejected | `Validate_Command` Post (`Is_Fresh`); `Process` Post: an accepted number is strictly greater than `Last_Sequence`, becomes the new `Last_Sequence`, and `Last_Sequence` never decreases |
 | 4. Unauthorized sources are rejected | `Validate_Command` Post (`Is_Authorized`) |
@@ -133,3 +133,27 @@ state.
 ```bash
 python -m pytest tests/test_spark_process.py
 ```
+
+## 9. Are the proofs meaningful? Mutation check
+
+A proof only shows that the code matches its contracts. To check that the
+contracts are strong enough, `demo/mutation_check.py` injects five security
+bugs into a copy of the sources and runs GNATprove on each:
+
+| # | Injected bug | Result |
+|---|--------------|--------|
+| 1 | Replay check removed | Detected (`Validate_Command` Post) |
+| 2 | Upper temperature bound moved to 31.0 °C | Detected (literal-bound Post) |
+| 3 | A confident "normal" ML result bypasses the rules | Detected (`Validate_Command` Post) |
+| 4 | Accepted sequence number not recorded | Detected (`Process` Post) |
+| 5 | Safe state does not stop the process | Detected (`Consistent`) |
+
+Result: 5/5 detected ([`proof/mutation_check.txt`](proof/mutation_check.txt)).
+
+Bug 2 was **not** detected by the first version of the contracts: the
+`Max_Temperature` constant was used both by the code and by the
+specification, so changing it changed both and the proof still held. This is
+the main lesson of the verification work: GNATprove proves the code against
+the specification, not the specification against the requirements. The
+requirement was therefore restated with literal bounds, independent of the
+constants used by the code.

@@ -145,6 +145,14 @@ is
            (Validate_Command'Result.Reason = VALID_COMMAND)
 
        --  Validate_Command never reports safe mode; only the controller does
-       and then Validate_Command'Result.Reason /= SAFE_MODE_ACTIVE;
+       and then Validate_Command'Result.Reason /= SAFE_MODE_ACTIVE
+
+       --  Plan requirement 1, restated with literal bounds so that a wrong
+       --  Min/Max_Temperature constant cannot weaken it: no temperature
+       --  outside 16.0 .. 30.0 degrees is ever accepted
+       and then
+         (if Validate_Command'Result.Decision = ALLOW
+             and then Data.Command = SET_TEMPERATURE
+          then Data.Requested_Temperature in 160 .. 300);
 
 end Security;
