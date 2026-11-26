@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -6,7 +7,10 @@ from integration.spark_adapter import normalize_spark_response
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
-SPARK_BINARY = ROOT_DIR / "spark" / "bin" / "spark_security_main.exe"
+# gprbuild adds .exe on Windows only
+SPARK_BINARY = ROOT_DIR / "spark" / "bin" / (
+    "spark_security_main.exe" if os.name == "nt" else "spark_security_main"
+)
 
 
 class SparkSecurityLayer:
