@@ -30,15 +30,10 @@ df = pd.read_csv(DATA_FILE)
 
 features = [
     "time_since_previous_command",
-    "sequence_number",
     "source",
     "command",
     "previous_command",
     "requested_temperature",
-    "current_temperature",
-    "target_temperature",
-    "previous_state",
-    "system_state",
     "authorized",
     "message_valid",
     "recent_rejections"
@@ -47,10 +42,7 @@ features = [
 
 numeric_features = [
     "time_since_previous_command",
-    "sequence_number",
     "requested_temperature",
-    "current_temperature",
-    "target_temperature",
     "authorized",
     "message_valid",
     "recent_rejections"
@@ -61,8 +53,6 @@ categorical_features = [
     "source",
     "command",
     "previous_command",
-    "previous_state",
-    "system_state"
 ]
 
 
