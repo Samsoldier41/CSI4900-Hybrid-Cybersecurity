@@ -96,8 +96,12 @@ All scenarios in a single terminal (normal operation, attacks, flooding, ML fail
 python distributed/run_demo.py
 ```
 
+Real GNATprove and pytest output in two terminals: `bash distributed/launch_terminals.sh --checks`.
+
 Stop every machine: `bash distributed/stop_all.sh`. Every command is written to
 `results/distributed/security_log.jsonl` (source, ML advice, decision, reason, latency).
+The complete logs of the two terminal runs shown in the presentation are kept in
+`results/terminal_runs/` (`scenario_auto`, `scenario_inondation`).
 
 ## Ada/SPARK Security Layer
 
