@@ -1,0 +1,51 @@
+Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: flow analysis and proof ...
+ info: implicit aspect Always_Terminates on "Is_Authorized" has been proved, subprogram will terminate
+--> security.ads:79:13
+
+ info: implicit aspect Always_Terminates on "Is_Fresh" has been proved, subprogram will terminate
+--> security.ads:83:13
+
+ info: implicit aspect Always_Terminates on "Valid_Temperature" has been proved, subprogram will terminate
+--> security.ads:88:13
+
+ info: implicit aspect Always_Terminates on "Valid_Transition" has been proved, subprogram will terminate
+--> security.ads:95:13
+
+ info: implicit aspect Always_Terminates on "Deterministic_Rules_Pass" has been proved, subprogram will terminate
+--> security.ads:102:13
+
+ info: implicit aspect Always_Terminates on "ML_Assessment_Valid" has been proved, subprogram will terminate
+--> security.ads:111:13
+
+ info: implicit aspect Always_Terminates on "ML_Allows" has been proved, subprogram will terminate
+--> security.ads:122:13
+
+ info: implicit aspect Always_Terminates on "Validate_Command" has been proved, subprogram will terminate
+--> security.ads:128:13
+
+ info: postcondition proved
+--> security.ads:133:08
+ info: range check proved
+--> security-controller.adb:23:56
+
+ info: range check proved
+--> security-controller.adb:32:56
+
+ info: implicit aspect Always_Terminates on "Consistent" has been proved, subprogram will terminate
+--> security-controller.ads:21:13
+
+ info: implicit aspect Always_Terminates on "Next_State" has been proved, subprogram will terminate
+--> security-controller.ads:25:13
+
+ info: implicit aspect Always_Terminates on "Effective" has been proved, subprogram will terminate
+--> security-controller.ads:36:13
+
+ info: initialization of "Result" proved
+--> security-controller.ads:46:07
+
+ info: postcondition proved
+--> security-controller.ads:50:08
+Success: all checks proved (16 checks).
+Summary logged in /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/spark/obj/development/gnatprove/gnatprove.out

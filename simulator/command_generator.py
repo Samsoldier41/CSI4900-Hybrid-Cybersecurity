@@ -63,6 +63,8 @@ class NormalCommandGenerator:
 
 if __name__ == "__main__":
 
+    random.seed(42)   # fixed seed: same dataset on every run
+
     system = TemperatureControlSystem()
 
     generator = NormalCommandGenerator(system)

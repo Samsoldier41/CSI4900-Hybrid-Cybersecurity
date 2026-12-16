@@ -1,0 +1,12 @@
+Training Random Forest for attack-type evaluation...
+
+======================================================================
+ATTACK-TYPE DETECTION RESULTS
+======================================================================
+Traffic Type  Samples  Correctly Classified  Detection Rate
+      normal      200                   183           0.915
+      replay        8                     0           0.000
+unauthorized       11                    11           1.000
+    flooding       41                    41           1.000
+
+Results saved to: /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/results/attack_type_detection.csv

@@ -1,0 +1,25 @@
+Training Random Forest...
+Training complete.
+
+======================================================================
+TOP 15 RANDOM FOREST FEATURES
+======================================================================
+                                      Feature  Importance
+         numeric__time_since_previous_command    0.548859
+                  categorical__command_STATUS    0.083946
+         categorical__previous_command_STATUS    0.081828
+        categorical__source_unauthorized_user    0.057656
+                   numeric__recent_rejections    0.048289
+          categorical__source_authorized_user    0.048052
+                          numeric__authorized    0.038800
+categorical__previous_command_SET_TEMPERATURE    0.037187
+         categorical__command_SET_TEMPERATURE    0.023470
+               numeric__requested_temperature    0.007866
+          categorical__previous_command_START    0.007370
+                   categorical__command_START    0.005514
+                    categorical__command_STOP    0.005341
+           categorical__previous_command_STOP    0.004248
+           categorical__previous_command_NONE    0.001574
+
+Feature importance CSV saved to: /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/results/random_forest_feature_importance.csv
+Feature importance graph saved to: /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/results/random_forest_feature_importance.png

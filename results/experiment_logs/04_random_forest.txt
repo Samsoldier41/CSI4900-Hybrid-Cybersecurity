@@ -1,0 +1,36 @@
+Loading full ML dataset...
+Records loaded: 1300
+
+Training records: 1040
+Testing records: 260
+
+Training Random Forest...
+Training complete.
+
+=======================================================
+RANDOM FOREST RESULTS
+=======================================================
+Accuracy:            0.9038
+Precision:           0.7536
+Recall:              0.8667
+F1-score:            0.8062
+False Positive Rate: 0.0850
+False Negative Rate: 0.1333
+
+Confusion Matrix:
+[[183  17]
+ [  8  52]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      Normal       0.96      0.92      0.94       200
+      Attack       0.75      0.87      0.81        60
+
+    accuracy                           0.90       260
+   macro avg       0.86      0.89      0.87       260
+weighted avg       0.91      0.90      0.91       260
+
+
+Confusion matrix saved to: /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/results/random_forest_confusion_matrix.png
+Model saved to: /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/results/random_forest_model.joblib

@@ -1,0 +1,13 @@
+
+Training Random Forest...
+
+Training Logistic Regression...
+
+==========================================================================================
+MODEL COMPARISON
+==========================================================================================
+              Model  Accuracy  Precision   Recall       F1  False Positive Rate  False Negative Rate  True Negatives  False Positives  False Negatives  True Positives
+      Random Forest  0.903846   0.753623 0.866667 0.806202                0.085             0.133333             183               17                8              52
+Logistic Regression  0.907692   0.750000 0.900000 0.818182                0.090             0.100000             182               18                6              54
+
+Comparison saved to: /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/results/model_comparison.csv

@@ -1,0 +1,10 @@
+Generating 1000 normal commands...
+Generated records: 1000
+Dataset saved to: /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/data/normal_dataset.json
+
+Sample records:
+{'timestamp': '2026-12-16T13:12:10.708738', 'sequence_number': 1, 'source': 'authorized_user', 'command': 'START', 'requested_temperature': None, 'current_temperature': 22.14, 'target_temperature': 22.0, 'system_state': 'RUNNING', 'accepted': True, 'reason': 'Valid command'}
+{'timestamp': '2026-12-16T13:12:10.708745', 'sequence_number': 2, 'source': 'authorized_user', 'command': 'STATUS', 'requested_temperature': None, 'current_temperature': 21.92, 'target_temperature': 22.0, 'system_state': 'RUNNING', 'accepted': True, 'reason': 'Status requested'}
+{'timestamp': '2026-12-16T13:12:10.708750', 'sequence_number': 3, 'source': 'authorized_user', 'command': 'SET_TEMPERATURE', 'requested_temperature': 25.1, 'current_temperature': 22.16, 'target_temperature': 25.1, 'system_state': 'RUNNING', 'accepted': True, 'reason': 'Valid command'}
+{'timestamp': '2026-12-16T13:12:10.708753', 'sequence_number': 4, 'source': 'authorized_user', 'command': 'STATUS', 'requested_temperature': None, 'current_temperature': 21.75, 'target_temperature': 25.1, 'system_state': 'RUNNING', 'accepted': True, 'reason': 'Status requested'}
+{'timestamp': '2026-12-16T13:12:10.708756', 'sequence_number': 5, 'source': 'authorized_user', 'command': 'STATUS', 'requested_temperature': None, 'current_temperature': 21.28, 'target_temperature': 25.1, 'system_state': 'RUNNING', 'accepted': True, 'reason': 'Status requested'}

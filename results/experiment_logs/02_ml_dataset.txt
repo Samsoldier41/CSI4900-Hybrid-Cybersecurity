@@ -1,0 +1,38 @@
+Loading normal traffic...
+Loaded records: 1000
+
+Dataset successfully created.
+Rows: 1000
+Columns: 19
+Saved to: /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/data/ml_dataset.csv
+
+Dataset columns:
+ - timestamp
+ - simulated_time
+ - time_since_previous_command
+ - sequence_number
+ - source
+ - command
+ - previous_command
+ - requested_temperature
+ - current_temperature
+ - target_temperature
+ - previous_state
+ - system_state
+ - accepted
+ - authorized
+ - message_valid
+ - recent_rejections
+ - label
+ - is_attack
+ - attack_type
+
+First 5 records:
+                    timestamp  simulated_time  ...  is_attack  attack_type
+0  2026-12-16T13:12:10.708738        3.557707  ...          0         none
+1  2026-12-16T13:12:10.708745        4.657750  ...          0         none
+2  2026-12-16T13:12:10.708750        6.757867  ...          0         none
+3  2026-12-16T13:12:10.708753        8.650710  ...          0         none
+4  2026-12-16T13:12:10.708756       12.596595  ...          0         none
+
+[5 rows x 19 columns]

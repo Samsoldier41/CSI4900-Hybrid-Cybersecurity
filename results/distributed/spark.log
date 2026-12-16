@@ -1,0 +1,46 @@
+[13:17:44.721] M7 SPARK       demarrage du programme Ada/SPARK verifie (mode avec etat)
+[13:17:44.722] M7 SPARK       en ecoute des demandes de decision
+[13:17:48.009] M7 SPARK       START           seq=1 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND
+[13:17:57.106] M7 SPARK       SET_TEMPERATURE seq=2 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND
+[13:18:03.177] M7 SPARK       STATUS          seq=3 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND
+[13:18:03.215] M7 SPARK       SET_TEMPERATURE seq=3 autorise=True valide=True ML=NORMAL -> REJECT REPLAYED_COMMAND
+[13:18:07.301] M7 SPARK       SET_TEMPERATURE seq=4 autorise=True valide=True ML=NORMAL -> REJECT INVALID_TEMPERATURE
+[13:18:11.386] M7 SPARK       START           seq=4 autorise=True valide=True ML=NORMAL -> REJECT INVALID_TRANSITION
+[13:18:15.471] M7 SPARK       STOP            seq=4 autorise=False valide=True ML=SUSPICIOUS -> REJECT UNAUTHORIZED_SOURCE
+[13:18:19.558] M7 SPARK       STATUS          seq=0 autorise=False valide=False ML=SUSPICIOUS -> REJECT INVALID_MESSAGE  [ETAT SUR]
+[13:18:23.670] M7 SPARK       STATUS          seq=4 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:26.743] M7 SPARK       STATUS          seq=4 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND  [ETAT SUR]
+[13:18:29.816] M7 SPARK       STATUS          seq=5 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND  [ETAT SUR]
+[13:18:32.890] M7 SPARK       STATUS          seq=6 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND  [ETAT SUR]
+[13:18:35.962] M7 SPARK       STATUS          seq=7 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND  [ETAT SUR]
+[13:18:39.030] M7 SPARK       STATUS          seq=8 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND
+[13:18:42.085] M7 SPARK       START           seq=9 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND
+[13:18:46.153] M7 SPARK       STATUS          seq=10 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND
+[13:18:46.180] M7 SPARK       STATUS          seq=11 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED
+[13:18:46.207] M7 SPARK       STATUS          seq=12 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED
+[13:18:46.233] M7 SPARK       STATUS          seq=13 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED
+[13:18:46.259] M7 SPARK       STATUS          seq=14 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED
+[13:18:46.285] M7 SPARK       STATUS          seq=15 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.311] M7 SPARK       STATUS          seq=16 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.337] M7 SPARK       STATUS          seq=17 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.362] M7 SPARK       STATUS          seq=18 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.388] M7 SPARK       STATUS          seq=19 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.414] M7 SPARK       STATUS          seq=20 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.439] M7 SPARK       STATUS          seq=21 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.464] M7 SPARK       STATUS          seq=22 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.489] M7 SPARK       STATUS          seq=23 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.515] M7 SPARK       STATUS          seq=24 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.540] M7 SPARK       STATUS          seq=25 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.565] M7 SPARK       STATUS          seq=26 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.590] M7 SPARK       STATUS          seq=27 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.615] M7 SPARK       STATUS          seq=28 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:46.640] M7 SPARK       STATUS          seq=29 autorise=True valide=True ML=SUSPICIOUS -> REJECT ML_THREAT_DETECTED  [ETAT SUR]
+[13:18:50.260] M7 SPARK       STATUS          seq=11 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND  [ETAT SUR]
+[13:18:53.332] M7 SPARK       STATUS          seq=12 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND  [ETAT SUR]
+[13:18:56.408] M7 SPARK       STATUS          seq=13 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND  [ETAT SUR]
+[13:18:59.481] M7 SPARK       STATUS          seq=14 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND  [ETAT SUR]
+[13:19:02.545] M7 SPARK       STATUS          seq=15 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND
+[13:19:05.618] M7 SPARK       STATUS          seq=16 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND
+[13:19:08.691] M7 SPARK       START           seq=17 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND
+[13:19:12.746] M7 SPARK       SET_TEMPERATURE seq=18 autorise=True valide=True ML=INDISPONIBLE -> ACCEPT VALID_COMMAND
+[13:19:15.795] M7 SPARK       SET_TEMPERATURE seq=19 autorise=True valide=True ML=INDISPONIBLE -> REJECT INVALID_TEMPERATURE
