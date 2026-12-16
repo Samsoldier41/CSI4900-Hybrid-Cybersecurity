@@ -10,6 +10,7 @@ Needs python-pptx:  pip install python-pptx
 
 import csv
 import json
+import re
 import statistics
 from pathlib import Path
 
@@ -816,6 +817,16 @@ text(s, 0.8, 6.15, 11.8, 0.6, "Merci. Questions ?", size=26, bold=True, color=WH
 notes(s, "IBRAHIM (20 s). En résumé : l'IA détecte ce que les règles ne voient pas, SPARK garantit ce que l'IA ne "
          "peut pas garantir, et ensemble aucune attaque n'est acceptée, pour un coût de calcul négligeable. "
          "Merci, nous répondons à vos questions.")
+
+# Speaker notes come from TEXTE_ORAL.md when it exists, so the deck and the oral script stay identical.
+ORAL = HERE / "TEXTE_ORAL.md" if "HERE" in globals() else Path(__file__).parent / "TEXTE_ORAL.md"
+if ORAL.exists():
+    for part in ORAL.read_text(encoding="utf-8").split("\n## Diapo ")[1:]:
+        num = int(part.split(" ", 1)[0])
+        meta = re.search(r"\*\*Qui :\*\* (\w+) · \*\*Durée :\*\* ([^·]+?) · \*\*Montrer :\*\* (.+)", part)
+        body = " ".join(l[2:].strip() for l in part.splitlines() if l.startswith("> ")).replace("**", "")
+        if meta and body and num <= len(prs.slides):
+            notes(prs.slides[num - 1], f"{meta[1].upper()} ({meta[2].strip()}). Montrer : {meta[3].strip()}\n\n{body}")
 
 prs.save(OUT)
 print("saved", OUT, "slides:", len(prs.slides))
