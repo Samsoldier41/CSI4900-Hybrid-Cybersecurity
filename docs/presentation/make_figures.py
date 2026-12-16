@@ -2,8 +2,6 @@
 Builds the presentation figures from a REAL run of the distributed
 simulator (python distributed/run_demo.py):
 
-  * term_*.png      terminal windows of several machines, rendered from
-                    their own log files over the same time window
   * seq_*.png       sequence diagrams drawn from trace.jsonl, i.e. from
                     the messages actually exchanged during the run
   * temperature.png room temperature, setpoint and heater state over time
@@ -20,7 +18,6 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 LOGS = ROOT / "results" / "distributed"
@@ -30,9 +27,6 @@ OUT.mkdir(exist_ok=True)
 NAMES = {"environment": "ENVIRONNEMENT", "thermostat": "M1 CAPTEUR", "controller": "M2 CONTROLEUR",
          "actuator": "M3 ACTIONNEUR", "user": "M4 UTILISATEUR", "attacker": "M5 ATTAQUANT",
          "ml": "M6 ML", "spark": "M7 SPARK"}
-COLORS = {"environment": "#B0B0B0", "thermostat": "#4FC3F7", "controller": "#FFFFFF",
-          "actuator": "#FFD54F", "user": "#81C784", "attacker": "#EF5350",
-          "ml": "#CE93D8", "spark": "#64B5F6"}
 
 trace = [json.loads(l) for l in open(LOGS / "trace.jsonl")]
 markers = [e for e in trace if "scenario" in e]
@@ -59,51 +53,6 @@ def log_lines(machine):
 
 def tod(t):
     return datetime.fromtimestamp(t).strftime("%H:%M:%S.%f")[:-3]
-
-
-# ------------------------------------------------------------------ terminals
-
-FONT = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 17)
-FONT_B = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 18, index=1)
-
-
-def terminal(machine, t0, t1, w, h, keep=None, first=None):
-    img = Image.new("RGB", (w, h), "#1E1E1E")
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, w, 34], fill="#3A3A3A")
-    for i, c in enumerate(("#FF5F56", "#FFBD2E", "#27C93F")):
-        d.ellipse([12 + i * 22, 11, 26 + i * 22, 25], fill=c)
-    d.text((90, 7), f"{NAMES[machine]}  -  python distributed/{script(machine)}", font=FONT_B, fill="#E0E0E0")
-    a, b = tod(t0), tod(t1)
-    lines = [(ts, txt) for ts, txt in log_lines(machine) if a <= ts <= b]
-    if keep:
-        lines = [x for x in lines if re.search(keep, x[1])]
-    max_lines = (h - 46) // 23
-    lines = lines[:max_lines] if first else lines[-max_lines:]
-    chars = (w - 20) // 10
-    y = 44
-    for ts, txt in lines:
-        s = f"[{ts[:8]}] {txt}"
-        s = s if len(s) <= chars else s[:chars - 1] + "…"
-        d.text((10, y), s, font=FONT, fill=COLORS[machine])
-        y += 23
-    return img
-
-
-def script(machine):
-    return {"environment": "environment.py", "thermostat": "thermostat.py", "controller": "controller.py",
-            "actuator": "actuator.py", "user": "user_station.py", "attacker": "attacker.py",
-            "ml": "ml_unit.py", "spark": "spark_unit.py"}[machine]
-
-
-def grid(name, panels, t0, t1, cols=2, w=1180, h=560):
-    rows = (len(panels) + cols - 1) // cols
-    canvas = Image.new("RGB", (cols * w + (cols + 1) * 14, rows * h + (rows + 1) * 14), "#0B0B0B")
-    for i, p in enumerate(panels):
-        machine, opts = (p, {}) if isinstance(p, str) else p
-        img = terminal(machine, t0, t1, w, h, **opts)
-        canvas.paste(img, (14 + (i % cols) * (w + 14), 14 + (i // cols) * (h + 14)))
-    canvas.save(OUT / f"{name}.png")
 
 
 # ------------------------------------------------------------------ sequence diagrams
@@ -223,33 +172,14 @@ def temperature_plot():
 if __name__ == "__main__":
     a0, a1 = window("A.")
     start = next(e["t"] for e in events if a0 <= e["t"] and e["label"].startswith("COMMAND START"))
-    grid("term_A_normal", ["thermostat", "controller", "actuator", "environment"], start - 1.2, start + 9,
-         w=1180, h=330, )
-    grid("term_A_user", [("user", {"first": True}), ("controller", {"first": True, "keep": "<- M4|avis|decision|actionneur"})],
-         a0, a1, w=1180, h=430)
-
-    b0, b1 = window("B.")
-    _, b2 = window("B2.")
-    grid("term_B_attacks", [("attacker", {"first": True}),
-                            ("controller", {"keep": "<- M5|avis|decision SPARK|ETAT", "first": True}),
-                            ("ml", {"first": True}), ("spark", {"first": True})], b0, b2, w=1180, h=420)
 
     c0, c1 = window("C.")
-    grid("term_C_flood", [("attacker", {"first": True}), ("controller", {"keep": "<- M5|decision SPARK|ETAT", "first": True}),
-                          ("ml", {"first": True}), ("spark", {"first": True})], c0, c1, w=1180, h=640)
-
     d0, _ = window("D.")
     e0, e1 = window("E.")
-    grid("term_DE_failures", [("controller", {"keep": "<- M|avis|injoignable|decision", "first": True}),
-                              ("user", {"first": True}), ("attacker", {"first": True}),
-                              ("spark", {"first": True})], d0, e1, w=1180, h=420)
-
     # sequence diagrams
     pre = [e for e in events if a0 <= e["t"] < start and e["from"] == "thermostat"][-1:]
     draw_sequence("seq_1_normal", "Fonctionnement normal : START accepte, chauffage active",
                   [(None, select(a0, a1, "COMMAND START", "user", before=pre))])
-    draw_sequence("seq_2_attack", "Cyberattaque : rejeu non vu par le ML, bloque par SPARK",
-                  [(None, select(b0, b1, "INFO (espionnage)", "attacker"))])
     flood = [e for e in events if c0 <= e["t"] < c1 and e["label"].startswith("INONDATION 4/")][0]["t"]
     draw_sequence("seq_3_hybrid", "Architecture hybride : inondation detectee par le ML, rejetee par SPARK",
                   [(None, select(flood - 0.001, c1, "INONDATION 4/", "attacker"))], height_per=0.6, width=8)
