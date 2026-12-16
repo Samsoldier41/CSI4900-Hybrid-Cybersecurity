@@ -1,0 +1,3 @@
+Note: Building spark_security=0.1.0-dev/spark_security.gpr...
+gprbuild: "spark_security_main" up to date
+Success: Build finished successfully in 0.35 seconds.

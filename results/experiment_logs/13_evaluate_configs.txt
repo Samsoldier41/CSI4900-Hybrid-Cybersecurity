@@ -1,0 +1,66 @@
+/Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/integration/evaluate_configs.py:195: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  log = pd.concat(all_rows, ignore_index=True)
+events in stream: 700
+running ML only ...
+running SPARK only ...
+running Hybrid ML + SPARK ...
+running Hybrid (stubborn operator) ...
+
+=== OVERALL (attack = positive, reject = predicted positive) ===
+                             TP   FN   FP   TN  Accuracy  Precision  Recall      F1     FPR     FNR
+Config                                                                                             
+ML only                     168   66   31  435    0.8614     0.8442  0.7179  0.7760  0.0665  0.2821
+SPARK only                   96  138    0  466    0.8029     1.0000  0.4103  0.5818  0.0000  0.5897
+Hybrid ML + SPARK           234    0   50  416    0.9286     0.8239  1.0000  0.9035  0.1073  0.0000
+Hybrid (stubborn operator)  233    1  365  101    0.4771     0.3896  0.9957  0.5601  0.7833  0.0043
+
+=== PER TRAFFIC TYPE (normal = % accepted, attacks = % blocked) ===
+                events  ML only  SPARK only  Hybrid ML + SPARK  Hybrid (stubborn operator)
+normal             466    0.933         1.0              0.893                       0.217
+replay              18    0.167         1.0              1.000                       1.000
+unauthorized        22    1.000         1.0              1.000                       1.000
+flooding           138    1.000         0.0              1.000                       0.993
+bad_temp            16    0.000         1.0              1.000                       1.000
+bad_transition      19    0.000         1.0              1.000                       1.000
+malformed           21    0.238         1.0              1.000                       1.000
+
+=== Attacks ML called normal but SPARK blocked (hybrid run) ===
+kind
+bad_transition    19
+bad_temp          16
+malformed         16
+replay            15
+total: 66 of 234 attacks
+
+=== Valid commands wrongly rejected (hybrid run) ===
+reason
+ML_THREAT_DETECTED    50
+
+=== Malicious commands wrongly ACCEPTED ===
+config                      kind          
+Hybrid (stubborn operator)  flooding            1
+ML only                     bad_temp           16
+                            bad_transition     19
+                            malformed          16
+                            replay             15
+SPARK only                  flooding          138
+
+=== PERFORMANCE ===
+                             ML ms  SPARK ms  End-to-end ms  Throughput cmd/s
+Config                                                                       
+ML only                     10.714     0.000         10.719            93.274
+SPARK only                   0.000     0.018          0.021         43806.812
+Hybrid ML + SPARK           10.659     0.029         10.694            93.487
+Hybrid (stubborn operator)  10.698     0.030         10.733            93.145
+
+=== FAILURE HANDLING (ML missing / invalid / lying) ===
+                          test expected actual                reason      ml_status  pass
+ ML unavailable, valid command   ACCEPT ACCEPT         VALID_COMMAND ML_UNAVAILABLE  True
+   ML score out of range (7.0)   REJECT REJECT INVALID_ML_ASSESSMENT   ML_MALFORMED  True
+    ML class vs score mismatch   REJECT REJECT INVALID_ML_ASSESSMENT   ML_AVAILABLE  True
+  ML says NORMAL, unauthorized   REJECT REJECT   UNAUTHORIZED_SOURCE   ML_AVAILABLE  True
+     ML says NORMAL, temp 80 C   REJECT REJECT   INVALID_TEMPERATURE   ML_AVAILABLE  True
+  ML says NORMAL, replayed seq   REJECT REJECT      REPLAYED_COMMAND   ML_AVAILABLE  True
+ML says SUSPICIOUS (valid cmd)   REJECT REJECT    ML_THREAT_DETECTED   ML_AVAILABLE  True
+
+saved csv + png in results/

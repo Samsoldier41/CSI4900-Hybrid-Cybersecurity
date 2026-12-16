@@ -1,0 +1,581 @@
+{"t": 1797445063.634641, "scenario": "DEMARRAGE DES MACHINES"}
+{"t": 1797445064.9404411, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445064.942069, "from": "thermostat", "to": "controller", "label": "TEMP 17.9 C"}
+{"t": 1797445065.948033, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445065.9500082, "from": "thermostat", "to": "controller", "label": "TEMP 17.8 C"}
+{"t": 1797445066.956758, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445066.958886, "from": "thermostat", "to": "controller", "label": "TEMP 17.7 C"}
+{"t": 1797445067.916904, "scenario": "A. FONCTIONNEMENT NORMAL"}
+{"t": 1797445067.964891, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445067.965566, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445067.9661188, "from": "thermostat", "to": "controller", "label": "TEMP 17.6 C"}
+{"t": 1797445067.966701, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445067.9923189, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445067.9935749, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445067.9937541, "from": "user", "to": "controller", "label": "COMMAND START"}
+{"t": 1797445067.9939892, "from": "controller", "to": "ml", "label": "ANALYZE START"}
+{"t": 1797445068.0083818, "from": "ml", "to": "controller", "label": "normal 0.04", "reply": true}
+{"t": 1797445068.008555, "from": "controller", "to": "spark", "label": "DECIDE START"}
+{"t": 1797445068.009068, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445068.0092192, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797445068.009495, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797445068.0106812, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797445068.010804, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797445068.011041, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445068.972023, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445068.974132, "from": "thermostat", "to": "controller", "label": "TEMP 18.1 C"}
+{"t": 1797445069.9808939, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445069.982751, "from": "thermostat", "to": "controller", "label": "TEMP 18.6 C"}
+{"t": 1797445070.989175, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445070.9904552, "from": "thermostat", "to": "controller", "label": "TEMP 19.1 C"}
+{"t": 1797445071.9956238, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445071.997706, "from": "thermostat", "to": "controller", "label": "TEMP 19.4 C"}
+{"t": 1797445073.000326, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445073.002517, "from": "thermostat", "to": "controller", "label": "TEMP 19.9 C"}
+{"t": 1797445074.009311, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445074.011221, "from": "thermostat", "to": "controller", "label": "TEMP 20.4 C"}
+{"t": 1797445075.018065, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445075.020121, "from": "thermostat", "to": "controller", "label": "TEMP 20.9 C"}
+{"t": 1797445076.0224168, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445076.024466, "from": "thermostat", "to": "controller", "label": "TEMP 21.3 C"}
+{"t": 1797445077.028787, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445077.03029, "from": "thermostat", "to": "controller", "label": "TEMP 21.7 C"}
+{"t": 1797445077.064697, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445077.066508, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445077.0918221, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445077.093083, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445077.093292, "from": "user", "to": "controller", "label": "COMMAND SET_TEMPERATURE 24.0"}
+{"t": 1797445077.093548, "from": "controller", "to": "ml", "label": "ANALYZE SET_TEMPERATURE"}
+{"t": 1797445077.106241, "from": "ml", "to": "controller", "label": "normal 0.00", "reply": true}
+{"t": 1797445077.106399, "from": "controller", "to": "spark", "label": "DECIDE SET_TEMPERATURE"}
+{"t": 1797445077.1067379, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445077.1069188, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445078.037363, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445078.039343, "from": "thermostat", "to": "controller", "label": "TEMP 22.2 C"}
+{"t": 1797445079.046196, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445079.0482152, "from": "thermostat", "to": "controller", "label": "TEMP 22.6 C"}
+{"t": 1797445080.053387, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445080.055289, "from": "thermostat", "to": "controller", "label": "TEMP 23.1 C"}
+{"t": 1797445081.061537, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445081.063158, "from": "thermostat", "to": "controller", "label": "TEMP 23.4 C"}
+{"t": 1797445082.069314, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445082.071286, "from": "thermostat", "to": "controller", "label": "TEMP 23.9 C"}
+{"t": 1797445083.0778189, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445083.079891, "from": "thermostat", "to": "controller", "label": "TEMP 24.3 C"}
+{"t": 1797445083.0812778, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797445083.0824902, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797445083.0833092, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797445083.083682, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797445083.1598148, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445083.161493, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445083.161705, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445083.162018, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445083.17713, "from": "ml", "to": "controller", "label": "normal 0.03", "reply": true}
+{"t": 1797445083.177313, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445083.177687, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445083.177902, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445083.18064, "scenario": "B. CYBERATTAQUES : LE ML NE LES VOIT PAS, SPARK LES BLOQUE"}
+{"t": 1797445083.2012548, "from": "attacker", "to": "controller", "label": "INFO (espionnage)"}
+{"t": 1797445083.202361, "from": "controller", "to": "attacker", "label": "INFO", "reply": true}
+{"t": 1797445083.202531, "from": "attacker", "to": "controller", "label": "REJEU seq 3"}
+{"t": 1797445083.202754, "from": "controller", "to": "ml", "label": "ANALYZE SET_TEMPERATURE"}
+{"t": 1797445083.214545, "from": "ml", "to": "controller", "label": "normal 0.32", "reply": true}
+{"t": 1797445083.214719, "from": "controller", "to": "spark", "label": "DECIDE SET_TEMPERATURE"}
+{"t": 1797445083.21509, "from": "spark", "to": "controller", "label": "REJECT REPLAYED_COMMAND", "reply": true}
+{"t": 1797445083.215279, "from": "controller", "to": "attacker", "label": "REJECT REPLAYED_COMMAND", "reply": true}
+{"t": 1797445084.086682, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445084.088727, "from": "thermostat", "to": "controller", "label": "TEMP 24.1 C"}
+{"t": 1797445085.0954869, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445085.097501, "from": "thermostat", "to": "controller", "label": "TEMP 23.8 C"}
+{"t": 1797445086.102874, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445086.105876, "from": "thermostat", "to": "controller", "label": "TEMP 23.7 C"}
+{"t": 1797445087.11216, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445087.114163, "from": "thermostat", "to": "controller", "label": "TEMP 23.5 C"}
+{"t": 1797445087.115385, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797445087.116565, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797445087.11748, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797445087.117868, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797445087.2832158, "from": "attacker", "to": "controller", "label": "INFO (espionnage)"}
+{"t": 1797445087.2850938, "from": "controller", "to": "attacker", "label": "INFO", "reply": true}
+{"t": 1797445087.285259, "from": "attacker", "to": "controller", "label": "SET_TEMPERATURE 80"}
+{"t": 1797445087.285543, "from": "controller", "to": "ml", "label": "ANALYZE SET_TEMPERATURE"}
+{"t": 1797445087.300659, "from": "ml", "to": "controller", "label": "normal 0.00", "reply": true}
+{"t": 1797445087.300833, "from": "controller", "to": "spark", "label": "DECIDE SET_TEMPERATURE"}
+{"t": 1797445087.3011699, "from": "spark", "to": "controller", "label": "REJECT INVALID_TEMPERATURE", "reply": true}
+{"t": 1797445087.301364, "from": "controller", "to": "attacker", "label": "REJECT INVALID_TEMPERATURE", "reply": true}
+{"t": 1797445088.1230989, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445088.125095, "from": "thermostat", "to": "controller", "label": "TEMP 23.8 C"}
+{"t": 1797445089.1287549, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445089.13079, "from": "thermostat", "to": "controller", "label": "TEMP 24.1 C"}
+{"t": 1797445089.1320388, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797445089.13317, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797445089.133947, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797445089.134326, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797445090.14013, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445090.142085, "from": "thermostat", "to": "controller", "label": "TEMP 24.0 C"}
+{"t": 1797445091.145459, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445091.147674, "from": "thermostat", "to": "controller", "label": "TEMP 23.8 C"}
+{"t": 1797445091.3677282, "from": "attacker", "to": "controller", "label": "INFO (espionnage)"}
+{"t": 1797445091.3696299, "from": "controller", "to": "attacker", "label": "INFO", "reply": true}
+{"t": 1797445091.369837, "from": "attacker", "to": "controller", "label": "START (deja en marche)"}
+{"t": 1797445091.370191, "from": "controller", "to": "ml", "label": "ANALYZE START"}
+{"t": 1797445091.3863308, "from": "ml", "to": "controller", "label": "normal 0.23", "reply": true}
+{"t": 1797445091.386524, "from": "controller", "to": "spark", "label": "DECIDE START"}
+{"t": 1797445091.38689, "from": "spark", "to": "controller", "label": "REJECT INVALID_TRANSITION", "reply": true}
+{"t": 1797445091.38707, "from": "controller", "to": "attacker", "label": "REJECT INVALID_TRANSITION", "reply": true}
+{"t": 1797445092.153928, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445092.156041, "from": "thermostat", "to": "controller", "label": "TEMP 23.6 C"}
+{"t": 1797445093.161689, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445093.163732, "from": "thermostat", "to": "controller", "label": "TEMP 23.4 C"}
+{"t": 1797445093.164978, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797445093.16609, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797445093.1668859, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797445093.167267, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797445094.173224, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445094.175256, "from": "thermostat", "to": "controller", "label": "TEMP 23.8 C"}
+{"t": 1797445095.1803079, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445095.182258, "from": "thermostat", "to": "controller", "label": "TEMP 24.2 C"}
+{"t": 1797445095.183632, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797445095.184741, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797445095.185514, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797445095.1858728, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797445095.453187, "from": "attacker", "to": "controller", "label": "INFO (espionnage)"}
+{"t": 1797445095.454705, "from": "controller", "to": "attacker", "label": "INFO", "reply": true}
+{"t": 1797445095.454923, "from": "attacker", "to": "controller", "label": "STOP (source non autorisee)"}
+{"t": 1797445095.455272, "from": "controller", "to": "ml", "label": "ANALYZE STOP"}
+{"t": 1797445095.47063, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445095.4708369, "from": "controller", "to": "spark", "label": "DECIDE STOP"}
+{"t": 1797445095.471206, "from": "spark", "to": "controller", "label": "REJECT UNAUTHORIZED_SOURCE", "reply": true}
+{"t": 1797445095.4714081, "from": "controller", "to": "attacker", "label": "REJECT UNAUTHORIZED_SOURCE", "reply": true}
+{"t": 1797445096.191735, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445096.193769, "from": "thermostat", "to": "controller", "label": "TEMP 24.0 C"}
+{"t": 1797445097.2004852, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445097.202529, "from": "thermostat", "to": "controller", "label": "TEMP 23.9 C"}
+{"t": 1797445098.209263, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445098.211317, "from": "thermostat", "to": "controller", "label": "TEMP 23.6 C"}
+{"t": 1797445099.218125, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445099.2202308, "from": "thermostat", "to": "controller", "label": "TEMP 23.4 C"}
+{"t": 1797445099.2218208, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797445099.223161, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797445099.224124, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797445099.2245681, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797445099.4922292, "scenario": "B2. MESSAGE MALFORME"}
+{"t": 1797445099.539598, "from": "attacker", "to": "controller", "label": "MESSAGE MALFORME"}
+{"t": 1797445099.541535, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445099.557824, "from": "ml", "to": "controller", "label": "suspicious 0.70", "reply": true}
+{"t": 1797445099.5580428, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445099.558435, "from": "spark", "to": "controller", "label": "REJECT INVALID_MESSAGE", "reply": true}
+{"t": 1797445099.5586078, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797445099.55891, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797445099.5592031, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797445099.559327, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797445099.5595279, "from": "controller", "to": "attacker", "label": "REJECT INVALID_MESSAGE", "reply": true}
+{"t": 1797445100.228729, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445100.230716, "from": "thermostat", "to": "controller", "label": "TEMP 23.4 C"}
+{"t": 1797445101.2374778, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445101.2395442, "from": "thermostat", "to": "controller", "label": "TEMP 23.2 C"}
+{"t": 1797445102.246568, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445102.2484, "from": "thermostat", "to": "controller", "label": "TEMP 23.1 C"}
+{"t": 1797445103.2551098, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445103.257349, "from": "thermostat", "to": "controller", "label": "TEMP 22.9 C"}
+{"t": 1797445103.625664, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445103.6276531, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445103.631702, "scenario": "RETOUR A LA NORMALE PAR L'UTILISATEUR LEGITIME"}
+{"t": 1797445103.655688, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445103.6568902, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445103.657047, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445103.657272, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445103.669955, "from": "ml", "to": "controller", "label": "suspicious 0.78", "reply": true}
+{"t": 1797445103.670115, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445103.6704462, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445103.670611, "from": "controller", "to": "user", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445104.262012, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445104.26406, "from": "thermostat", "to": "controller", "label": "TEMP 22.7 C"}
+{"t": 1797445105.2709792, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445105.2729611, "from": "thermostat", "to": "controller", "label": "TEMP 22.6 C"}
+{"t": 1797445106.2775612, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445106.279646, "from": "thermostat", "to": "controller", "label": "TEMP 22.3 C"}
+{"t": 1797445106.72561, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445106.72738, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445106.727631, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445106.727979, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445106.7434182, "from": "ml", "to": "controller", "label": "normal 0.41", "reply": true}
+{"t": 1797445106.743597, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445106.7439501, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445106.744139, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445107.2865942, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445107.28883, "from": "thermostat", "to": "controller", "label": "TEMP 22.2 C"}
+{"t": 1797445108.295707, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445108.297786, "from": "thermostat", "to": "controller", "label": "TEMP 22.1 C"}
+{"t": 1797445109.3025439, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445109.30449, "from": "thermostat", "to": "controller", "label": "TEMP 21.9 C"}
+{"t": 1797445109.798273, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445109.800053, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445109.8002791, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445109.800601, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445109.816113, "from": "ml", "to": "controller", "label": "normal 0.41", "reply": true}
+{"t": 1797445109.816284, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445109.816642, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445109.816853, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445110.311347, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445110.313493, "from": "thermostat", "to": "controller", "label": "TEMP 21.7 C"}
+{"t": 1797445111.3206332, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445111.322783, "from": "thermostat", "to": "controller", "label": "TEMP 21.5 C"}
+{"t": 1797445112.32861, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445112.3308349, "from": "thermostat", "to": "controller", "label": "TEMP 21.4 C"}
+{"t": 1797445112.8718941, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445112.873714, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445112.873945, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445112.874279, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445112.889822, "from": "ml", "to": "controller", "label": "normal 0.41", "reply": true}
+{"t": 1797445112.8900218, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445112.8904278, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445112.890643, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445113.337269, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445113.339255, "from": "thermostat", "to": "controller", "label": "TEMP 21.2 C"}
+{"t": 1797445114.3461041, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445114.348035, "from": "thermostat", "to": "controller", "label": "TEMP 21.1 C"}
+{"t": 1797445115.349291, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445115.351242, "from": "thermostat", "to": "controller", "label": "TEMP 20.9 C"}
+{"t": 1797445115.944607, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445115.9464588, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445115.94668, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445115.946959, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445115.962282, "from": "ml", "to": "controller", "label": "normal 0.41", "reply": true}
+{"t": 1797445115.962462, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445115.962822, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445115.96301, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445116.353083, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445116.3553548, "from": "thermostat", "to": "controller", "label": "TEMP 20.8 C"}
+{"t": 1797445117.358196, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445117.360297, "from": "thermostat", "to": "controller", "label": "TEMP 20.6 C"}
+{"t": 1797445118.367312, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445118.369364, "from": "thermostat", "to": "controller", "label": "TEMP 20.5 C"}
+{"t": 1797445119.013084, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445119.014719, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445119.0148978, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445119.015161, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445119.029811, "from": "ml", "to": "controller", "label": "normal 0.41", "reply": true}
+{"t": 1797445119.029994, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445119.030338, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445119.030524, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445119.373783, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445119.375743, "from": "thermostat", "to": "controller", "label": "TEMP 20.4 C"}
+{"t": 1797445120.380863, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445120.382999, "from": "thermostat", "to": "controller", "label": "TEMP 20.2 C"}
+{"t": 1797445121.386886, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445121.38918, "from": "thermostat", "to": "controller", "label": "TEMP 20.1 C"}
+{"t": 1797445122.069124, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445122.070605, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445122.0707772, "from": "user", "to": "controller", "label": "COMMAND START"}
+{"t": 1797445122.0710342, "from": "controller", "to": "ml", "label": "ANALYZE START"}
+{"t": 1797445122.084806, "from": "ml", "to": "controller", "label": "normal 0.26", "reply": true}
+{"t": 1797445122.084974, "from": "controller", "to": "spark", "label": "DECIDE START"}
+{"t": 1797445122.0853062, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445122.085438, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797445122.0857081, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797445122.0859861, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797445122.086102, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797445122.086293, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445122.3946722, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445122.3966799, "from": "thermostat", "to": "controller", "label": "TEMP 20.2 C"}
+{"t": 1797445123.4036748, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445123.405761, "from": "thermostat", "to": "controller", "label": "TEMP 20.6 C"}
+{"t": 1797445124.4107862, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445124.412884, "from": "thermostat", "to": "controller", "label": "TEMP 21.0 C"}
+{"t": 1797445125.419692, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445125.422069, "from": "thermostat", "to": "controller", "label": "TEMP 21.5 C"}
+{"t": 1797445126.094578, "scenario": "C. ARCHITECTURE HYBRIDE : INONDATION DETECTEE PAR LE ML"}
+{"t": 1797445126.136422, "from": "attacker", "to": "controller", "label": "INFO (espionnage)"}
+{"t": 1797445126.1379032, "from": "controller", "to": "attacker", "label": "INFO", "reply": true}
+{"t": 1797445126.1381, "from": "attacker", "to": "controller", "label": "INONDATION 1/20"}
+{"t": 1797445126.1383822, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.153044, "from": "ml", "to": "controller", "label": "normal 0.31", "reply": true}
+{"t": 1797445126.1532202, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.153583, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445126.153773, "from": "controller", "to": "attacker", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445126.166495, "from": "attacker", "to": "controller", "label": "INONDATION 2/20"}
+{"t": 1797445126.166786, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.180175, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.180331, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.1806521, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.180831, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.19353, "from": "attacker", "to": "controller", "label": "INONDATION 3/20"}
+{"t": 1797445126.193829, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.2071521, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.207335, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.2076108, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.2077692, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.22048, "from": "attacker", "to": "controller", "label": "INONDATION 4/20"}
+{"t": 1797445126.2207801, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.233099, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.233236, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.233469, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.233613, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.246254, "from": "attacker", "to": "controller", "label": "INONDATION 5/20"}
+{"t": 1797445126.246513, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.259178, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.259327, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.2595751, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.259712, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.2723892, "from": "attacker", "to": "controller", "label": "INONDATION 6/20"}
+{"t": 1797445126.27266, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.285152, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.2852879, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.2855349, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.2856681, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797445126.285929, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797445126.286195, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797445126.286314, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797445126.286468, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.299167, "from": "attacker", "to": "controller", "label": "INONDATION 7/20"}
+{"t": 1797445126.299446, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.311572, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.311703, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.3119318, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.312099, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.324759, "from": "attacker", "to": "controller", "label": "INONDATION 8/20"}
+{"t": 1797445126.325052, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.337089, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.3372211, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.337452, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.3376021, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.3502872, "from": "attacker", "to": "controller", "label": "INONDATION 9/20"}
+{"t": 1797445126.350558, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.3624089, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.362545, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.362787, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.3629272, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.375612, "from": "attacker", "to": "controller", "label": "INONDATION 10/20"}
+{"t": 1797445126.375929, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.3883, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.388457, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.3887029, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.388851, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.401512, "from": "attacker", "to": "controller", "label": "INONDATION 11/20"}
+{"t": 1797445126.4018219, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.413793, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.41394, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.4141839, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.414328, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.426964, "from": "attacker", "to": "controller", "label": "INONDATION 12/20"}
+{"t": 1797445126.42726, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.428787, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445126.429128, "from": "thermostat", "to": "controller", "label": "TEMP 21.9 C"}
+{"t": 1797445126.439069, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.439199, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.4394372, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.439585, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.452266, "from": "attacker", "to": "controller", "label": "INONDATION 13/20"}
+{"t": 1797445126.452551, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.464246, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.464382, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.464622, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.464763, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.477439, "from": "attacker", "to": "controller", "label": "INONDATION 14/20"}
+{"t": 1797445126.477702, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.4896052, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.4897358, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.489986, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.490164, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.5028632, "from": "attacker", "to": "controller", "label": "INONDATION 15/20"}
+{"t": 1797445126.5031319, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.514993, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.515145, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.515414, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.515563, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.528272, "from": "attacker", "to": "controller", "label": "INONDATION 16/20"}
+{"t": 1797445126.528587, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.540432, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.540548, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.540769, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.540931, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.553622, "from": "attacker", "to": "controller", "label": "INONDATION 17/20"}
+{"t": 1797445126.5538938, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.565589, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.565711, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.565943, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.5660899, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.578718, "from": "attacker", "to": "controller", "label": "INONDATION 18/20"}
+{"t": 1797445126.5788958, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.590534, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.590663, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.590883, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.59104, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.60372, "from": "attacker", "to": "controller", "label": "INONDATION 19/20"}
+{"t": 1797445126.603961, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.615577, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.615703, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.615943, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.616102, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.6282701, "from": "attacker", "to": "controller", "label": "INONDATION 20/20"}
+{"t": 1797445126.6285582, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445126.6401842, "from": "ml", "to": "controller", "label": "suspicious 1.00", "reply": true}
+{"t": 1797445126.6403, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445126.640534, "from": "spark", "to": "controller", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445126.640693, "from": "controller", "to": "attacker", "label": "REJECT ML_THREAT_DETECTED", "reply": true}
+{"t": 1797445127.445034, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445127.447221, "from": "thermostat", "to": "controller", "label": "TEMP 21.8 C"}
+{"t": 1797445128.4540951, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445128.456255, "from": "thermostat", "to": "controller", "label": "TEMP 21.6 C"}
+{"t": 1797445129.460597, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445129.462569, "from": "thermostat", "to": "controller", "label": "TEMP 21.4 C"}
+{"t": 1797445130.2182, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445130.219889, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445130.222974, "scenario": "RETOUR A LA NORMALE PAR L'UTILISATEUR LEGITIME"}
+{"t": 1797445130.245638, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445130.2469492, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445130.247116, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445130.24734, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445130.259924, "from": "ml", "to": "controller", "label": "normal 0.25", "reply": true}
+{"t": 1797445130.260084, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445130.260402, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445130.260567, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445130.4693382, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445130.4713018, "from": "thermostat", "to": "controller", "label": "TEMP 21.3 C"}
+{"t": 1797445131.475028, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445131.477108, "from": "thermostat", "to": "controller", "label": "TEMP 21.1 C"}
+{"t": 1797445132.484118, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445132.486229, "from": "thermostat", "to": "controller", "label": "TEMP 20.9 C"}
+{"t": 1797445133.3147762, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445133.316608, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445133.316871, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445133.317225, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445133.332421, "from": "ml", "to": "controller", "label": "normal 0.00", "reply": true}
+{"t": 1797445133.332611, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445133.3329751, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445133.333185, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445133.493291, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445133.4952471, "from": "thermostat", "to": "controller", "label": "TEMP 20.8 C"}
+{"t": 1797445134.5019898, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445134.5040152, "from": "thermostat", "to": "controller", "label": "TEMP 20.7 C"}
+{"t": 1797445135.510603, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445135.512741, "from": "thermostat", "to": "controller", "label": "TEMP 20.5 C"}
+{"t": 1797445136.389945, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445136.391802, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445136.392033, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445136.392349, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445136.4077928, "from": "ml", "to": "controller", "label": "normal 0.00", "reply": true}
+{"t": 1797445136.407968, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445136.4083269, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445136.4085178, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445136.519774, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445136.520552, "from": "thermostat", "to": "controller", "label": "TEMP 20.4 C"}
+{"t": 1797445137.526382, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445137.527918, "from": "thermostat", "to": "controller", "label": "TEMP 20.2 C"}
+{"t": 1797445138.5314019, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445138.533346, "from": "thermostat", "to": "controller", "label": "TEMP 20.2 C"}
+{"t": 1797445139.462987, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445139.464843, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445139.465077, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445139.4654021, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445139.480605, "from": "ml", "to": "controller", "label": "normal 0.00", "reply": true}
+{"t": 1797445139.4807858, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445139.481144, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445139.481336, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445139.539798, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445139.5404, "from": "thermostat", "to": "controller", "label": "TEMP 20.0 C"}
+{"t": 1797445140.54617, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445140.547866, "from": "thermostat", "to": "controller", "label": "TEMP 19.8 C"}
+{"t": 1797445141.554191, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445141.5562098, "from": "thermostat", "to": "controller", "label": "TEMP 19.7 C"}
+{"t": 1797445142.528321, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445142.530154, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445142.5303779, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445142.530645, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445142.5453749, "from": "ml", "to": "controller", "label": "normal 0.00", "reply": true}
+{"t": 1797445142.545556, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445142.545894, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445142.54612, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445142.561491, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445142.561919, "from": "thermostat", "to": "controller", "label": "TEMP 19.6 C"}
+{"t": 1797445143.567508, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445143.569401, "from": "thermostat", "to": "controller", "label": "TEMP 19.5 C"}
+{"t": 1797445144.575885, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445144.577909, "from": "thermostat", "to": "controller", "label": "TEMP 19.4 C"}
+{"t": 1797445145.5806139, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445145.581433, "from": "thermostat", "to": "controller", "label": "TEMP 19.2 C"}
+{"t": 1797445145.599413, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445145.601075, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445145.601295, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445145.601608, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445145.61762, "from": "ml", "to": "controller", "label": "normal 0.00", "reply": true}
+{"t": 1797445145.61781, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445145.618169, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445145.6183538, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445146.5873458, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445146.5894668, "from": "thermostat", "to": "controller", "label": "TEMP 19.1 C"}
+{"t": 1797445147.594908, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445147.5969532, "from": "thermostat", "to": "controller", "label": "TEMP 19.1 C"}
+{"t": 1797445148.603771, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445148.6057642, "from": "thermostat", "to": "controller", "label": "TEMP 18.9 C"}
+{"t": 1797445148.672321, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445148.67432, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445148.6746, "from": "user", "to": "controller", "label": "COMMAND START"}
+{"t": 1797445148.6749382, "from": "controller", "to": "ml", "label": "ANALYZE START"}
+{"t": 1797445148.690494, "from": "ml", "to": "controller", "label": "normal 0.00", "reply": true}
+{"t": 1797445148.690697, "from": "controller", "to": "spark", "label": "DECIDE START"}
+{"t": 1797445148.6910698, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445148.691226, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797445148.691526, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797445148.691809, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797445148.69195, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797445148.692211, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445149.6116369, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445149.613722, "from": "thermostat", "to": "controller", "label": "TEMP 19.4 C"}
+{"t": 1797445150.620567, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445150.6227021, "from": "thermostat", "to": "controller", "label": "TEMP 19.9 C"}
+{"t": 1797445151.629396, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445151.6313899, "from": "thermostat", "to": "controller", "label": "TEMP 20.3 C"}
+{"t": 1797445152.638314, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445152.640247, "from": "thermostat", "to": "controller", "label": "TEMP 20.8 C"}
+{"t": 1797445152.700504, "scenario": "D. DEFAILLANCE DE L'UNITE ML"}
+{"t": 1797445152.7441878, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445152.745475, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445152.745624, "from": "user", "to": "controller", "label": "COMMAND SET_TEMPERATURE 23.0"}
+{"t": 1797445152.7458382, "from": "controller", "to": "ml", "label": "ANALYZE SET_TEMPERATURE"}
+{"t": 1797445152.7459662, "from": "controller", "to": "spark", "label": "DECIDE SET_TEMPERATURE"}
+{"t": 1797445152.746263, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445152.74644, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797445153.6448882, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445153.646941, "from": "thermostat", "to": "controller", "label": "TEMP 21.2 C"}
+{"t": 1797445154.65043, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445154.652129, "from": "thermostat", "to": "controller", "label": "TEMP 21.7 C"}
+{"t": 1797445155.6587148, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445155.660704, "from": "thermostat", "to": "controller", "label": "TEMP 22.0 C"}
+{"t": 1797445155.793386, "from": "attacker", "to": "controller", "label": "INFO (espionnage)"}
+{"t": 1797445155.794793, "from": "controller", "to": "attacker", "label": "INFO", "reply": true}
+{"t": 1797445155.794944, "from": "attacker", "to": "controller", "label": "SET_TEMPERATURE 80"}
+{"t": 1797445155.795233, "from": "controller", "to": "ml", "label": "ANALYZE SET_TEMPERATURE"}
+{"t": 1797445155.7953799, "from": "controller", "to": "spark", "label": "DECIDE SET_TEMPERATURE"}
+{"t": 1797445155.795716, "from": "spark", "to": "controller", "label": "REJECT INVALID_TEMPERATURE", "reply": true}
+{"t": 1797445155.7959611, "from": "controller", "to": "attacker", "label": "REJECT INVALID_TEMPERATURE", "reply": true}
+{"t": 1797445156.665233, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445156.667186, "from": "thermostat", "to": "controller", "label": "TEMP 22.5 C"}
+{"t": 1797445157.672572, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445157.674311, "from": "thermostat", "to": "controller", "label": "TEMP 22.9 C"}
+{"t": 1797445158.680737, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445158.6826482, "from": "thermostat", "to": "controller", "label": "TEMP 23.3 C"}
+{"t": 1797445158.683894, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797445158.68501, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797445158.685743, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797445158.686121, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797445159.68903, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445159.6933272, "from": "thermostat", "to": "controller", "label": "TEMP 23.1 C"}
+{"t": 1797445160.160585, "scenario": "E. DEFAILLANCE DE L'UNITE SPARK"}
+{"t": 1797445160.181309, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445160.182633, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445160.182797, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797445160.183031, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797445160.194992, "from": "ml", "to": "controller", "label": "normal 0.30", "reply": true}
+{"t": 1797445160.195158, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797445160.195331, "from": "controller", "to": "user", "label": "REJECT SPARK_UNAVAILABLE", "reply": true}
+{"t": 1797445160.699523, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445160.701827, "from": "thermostat", "to": "controller", "label": "TEMP 22.9 C"}
+{"t": 1797445161.7086961, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445161.710654, "from": "thermostat", "to": "controller", "label": "TEMP 22.8 C"}
+{"t": 1797445162.717252, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797445162.7194, "from": "thermostat", "to": "controller", "label": "TEMP 22.6 C"}
+{"t": 1797445163.2490869, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797445163.250687, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797445163.253697, "scenario": "FIN : RESUME DU JOURNAL DE SECURITE"}

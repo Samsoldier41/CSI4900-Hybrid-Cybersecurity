@@ -260,4 +260,5 @@ def main():
 
 
 if __name__ == "__main__":
+    random.seed(42)   # simulated sensor noise, fixed for reproducibility
     main()

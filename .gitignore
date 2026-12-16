@@ -24,3 +24,5 @@ Thumbs.db
 results/*.joblib
 results/*.png
 results/*.csv
+# Office lock files
+~$*

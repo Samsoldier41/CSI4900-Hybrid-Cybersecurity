@@ -1,0 +1,26 @@
+[13:17:43.765] M3 ACTIONNEUR  demarrage : etat initial OFF
+[13:17:43.765] M3 ACTIONNEUR  en attente des commandes du controleur
+[13:17:48.009] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[13:17:48.010] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[13:18:03.082] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[13:18:03.083] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[13:18:07.116] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[13:18:07.118] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[13:18:09.133] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[13:18:09.134] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[13:18:13.165] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[13:18:13.167] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[13:18:15.184] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[13:18:15.186] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[13:18:19.222] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[13:18:19.224] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[13:18:19.558] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[13:18:19.559] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[13:18:42.085] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[13:18:42.086] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[13:18:46.285] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[13:18:46.286] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[13:19:08.691] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[13:19:08.692] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[13:19:18.684] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[13:19:18.686] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF

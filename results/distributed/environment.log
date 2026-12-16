@@ -1,0 +1,63 @@
+[13:17:43.654] ENVIRONNEMENT  demarrage : piece a 18.0 C, exterieur 12.0 C
+[13:17:43.654] ENVIRONNEMENT  en ecoute
+[13:17:43.859] ENVIRONNEMENT  temperature de la piece 17.98 C (mode OFF)
+[13:17:45.900] ENVIRONNEMENT  temperature de la piece 17.78 C (mode OFF)
+[13:17:47.938] ENVIRONNEMENT  temperature de la piece 17.59 C (mode OFF)
+[13:17:48.010] ENVIRONNEMENT  effet de l'actionneur : mode HEAT
+[13:17:49.975] ENVIRONNEMENT  temperature de la piece 18.59 C (mode HEAT)
+[13:17:52.003] ENVIRONNEMENT  temperature de la piece 19.56 C (mode HEAT)
+[13:17:54.045] ENVIRONNEMENT  temperature de la piece 20.49 C (mode HEAT)
+[13:17:56.082] ENVIRONNEMENT  temperature de la piece 21.40 C (mode HEAT)
+[13:17:58.122] ENVIRONNEMENT  temperature de la piece 22.27 C (mode HEAT)
+[13:18:00.160] ENVIRONNEMENT  temperature de la piece 23.11 C (mode HEAT)
+[13:18:02.206] ENVIRONNEMENT  temperature de la piece 23.93 C (mode HEAT)
+[13:18:03.083] ENVIRONNEMENT  effet de l'actionneur : mode OFF
+[13:18:04.253] ENVIRONNEMENT  temperature de la piece 24.01 C (mode OFF)
+[13:18:06.288] ENVIRONNEMENT  temperature de la piece 23.61 C (mode OFF)
+[13:18:07.117] ENVIRONNEMENT  effet de l'actionneur : mode HEAT
+[13:18:08.327] ENVIRONNEMENT  temperature de la piece 23.95 C (mode HEAT)
+[13:18:09.133] ENVIRONNEMENT  effet de l'actionneur : mode OFF
+[13:18:10.361] ENVIRONNEMENT  temperature de la piece 23.90 C (mode OFF)
+[13:18:12.410] ENVIRONNEMENT  temperature de la piece 23.51 C (mode OFF)
+[13:18:13.166] ENVIRONNEMENT  effet de l'actionneur : mode HEAT
+[13:18:14.456] ENVIRONNEMENT  temperature de la piece 23.97 C (mode HEAT)
+[13:18:15.185] ENVIRONNEMENT  effet de l'actionneur : mode OFF
+[13:18:16.499] ENVIRONNEMENT  temperature de la piece 23.92 C (mode OFF)
+[13:18:18.538] ENVIRONNEMENT  temperature de la piece 23.53 C (mode OFF)
+[13:18:19.223] ENVIRONNEMENT  effet de l'actionneur : mode HEAT
+[13:18:19.559] ENVIRONNEMENT  effet de l'actionneur : mode OFF
+[13:18:20.569] ENVIRONNEMENT  temperature de la piece 23.39 C (mode OFF)
+[13:18:22.607] ENVIRONNEMENT  temperature de la piece 23.02 C (mode OFF)
+[13:18:24.652] ENVIRONNEMENT  temperature de la piece 22.65 C (mode OFF)
+[13:18:26.688] ENVIRONNEMENT  temperature de la piece 22.30 C (mode OFF)
+[13:18:28.724] ENVIRONNEMENT  temperature de la piece 21.97 C (mode OFF)
+[13:18:30.768] ENVIRONNEMENT  temperature de la piece 21.64 C (mode OFF)
+[13:18:32.802] ENVIRONNEMENT  temperature de la piece 21.32 C (mode OFF)
+[13:18:34.835] ENVIRONNEMENT  temperature de la piece 21.02 C (mode OFF)
+[13:18:36.882] ENVIRONNEMENT  temperature de la piece 20.72 C (mode OFF)
+[13:18:38.920] ENVIRONNEMENT  temperature de la piece 20.43 C (mode OFF)
+[13:18:40.961] ENVIRONNEMENT  temperature de la piece 20.16 C (mode OFF)
+[13:18:42.085] ENVIRONNEMENT  effet de l'actionneur : mode HEAT
+[13:18:43.010] ENVIRONNEMENT  temperature de la piece 20.48 C (mode HEAT)
+[13:18:45.050] ENVIRONNEMENT  temperature de la piece 21.39 C (mode HEAT)
+[13:18:46.286] ENVIRONNEMENT  effet de l'actionneur : mode OFF
+[13:18:47.086] ENVIRONNEMENT  temperature de la piece 21.78 C (mode OFF)
+[13:18:49.127] ENVIRONNEMENT  temperature de la piece 21.46 C (mode OFF)
+[13:18:51.171] ENVIRONNEMENT  temperature de la piece 21.15 C (mode OFF)
+[13:18:53.211] ENVIRONNEMENT  temperature de la piece 20.85 C (mode OFF)
+[13:18:55.254] ENVIRONNEMENT  temperature de la piece 20.56 C (mode OFF)
+[13:18:57.291] ENVIRONNEMENT  temperature de la piece 20.28 C (mode OFF)
+[13:18:59.335] ENVIRONNEMENT  temperature de la piece 20.01 C (mode OFF)
+[13:19:01.378] ENVIRONNEMENT  temperature de la piece 19.75 C (mode OFF)
+[13:19:03.420] ENVIRONNEMENT  temperature de la piece 19.49 C (mode OFF)
+[13:19:05.461] ENVIRONNEMENT  temperature de la piece 19.24 C (mode OFF)
+[13:19:07.508] ENVIRONNEMENT  temperature de la piece 19.01 C (mode OFF)
+[13:19:08.691] ENVIRONNEMENT  effet de l'actionneur : mode HEAT
+[13:19:09.555] ENVIRONNEMENT  temperature de la piece 19.37 C (mode HEAT)
+[13:19:11.589] ENVIRONNEMENT  temperature de la piece 20.31 C (mode HEAT)
+[13:19:13.630] ENVIRONNEMENT  temperature de la piece 21.22 C (mode HEAT)
+[13:19:15.666] ENVIRONNEMENT  temperature de la piece 22.10 C (mode HEAT)
+[13:19:17.708] ENVIRONNEMENT  temperature de la piece 22.95 C (mode HEAT)
+[13:19:18.685] ENVIRONNEMENT  effet de l'actionneur : mode OFF
+[13:19:19.745] ENVIRONNEMENT  temperature de la piece 23.06 C (mode OFF)
+[13:19:21.782] ENVIRONNEMENT  temperature de la piece 22.70 C (mode OFF)

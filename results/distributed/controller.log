@@ -1,0 +1,264 @@
+[13:17:44.828] M2 CONTROLEUR  demarrage : etat STOPPED, consigne 22.0 C, sources autorisees ['authorized_user']
+[13:17:44.828] M2 CONTROLEUR  en ecoute (capteur, postes clients)
+[13:17:44.942] M2 CONTROLEUR  <- M1 CAPTEUR : 17.88 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[13:17:45.951] M2 CONTROLEUR  <- M1 CAPTEUR : 17.81 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[13:17:46.960] M2 CONTROLEUR  <- M1 CAPTEUR : 17.68 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[13:17:47.966] M2 CONTROLEUR  <- M1 CAPTEUR : 17.61 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[13:17:47.993] M2 CONTROLEUR  <- M4 UTILISATEUR : START (seq 1, source authorized_user)
+[13:17:48.008] M2 CONTROLEUR     avis ML : NORMAL (score 0.04)
+[13:17:48.009] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> systeme demarre (RUNNING)
+[13:17:48.009] M2 CONTROLEUR  decision de regulation : 17.61 C < consigne 22.0 C -> chauffage necessaire
+[13:17:48.010] M2 CONTROLEUR  actionneur confirme : etat HEAT
+[13:17:48.975] M2 CONTROLEUR  <- M1 CAPTEUR : 18.08 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[13:17:49.983] M2 CONTROLEUR  <- M1 CAPTEUR : 18.55 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[13:17:50.991] M2 CONTROLEUR  <- M1 CAPTEUR : 19.07 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[13:17:51.998] M2 CONTROLEUR  <- M1 CAPTEUR : 19.42 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[13:17:53.003] M2 CONTROLEUR  <- M1 CAPTEUR : 19.93 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[13:17:54.012] M2 CONTROLEUR  <- M1 CAPTEUR : 20.36 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[13:17:55.021] M2 CONTROLEUR  <- M1 CAPTEUR : 20.88 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[13:17:56.025] M2 CONTROLEUR  <- M1 CAPTEUR : 21.34 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[13:17:57.031] M2 CONTROLEUR  <- M1 CAPTEUR : 21.70 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[13:17:57.093] M2 CONTROLEUR  <- M4 UTILISATEUR : SET_TEMPERATURE 24.0 (seq 2, source authorized_user)
+[13:17:57.106] M2 CONTROLEUR     avis ML : NORMAL (score 0.00)
+[13:17:57.106] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> nouvelle consigne 24.0 C
+[13:17:58.040] M2 CONTROLEUR  <- M1 CAPTEUR : 22.16 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:17:59.049] M2 CONTROLEUR  <- M1 CAPTEUR : 22.64 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:00.056] M2 CONTROLEUR  <- M1 CAPTEUR : 23.07 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:01.063] M2 CONTROLEUR  <- M1 CAPTEUR : 23.42 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:02.072] M2 CONTROLEUR  <- M1 CAPTEUR : 23.90 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:03.080] M2 CONTROLEUR  <- M1 CAPTEUR : 24.26 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:03.081] M2 CONTROLEUR  decision de regulation : consigne atteinte -> arret de l'actionneur
+[13:18:03.083] M2 CONTROLEUR  actionneur confirme : etat OFF
+[13:18:03.161] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 3, source authorized_user)
+[13:18:03.177] M2 CONTROLEUR     avis ML : NORMAL (score 0.03)
+[13:18:03.177] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : RUNNING, 24.26 C, consigne 24.0 C
+[13:18:03.202] M2 CONTROLEUR  <- M5 ATTAQUANT : SET_TEMPERATURE 30.0 (seq 3, source authorized_user)
+[13:18:03.214] M2 CONTROLEUR     avis ML : NORMAL (score 0.32)
+[13:18:03.215] M2 CONTROLEUR     decision SPARK : REJECT (REPLAYED_COMMAND) -> commande NON executee, ecrite au journal de securite
+[13:18:04.090] M2 CONTROLEUR  <- M1 CAPTEUR : 24.05 C (consigne 24.0 C, RUNNING, actionneur OFF)
+[13:18:05.098] M2 CONTROLEUR  <- M1 CAPTEUR : 23.83 C (consigne 24.0 C, RUNNING, actionneur OFF)
+[13:18:06.107] M2 CONTROLEUR  <- M1 CAPTEUR : 23.69 C (consigne 24.0 C, RUNNING, actionneur OFF)
+[13:18:07.115] M2 CONTROLEUR  <- M1 CAPTEUR : 23.47 C (consigne 24.0 C, RUNNING, actionneur OFF)
+[13:18:07.115] M2 CONTROLEUR  decision de regulation : 23.47 C < consigne 24.0 C -> chauffage necessaire
+[13:18:07.118] M2 CONTROLEUR  actionneur confirme : etat HEAT
+[13:18:07.285] M2 CONTROLEUR  <- M5 ATTAQUANT : SET_TEMPERATURE 80.0 (seq 4, source authorized_user)
+[13:18:07.300] M2 CONTROLEUR     avis ML : NORMAL (score 0.00)
+[13:18:07.301] M2 CONTROLEUR     decision SPARK : REJECT (INVALID_TEMPERATURE) -> commande NON executee, ecrite au journal de securite
+[13:18:08.125] M2 CONTROLEUR  <- M1 CAPTEUR : 23.84 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:09.131] M2 CONTROLEUR  <- M1 CAPTEUR : 24.15 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:09.131] M2 CONTROLEUR  decision de regulation : consigne atteinte -> arret de l'actionneur
+[13:18:09.134] M2 CONTROLEUR  actionneur confirme : etat OFF
+[13:18:10.143] M2 CONTROLEUR  <- M1 CAPTEUR : 24.02 C (consigne 24.0 C, RUNNING, actionneur OFF)
+[13:18:11.148] M2 CONTROLEUR  <- M1 CAPTEUR : 23.80 C (consigne 24.0 C, RUNNING, actionneur OFF)
+[13:18:11.370] M2 CONTROLEUR  <- M5 ATTAQUANT : START (seq 4, source authorized_user)
+[13:18:11.386] M2 CONTROLEUR     avis ML : NORMAL (score 0.23)
+[13:18:11.387] M2 CONTROLEUR     decision SPARK : REJECT (INVALID_TRANSITION) -> commande NON executee, ecrite au journal de securite
+[13:18:12.157] M2 CONTROLEUR  <- M1 CAPTEUR : 23.60 C (consigne 24.0 C, RUNNING, actionneur OFF)
+[13:18:13.164] M2 CONTROLEUR  <- M1 CAPTEUR : 23.40 C (consigne 24.0 C, RUNNING, actionneur OFF)
+[13:18:13.164] M2 CONTROLEUR  decision de regulation : 23.40 C < consigne 24.0 C -> chauffage necessaire
+[13:18:13.167] M2 CONTROLEUR  actionneur confirme : etat HEAT
+[13:18:14.176] M2 CONTROLEUR  <- M1 CAPTEUR : 23.81 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:15.183] M2 CONTROLEUR  <- M1 CAPTEUR : 24.17 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:15.183] M2 CONTROLEUR  decision de regulation : consigne atteinte -> arret de l'actionneur
+[13:18:15.186] M2 CONTROLEUR  actionneur confirme : etat OFF
+[13:18:15.455] M2 CONTROLEUR  <- M5 ATTAQUANT : STOP (seq 4, source unauthorized_user)
+[13:18:15.470] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:15.471] M2 CONTROLEUR     decision SPARK : REJECT (UNAUTHORIZED_SOURCE) -> commande NON executee, ecrite au journal de securite
+[13:18:16.194] M2 CONTROLEUR  <- M1 CAPTEUR : 24.02 C (consigne 24.0 C, RUNNING, actionneur OFF)
+[13:18:17.203] M2 CONTROLEUR  <- M1 CAPTEUR : 23.85 C (consigne 24.0 C, RUNNING, actionneur OFF)
+[13:18:18.212] M2 CONTROLEUR  <- M1 CAPTEUR : 23.57 C (consigne 24.0 C, RUNNING, actionneur OFF)
+[13:18:19.221] M2 CONTROLEUR  <- M1 CAPTEUR : 23.39 C (consigne 24.0 C, RUNNING, actionneur OFF)
+[13:18:19.221] M2 CONTROLEUR  decision de regulation : 23.39 C < consigne 24.0 C -> chauffage necessaire
+[13:18:19.224] M2 CONTROLEUR  actionneur confirme : etat HEAT
+[13:18:19.541] M2 CONTROLEUR  <- M5 ATTAQUANT : message illisible (JSON invalide)
+[13:18:19.558] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 0.70)
+[13:18:19.558] M2 CONTROLEUR     ENTREE EN ETAT SUR (5 rejets recents) : systeme arrete, seul STATUS est accepte
+[13:18:19.558] M2 CONTROLEUR     decision SPARK : REJECT (INVALID_MESSAGE) -> commande NON executee, ecrite au journal de securite
+[13:18:19.558] M2 CONTROLEUR  decision de regulation : systeme arrete -> arret de l'actionneur
+[13:18:19.559] M2 CONTROLEUR  actionneur confirme : etat OFF
+[13:18:20.231] M2 CONTROLEUR  <- M1 CAPTEUR : 23.42 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:21.240] M2 CONTROLEUR  <- M1 CAPTEUR : 23.24 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:22.249] M2 CONTROLEUR  <- M1 CAPTEUR : 23.09 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:23.258] M2 CONTROLEUR  <- M1 CAPTEUR : 22.87 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:23.657] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 4, source authorized_user)
+[13:18:23.670] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 0.78)
+[13:18:23.670] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:24.265] M2 CONTROLEUR  <- M1 CAPTEUR : 22.73 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:25.273] M2 CONTROLEUR  <- M1 CAPTEUR : 22.58 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:26.280] M2 CONTROLEUR  <- M1 CAPTEUR : 22.33 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:26.727] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 4, source authorized_user)
+[13:18:26.743] M2 CONTROLEUR     avis ML : NORMAL (score 0.41)
+[13:18:26.744] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : STOPPED, 22.33 C, consigne 24.0 C
+[13:18:27.290] M2 CONTROLEUR  <- M1 CAPTEUR : 22.20 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:28.299] M2 CONTROLEUR  <- M1 CAPTEUR : 22.10 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:29.305] M2 CONTROLEUR  <- M1 CAPTEUR : 21.90 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:29.800] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 5, source authorized_user)
+[13:18:29.816] M2 CONTROLEUR     avis ML : NORMAL (score 0.41)
+[13:18:29.816] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : STOPPED, 21.9 C, consigne 24.0 C
+[13:18:30.314] M2 CONTROLEUR  <- M1 CAPTEUR : 21.74 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:31.323] M2 CONTROLEUR  <- M1 CAPTEUR : 21.53 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:32.332] M2 CONTROLEUR  <- M1 CAPTEUR : 21.39 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:32.874] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 6, source authorized_user)
+[13:18:32.889] M2 CONTROLEUR     avis ML : NORMAL (score 0.41)
+[13:18:32.890] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : STOPPED, 21.39 C, consigne 24.0 C
+[13:18:33.340] M2 CONTROLEUR  <- M1 CAPTEUR : 21.25 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:34.348] M2 CONTROLEUR  <- M1 CAPTEUR : 21.13 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:35.352] M2 CONTROLEUR  <- M1 CAPTEUR : 20.91 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:35.946] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 7, source authorized_user)
+[13:18:35.962] M2 CONTROLEUR     avis ML : NORMAL (score 0.41)
+[13:18:35.962] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : STOPPED, 20.91 C, consigne 24.0 C
+[13:18:36.356] M2 CONTROLEUR  <- M1 CAPTEUR : 20.79 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:37.361] M2 CONTROLEUR  <- M1 CAPTEUR : 20.65 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:38.370] M2 CONTROLEUR  <- M1 CAPTEUR : 20.53 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:39.015] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 8, source authorized_user)
+[13:18:39.029] M2 CONTROLEUR     avis ML : NORMAL (score 0.41)
+[13:18:39.030] M2 CONTROLEUR     SORTIE DE L'ETAT SUR : les commandes normales sont de nouveau acceptees
+[13:18:39.030] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : STOPPED, 20.53 C, consigne 24.0 C
+[13:18:39.376] M2 CONTROLEUR  <- M1 CAPTEUR : 20.42 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:40.384] M2 CONTROLEUR  <- M1 CAPTEUR : 20.24 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:41.390] M2 CONTROLEUR  <- M1 CAPTEUR : 20.14 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:42.070] M2 CONTROLEUR  <- M4 UTILISATEUR : START (seq 9, source authorized_user)
+[13:18:42.084] M2 CONTROLEUR     avis ML : NORMAL (score 0.26)
+[13:18:42.085] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> systeme demarre (RUNNING)
+[13:18:42.085] M2 CONTROLEUR  decision de regulation : 20.14 C < consigne 24.0 C -> chauffage necessaire
+[13:18:42.086] M2 CONTROLEUR  actionneur confirme : etat HEAT
+[13:18:42.397] M2 CONTROLEUR  <- M1 CAPTEUR : 20.23 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:43.407] M2 CONTROLEUR  <- M1 CAPTEUR : 20.56 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:44.414] M2 CONTROLEUR  <- M1 CAPTEUR : 21.03 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:45.423] M2 CONTROLEUR  <- M1 CAPTEUR : 21.53 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:18:46.138] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 10, source authorized_user)
+[13:18:46.153] M2 CONTROLEUR     avis ML : NORMAL (score 0.31)
+[13:18:46.153] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : RUNNING, 21.53 C, consigne 24.0 C
+[13:18:46.166] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 11, source authorized_user)
+[13:18:46.180] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.180] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.193] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 12, source authorized_user)
+[13:18:46.207] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.207] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.220] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 13, source authorized_user)
+[13:18:46.233] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.233] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.246] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 14, source authorized_user)
+[13:18:46.259] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.259] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.272] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 15, source authorized_user)
+[13:18:46.285] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.285] M2 CONTROLEUR     ENTREE EN ETAT SUR (5 rejets recents) : systeme arrete, seul STATUS est accepte
+[13:18:46.285] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.285] M2 CONTROLEUR  decision de regulation : systeme arrete -> arret de l'actionneur
+[13:18:46.286] M2 CONTROLEUR  actionneur confirme : etat OFF
+[13:18:46.299] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 16, source authorized_user)
+[13:18:46.311] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.312] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.325] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 17, source authorized_user)
+[13:18:46.337] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.337] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.350] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 18, source authorized_user)
+[13:18:46.362] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.362] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.375] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 19, source authorized_user)
+[13:18:46.388] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.388] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.401] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 20, source authorized_user)
+[13:18:46.413] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.414] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.427] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 21, source authorized_user)
+[13:18:46.439] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.439] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.439] M2 CONTROLEUR  <- M1 CAPTEUR : 21.89 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:46.452] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 22, source authorized_user)
+[13:18:46.464] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.464] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.477] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 23, source authorized_user)
+[13:18:46.489] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.490] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.503] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 24, source authorized_user)
+[13:18:46.515] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.515] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.528] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 25, source authorized_user)
+[13:18:46.540] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.540] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.553] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 26, source authorized_user)
+[13:18:46.565] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.566] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.578] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 27, source authorized_user)
+[13:18:46.590] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.590] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.603] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 28, source authorized_user)
+[13:18:46.615] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.616] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:46.628] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 29, source authorized_user)
+[13:18:46.640] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[13:18:46.640] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[13:18:47.448] M2 CONTROLEUR  <- M1 CAPTEUR : 21.77 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:48.457] M2 CONTROLEUR  <- M1 CAPTEUR : 21.58 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:49.463] M2 CONTROLEUR  <- M1 CAPTEUR : 21.40 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:50.247] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 11, source authorized_user)
+[13:18:50.260] M2 CONTROLEUR     avis ML : NORMAL (score 0.25)
+[13:18:50.260] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : STOPPED, 21.4 C, consigne 24.0 C
+[13:18:50.472] M2 CONTROLEUR  <- M1 CAPTEUR : 21.31 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:51.478] M2 CONTROLEUR  <- M1 CAPTEUR : 21.12 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:52.487] M2 CONTROLEUR  <- M1 CAPTEUR : 20.95 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:53.317] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 12, source authorized_user)
+[13:18:53.332] M2 CONTROLEUR     avis ML : NORMAL (score 0.00)
+[13:18:53.333] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : STOPPED, 20.95 C, consigne 24.0 C
+[13:18:53.496] M2 CONTROLEUR  <- M1 CAPTEUR : 20.81 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:54.505] M2 CONTROLEUR  <- M1 CAPTEUR : 20.71 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:55.514] M2 CONTROLEUR  <- M1 CAPTEUR : 20.51 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:56.392] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 13, source authorized_user)
+[13:18:56.407] M2 CONTROLEUR     avis ML : NORMAL (score 0.00)
+[13:18:56.408] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : STOPPED, 20.51 C, consigne 24.0 C
+[13:18:56.520] M2 CONTROLEUR  <- M1 CAPTEUR : 20.42 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:57.528] M2 CONTROLEUR  <- M1 CAPTEUR : 20.25 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:58.534] M2 CONTROLEUR  <- M1 CAPTEUR : 20.16 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:18:59.465] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 14, source authorized_user)
+[13:18:59.480] M2 CONTROLEUR     avis ML : NORMAL (score 0.00)
+[13:18:59.481] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : STOPPED, 20.16 C, consigne 24.0 C
+[13:18:59.540] M2 CONTROLEUR  <- M1 CAPTEUR : 20.00 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:19:00.548] M2 CONTROLEUR  <- M1 CAPTEUR : 19.83 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:19:01.557] M2 CONTROLEUR  <- M1 CAPTEUR : 19.73 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:19:02.530] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 15, source authorized_user)
+[13:19:02.545] M2 CONTROLEUR     avis ML : NORMAL (score 0.00)
+[13:19:02.546] M2 CONTROLEUR     SORTIE DE L'ETAT SUR : les commandes normales sont de nouveau acceptees
+[13:19:02.546] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : STOPPED, 19.73 C, consigne 24.0 C
+[13:19:02.562] M2 CONTROLEUR  <- M1 CAPTEUR : 19.60 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:19:03.570] M2 CONTROLEUR  <- M1 CAPTEUR : 19.54 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:19:04.578] M2 CONTROLEUR  <- M1 CAPTEUR : 19.40 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:19:05.581] M2 CONTROLEUR  <- M1 CAPTEUR : 19.19 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:19:05.601] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 16, source authorized_user)
+[13:19:05.617] M2 CONTROLEUR     avis ML : NORMAL (score 0.00)
+[13:19:05.618] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : STOPPED, 19.19 C, consigne 24.0 C
+[13:19:06.590] M2 CONTROLEUR  <- M1 CAPTEUR : 19.11 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:19:07.598] M2 CONTROLEUR  <- M1 CAPTEUR : 19.05 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:19:08.607] M2 CONTROLEUR  <- M1 CAPTEUR : 18.90 C (consigne 24.0 C, STOPPED, actionneur OFF)
+[13:19:08.674] M2 CONTROLEUR  <- M4 UTILISATEUR : START (seq 17, source authorized_user)
+[13:19:08.690] M2 CONTROLEUR     avis ML : NORMAL (score 0.00)
+[13:19:08.691] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> systeme demarre (RUNNING)
+[13:19:08.691] M2 CONTROLEUR  decision de regulation : 18.90 C < consigne 24.0 C -> chauffage necessaire
+[13:19:08.692] M2 CONTROLEUR  actionneur confirme : etat HEAT
+[13:19:09.614] M2 CONTROLEUR  <- M1 CAPTEUR : 19.36 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:19:10.623] M2 CONTROLEUR  <- M1 CAPTEUR : 19.89 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:19:11.632] M2 CONTROLEUR  <- M1 CAPTEUR : 20.30 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:19:12.641] M2 CONTROLEUR  <- M1 CAPTEUR : 20.79 C (consigne 24.0 C, RUNNING, actionneur HEAT)
+[13:19:12.745] M2 CONTROLEUR  <- M4 UTILISATEUR : SET_TEMPERATURE 23.0 (seq 18, source authorized_user)
+[13:19:12.745] M2 CONTROLEUR     unite ML injoignable -> SPARK decidera avec les regles seules
+[13:19:12.746] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> nouvelle consigne 23.0 C
+[13:19:13.648] M2 CONTROLEUR  <- M1 CAPTEUR : 21.23 C (consigne 23.0 C, RUNNING, actionneur HEAT)
+[13:19:14.653] M2 CONTROLEUR  <- M1 CAPTEUR : 21.71 C (consigne 23.0 C, RUNNING, actionneur HEAT)
+[13:19:15.661] M2 CONTROLEUR  <- M1 CAPTEUR : 21.99 C (consigne 23.0 C, RUNNING, actionneur HEAT)
+[13:19:15.795] M2 CONTROLEUR  <- M5 ATTAQUANT : SET_TEMPERATURE 80.0 (seq 19, source authorized_user)
+[13:19:15.795] M2 CONTROLEUR     unite ML injoignable -> SPARK decidera avec les regles seules
+[13:19:15.795] M2 CONTROLEUR     decision SPARK : REJECT (INVALID_TEMPERATURE) -> commande NON executee, ecrite au journal de securite
+[13:19:16.668] M2 CONTROLEUR  <- M1 CAPTEUR : 22.46 C (consigne 23.0 C, RUNNING, actionneur HEAT)
+[13:19:17.675] M2 CONTROLEUR  <- M1 CAPTEUR : 22.85 C (consigne 23.0 C, RUNNING, actionneur HEAT)
+[13:19:18.683] M2 CONTROLEUR  <- M1 CAPTEUR : 23.28 C (consigne 23.0 C, RUNNING, actionneur HEAT)
+[13:19:18.683] M2 CONTROLEUR  decision de regulation : consigne atteinte -> arret de l'actionneur
+[13:19:18.686] M2 CONTROLEUR  actionneur confirme : etat OFF
+[13:19:19.693] M2 CONTROLEUR  <- M1 CAPTEUR : 23.06 C (consigne 23.0 C, RUNNING, actionneur OFF)
+[13:19:20.183] M2 CONTROLEUR  <- M4 UTILISATEUR : STATUS (seq 19, source authorized_user)
+[13:19:20.195] M2 CONTROLEUR     avis ML : NORMAL (score 0.30)
+[13:19:20.195] M2 CONTROLEUR     unite SPARK injoignable -> REJET par defaut (fail closed), arret du systeme
+[13:19:20.195] M2 CONTROLEUR     decision SPARK : REJECT (SPARK_UNAVAILABLE) -> commande NON executee, ecrite au journal de securite
+[13:19:20.703] M2 CONTROLEUR  <- M1 CAPTEUR : 22.92 C (consigne 23.0 C, STOPPED, actionneur OFF)
+[13:19:21.711] M2 CONTROLEUR  <- M1 CAPTEUR : 22.77 C (consigne 23.0 C, STOPPED, actionneur OFF)
+[13:19:22.720] M2 CONTROLEUR  <- M1 CAPTEUR : 22.57 C (consigne 23.0 C, STOPPED, actionneur OFF)

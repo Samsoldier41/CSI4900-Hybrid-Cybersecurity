@@ -1,0 +1,21 @@
+Loading normal dataset...
+Generating real attack traffic...
+
+Full dataset built.
+Total records: 1300
+
+Label counts:
+label
+normal    1000
+attack     300
+Name: count, dtype: int64
+
+Attack type counts:
+attack_type
+none            1000
+flooding         200
+replay            50
+unauthorized      50
+Name: count, dtype: int64
+
+Saved to: /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/data/ml_dataset_full.csv
