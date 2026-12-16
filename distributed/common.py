@@ -14,6 +14,7 @@ real executions.
 
 import json
 import os
+import os
 import socket
 import socketserver
 import sys
@@ -136,7 +137,11 @@ def serve(machine, handler_function):
             line = self.rfile.readline().decode(errors="replace")
             if not line:
                 return
-            reply = handler_function(line)
+            if line.startswith('{"type": "PING"'):
+                # connection check between processes (see connect())
+                reply = {"pong": machine, "pid": os.getpid(), "port": PORTS[machine]}
+            else:
+                reply = handler_function(line)
             self.wfile.write((json.dumps(reply) + "\n").encode())
 
     class Server(socketserver.ThreadingTCPServer):
@@ -145,6 +150,26 @@ def serve(machine, handler_function):
 
     server = Server((HOST, PORTS[machine]), Handler)
     return server
+
+
+def listening(log, machine):
+    """Startup line of a server process: its pid and TCP address."""
+    log(f"processus pid {os.getpid()} en ecoute sur {HOST}:{PORTS[machine]} (TCP)")
+
+
+def connect(sender, receiver, log, timeout=30.0):
+    """
+    Wait for another machine, then check the link with a PING message.
+    Logs the address and pid of the peer, so the connection between the
+    processes is visible in each terminal.
+    """
+    log(f"connexion a {NAMES[receiver]} ({HOST}:{PORTS[receiver]}) ...")
+    if not wait_for(receiver, timeout):
+        log(f"{NAMES[receiver]} injoignable apres {timeout:.0f} s")
+        return False
+    r = send(sender, receiver, {"type": "PING"}, label="PING")
+    log(f"connexion etablie avec {NAMES[receiver]} (pid {r['pid']}, port {r['port']})")
+    return True
 
 
 def wait_for(machine, timeout=15.0):

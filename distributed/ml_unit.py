@@ -17,7 +17,7 @@ import json
 import threading
 import time
 
-from common import Logger, reply_label, serve
+from common import Logger, listening, reply_label, serve
 from ml.detector import MLThreatDetector
 
 log = Logger("ml")
@@ -83,5 +83,9 @@ if __name__ == "__main__":
     log("demarrage : chargement du modele Random Forest")
     detector = MLThreatDetector()
     server = serve("ml", handle)
-    log("en ecoute des evenements a analyser")
-    server.serve_forever()
+    listening(log, "ml")
+    log("en attente des evenements a analyser")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        log("arret du processus demande (Ctrl+C) : le port est ferme")

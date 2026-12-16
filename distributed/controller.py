@@ -26,7 +26,7 @@ import threading
 import time
 from datetime import datetime
 
-from common import NAMES, SECURITY_LOG, Logger, reply_label, send, serve
+from common import NAMES, SECURITY_LOG, Logger, connect, listening, reply_label, send, serve
 
 AUTHORIZED_SOURCES = {"authorized_user"}
 COMMANDS = {"START", "STOP", "STATUS", "SET_TEMPERATURE"}
@@ -239,5 +239,11 @@ if __name__ == "__main__":
     log(f"demarrage : etat {st['system_state']}, consigne {st['setpoint']} C, "
         f"sources autorisees {sorted(AUTHORIZED_SOURCES)}")
     server = serve("controller", handle)
-    log("en ecoute (capteur, postes clients)")
-    server.serve_forever()
+    listening(log, "controller")
+    for peer in ("environment", "actuator", "ml", "spark"):
+        connect("controller", peer, log, timeout=5.0)
+    log("pret : en attente du capteur et des postes clients")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        log("arret du processus demande (Ctrl+C) : le port est ferme")

@@ -189,8 +189,15 @@ def temperature_plot():
     sec = [(datetime.strptime(p[0], "%H:%M:%S.%f") - t0).total_seconds() for p in pts]
     fig, ax = plt.subplots(figsize=(13, 4.6))
     for i in range(len(pts) - 1):
+        if pts[i][3] != "RUNNING":
+            ax.axvspan(sec[i], sec[i + 1], ymin=0, ymax=0.06, color="#90A4AE", lw=0)
         if pts[i][4] == "HEAT":
             ax.axvspan(sec[i], sec[i + 1], color="#FFCCBC", lw=0)
+    # restart points: the system goes back to RUNNING only on an accepted START
+    for i in range(1, len(pts)):
+        if pts[i][3] == "RUNNING" and pts[i - 1][3] != "RUNNING" and sec[i] > 5:
+            ax.annotate("START accepte", (sec[i], 17.0), xytext=(sec[i] + 1, 17.6), fontsize=9,
+                        color="#2E7D32", arrowprops=dict(arrowstyle="->", color="#2E7D32"))
     ax.plot(sec, [p[1] for p in pts], color="#BF360C", lw=2.2, label="temperature mesuree par M1")
     ax.step(sec, [p[2] for p in pts], where="post", color="#1565C0", lw=1.8, ls="--", label="consigne (M2)")
     base = datetime.strptime(tod(markers[0]["t"]), "%H:%M:%S.%f")
@@ -200,10 +207,11 @@ def temperature_plot():
         ax.axvline(s, color="#78909C", lw=0.8)
         ax.text(s + 0.5, 25.3, tag, fontsize=12, fontweight="bold", color="#455A64")
     ax.fill_between([], [], color="#FFCCBC", label="chauffage actif (M3)")
+    ax.fill_between([], [], color="#90A4AE", label="systeme arrete (STOPPED)")
     ax.set_xlabel("temps (s)")
     ax.set_ylabel("temperature (C)")
     ax.set_ylim(16.5, 26)
-    ax.legend(loc="lower right", fontsize=10)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, fontsize=10, frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(OUT / "temperature.png", dpi=150)
