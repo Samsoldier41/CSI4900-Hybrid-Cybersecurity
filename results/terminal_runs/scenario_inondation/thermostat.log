@@ -1,0 +1,29 @@
+[16:17:30.646] M1 CAPTEUR     demarrage (pid 20499) : periode d'acquisition 1.0 s, bruit +/-0.05 C
+[16:17:30.646] M1 CAPTEUR     connexion a ENVIRONNEMENT (127.0.0.1:5100) ...
+[16:17:30.648] M1 CAPTEUR     connexion etablie avec ENVIRONNEMENT (pid 20447, port 5100)
+[16:17:30.648] M1 CAPTEUR     connexion a M2 CONTROLEUR (127.0.0.1:5102) ...
+[16:17:30.648] M1 CAPTEUR     connexion etablie avec M2 CONTROLEUR (pid 20489, port 5102)
+[16:17:30.649] M1 CAPTEUR     mesure 17.36 C -> envoyee au controleur
+[16:17:31.653] M1 CAPTEUR     mesure 17.26 C -> envoyee au controleur
+[16:17:32.662] M1 CAPTEUR     mesure 17.10 C -> envoyee au controleur
+[16:17:33.671] M1 CAPTEUR     mesure 17.01 C -> envoyee au controleur
+[16:17:34.680] M1 CAPTEUR     mesure 16.99 C -> envoyee au controleur
+[16:17:35.688] M1 CAPTEUR     mesure 17.18 C -> envoyee au controleur
+[16:17:36.697] M1 CAPTEUR     mesure 17.65 C -> envoyee au controleur
+[16:17:37.706] M1 CAPTEUR     mesure 18.20 C -> envoyee au controleur
+[16:17:38.715] M1 CAPTEUR     mesure 18.63 C -> envoyee au controleur
+[16:17:39.723] M1 CAPTEUR     mesure 19.17 C -> envoyee au controleur
+[16:17:40.732] M1 CAPTEUR     mesure 19.67 C -> envoyee au controleur
+[16:17:41.736] M1 CAPTEUR     mesure 20.07 C -> envoyee au controleur
+[16:17:42.745] M1 CAPTEUR     mesure 19.92 C -> envoyee au controleur
+[16:17:43.754] M1 CAPTEUR     mesure 19.78 C -> envoyee au controleur
+[16:17:44.763] M1 CAPTEUR     mesure 19.73 C -> envoyee au controleur
+[16:17:45.771] M1 CAPTEUR     mesure 19.57 C -> envoyee au controleur
+[16:17:46.779] M1 CAPTEUR     mesure 19.48 C -> envoyee au controleur
+[16:17:47.784] M1 CAPTEUR     mesure 19.30 C -> envoyee au controleur
+[16:17:48.789] M1 CAPTEUR     mesure 19.20 C -> envoyee au controleur
+[16:17:49.798] M1 CAPTEUR     mesure 19.07 C -> envoyee au controleur
+[16:17:50.805] M1 CAPTEUR     mesure 19.03 C -> envoyee au controleur
+[16:17:51.814] M1 CAPTEUR     mesure 18.89 C -> envoyee au controleur
+[16:17:52.823] M1 CAPTEUR     mesure 18.73 C -> envoyee au controleur
+[16:17:53.257] M1 CAPTEUR     arret du capteur (Ctrl+C)

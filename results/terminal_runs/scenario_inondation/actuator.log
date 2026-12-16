@@ -1,0 +1,10 @@
+[16:17:24.723] M3 ACTIONNEUR  demarrage : etat initial OFF
+[16:17:24.723] M3 ACTIONNEUR  processus pid 20457 en ecoute sur 127.0.0.1:5103 (TCP)
+[16:17:24.723] M3 ACTIONNEUR  connexion a ENVIRONNEMENT (127.0.0.1:5100) ...
+[16:17:24.724] M3 ACTIONNEUR  connexion etablie avec ENVIRONNEMENT (pid 20447, port 5100)
+[16:17:24.725] M3 ACTIONNEUR  en attente des commandes du controleur
+[16:17:35.175] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[16:17:35.176] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[16:17:41.787] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[16:17:41.788] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[16:17:53.257] M3 ACTIONNEUR  arret du processus demande (Ctrl+C) : le port est ferme
