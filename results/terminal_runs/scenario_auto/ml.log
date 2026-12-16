@@ -1,0 +1,9 @@
+[16:16:00.625] M6 ML          demarrage : chargement du modele Random Forest
+[16:16:01.262] M6 ML          processus pid 20277 en ecoute sur 127.0.0.1:5106 (TCP)
+[16:16:01.262] M6 ML          en attente des evenements a analyser
+[16:16:10.412] M6 ML          START           intervalle=5.000s source=authorized_user rejets_recents=0 -> NORMAL (score 0.04)
+[16:16:24.515] M6 ML          SET_TEMPERATURE intervalle=14.105s source=authorized_user rejets_recents=0 -> NORMAL (score 0.00)
+[16:16:34.585] M6 ML          STATUS          intervalle=10.068s source=authorized_user rejets_recents=0 -> NORMAL (score 0.03)
+[16:16:40.761] M6 ML          SET_TEMPERATURE intervalle=6.176s source=authorized_user rejets_recents=0 -> NORMAL (score 0.01)
+[16:16:45.353] M6 ML          SET_TEMPERATURE intervalle=4.591s source=authorized_user rejets_recents=0 -> NORMAL (score 0.00)
+[16:16:54.032] M6 ML          arret du processus demande (Ctrl+C) : le port est ferme

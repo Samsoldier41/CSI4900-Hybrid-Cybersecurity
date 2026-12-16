@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RES = ROOT / "results"
 FIG = HERE / "figures"
+CAP = HERE / "captures"          # real Terminal screenshots (launch_terminals.sh)
 OUT = HERE / "CSI4900_presentation_finale.pptx"
 
 NAVY = RGBColor(0x0B, 0x25, 0x45)
@@ -275,13 +276,27 @@ def code(slide, x, y, w, h, lines, size=11):
         p = tf.paragraphs[0] if first else tf.add_paragraph()
         first = False
         p.line_spacing = 1.0
-        color = RGBColor(0x6A, 0x99, 0x55) if line.strip().startswith("--") else RGBColor(0xE6, 0xE6, 0xE6)
+        body = line.lstrip(" 0123456789")
+        color = RGBColor(0x6A, 0x99, 0x55) if body.startswith(("--", "#")) else RGBColor(0xE6, 0xE6, 0xE6)
         r = p.add_run()
         r.text = line if line else " "
         r.font.name = MONO
         r.font.size = Pt(size)
         r.font.color.rgb = color
     return bg
+
+
+def excerpt(path, first, last=None, count=None):
+    """Verbatim lines of a source file, prefixed with their line numbers.
+    first/last: text the first/last line starts with (after indentation)."""
+    lines = (ROOT / path).read_text().splitlines()
+    i = next(k for k, l in enumerate(lines) if l.strip().startswith(first))
+    j = i + count - 1 if count else next(k for k in range(i, len(lines)) if lines[k].strip().startswith(last))
+    return [f"{k + 1:>3} {lines[k]}" for k in range(i, j + 1)]
+
+
+def caption(slide, x, y, w, txt):
+    text(slide, x, y, w, 0.3, txt, size=11, color=GREY, italic=True)
 
 
 # ------------------------------------------------------------------ 1. title
@@ -415,7 +430,46 @@ notes(s, "SAMI (45 s). Le tableau décrit chaque machine : son fichier, sa logiq
          "perd de la chaleur vers l'extérieur et le chauffage en ajoute. Le temps est accéléré pour la "
          "démonstration.")
 
-# ------------------------------------------------------------------ 5. sequence normal
+# ------------------------------------------------------------------ 5. simulator code
+
+s = new_slide("Le code du simulateur distribué", "Ibrahim",
+              "Extraits réels (numéros de ligne du dépôt) : un message = une connexion TCP = une ligne JSON")
+send_lines = excerpt("distributed/common.py", "def send(", count=1) + \
+             excerpt("distributed/common.py", "trace(sender, receiver, label or", "return json.loads(reply)")
+handle_lines = excerpt("distributed/common.py", "class Handler(", "self.wfile.write(")
+text(s, 0.55, 1.5, 5.9, 0.3, "distributed/common.py : envoi et réception (toutes les machines)", size=12, bold=True, color=NAVY)
+code(s, 0.55, 1.82, 5.9, 5.1, send_lines + [""] + handle_lines, size=9)
+ml_lines = excerpt("distributed/controller.py", "# 1. ML unit", count=1) + \
+           excerpt("distributed/controller.py", "ml = None", "log(\"   unite ML injoignable")
+sp_lines = excerpt("distributed/controller.py", "# 2. SPARK unit", "decision, reason = res[")
+fc_lines = excerpt("distributed/controller.py", "decision, reason = \"REJECT\", \"SPARK_UNAVAILABLE\"", count=1)
+ex_lines = excerpt("distributed/controller.py", "# 3. execute only accepted", "log(f\"   decision SPARK : REJECT")
+text(s, 6.7, 1.5, 6.1, 0.3, "distributed/controller.py : process_command()", size=12, bold=True, color=NAVY)
+code(s, 6.7, 1.82, 6.1, 5.1, ml_lines + [""] + sp_lines + ["    ...  # SPARK injoignable :"] + fc_lines + [""] + ex_lines, size=9)
+notes(s, "IBRAHIM (45 s). Voici le vrai code. À gauche, la fonction send, utilisée par toutes les machines : elle "
+         "ouvre une connexion TCP, envoie le message en JSON sur une ligne, lit la réponse, et lève une erreur si la "
+         "machine ne répond pas. En dessous, le serveur qui reçoit cette ligne. À droite, le cœur du contrôleur : "
+         "un, demander l'avis de l'IA ; si elle est injoignable, on continue sans elle. Deux, demander la décision "
+         "à SPARK ; s'il est injoignable, rejet. Trois, exécuter seulement si SPARK accepte.")
+
+# ------------------------------------------------------------------ 6. startup (real screenshot)
+
+s = new_slide("Exécution réelle : démarrage des 8 processus et connexions", "Ibrahim",
+              "Capture d'écran réelle : un terminal macOS par machine (bash distributed/launch_terminals.sh)")
+picture(s, CAP / "cap_startup.png", 0.45, 1.45, 8.9, 5.5)
+bullets(s, 9.55, 1.6, 3.3, 5.3, [
+    [("En haut : ", ), "capteur M1, contrôleur M2, poste utilisateur M4, attaquant M5"],
+    [("En bas : ", ), "IA M6, SPARK M7, actionneur M3, environnement"],
+    [("Chaque serveur ", ), "affiche son pid et son port : « en ecoute sur 127.0.0.1:5106 »"],
+    [("Chaque client ", ), "vérifie ses liens : « connexion etablie avec M2 CONTROLEUR (pid …, port 5102) »"],
+    [("Puis ", ), "le capteur envoie une mesure par seconde"],
+], size=13, space=5)
+notes(s, "IBRAHIM (35 s). Voici le démarrage réel, un terminal par machine. Chaque serveur affiche son numéro de "
+         "processus et son port TCP. Chaque client vérifie sa connexion avec un message PING : par exemple, le "
+         "capteur se connecte à l'environnement puis au contrôleur. Dès que tout est connecté, le capteur envoie "
+         "une mesure chaque seconde.")
+
+# ------------------------------------------------------------------ 7. sequence normal
 
 s = new_slide("Fonctionnement normal : diagramme de séquence", "Sami",
               "Tracé automatiquement à partir des messages réellement échangés (results/distributed/trace.jsonl)")
@@ -432,24 +486,34 @@ notes(s, "SAMI (30 s). Ce diagramme n'est pas dessiné à la main : il vient de 
          "SPARK. SPARK accepte, le système démarre, et comme il fait 17,6 °C pour une consigne de 22, le "
          "contrôleur active le chauffage.")
 
-# ------------------------------------------------------------------ 6. real run normal
+# ------------------------------------------------------------------ 8. real run: measure -> heater
 
-s = new_slide("Exécution réelle : la température suit la consigne", "Sami",
-              "Journaux des processus M1, M2, M3 et de l'environnement pendant le même intervalle")
-picture(s, FIG / "term_A_normal.png", 0.55, 1.5, 12.25, 2.75)
-picture(s, FIG / "temperature.png", 0.55, 4.3, 8.9, 2.65)
-bullets(s, 9.6, 4.45, 3.25, 2.5, [
-    "Orange : chauffage actif ; gris : système arrêté",
-    "A : START puis consigne 24 °C",
-    "B, C : attaques → état sûr, chauffage coupé",
-    "R : début du rétablissement ; le chauffage ne reprend qu'au START accepté",
-    "D, E : pannes de l'IA puis de SPARK",
-], size=12, space=3)
-notes(s, "SAMI (45 s). En haut, les vraies sorties des quatre processus au même moment : le capteur mesure, "
-         "le contrôleur reçoit START, décide de chauffer, l'actionneur active le chauffage et la température "
-         "de la pièce monte. En bas, toute la démonstration : la température monte jusqu'à la consigne, "
-         "le chauffage s'allume et s'éteint autour de 24 °C ; pendant les attaques, le système passe en état "
-         "sûr, le chauffage est coupé et la pièce refroidit, jusqu'à ce que l'utilisateur rétablisse le système.")
+s = new_slide("Exécution réelle : mesure, décision, chauffage, température", "Sami",
+              "Capture d'écran réelle des terminaux M1, M2, M3 et de l'environnement, au même instant")
+picture(s, CAP / "cap_normal.png", 0.55, 1.45, 12.25, 4.25)
+bullets(s, 0.55, 5.85, 12.25, 1.1, [
+    [("M1 ", ), "mesure 23,37 °C → M2 reçoit la mesure, consigne 24 °C → « chauffage necessaire » → M3 « CHAUFFAGE ACTIVE » → la pièce monte à 24,11 °C → M2 coupe le chauffage"],
+], size=14)
+notes(s, "SAMI (35 s). La même chaîne, en vrai. Le capteur mesure 23,37 degrés et l'envoie. Le contrôleur la "
+         "reçoit : c'est sous la consigne de 24 degrés, il décide de chauffer. L'actionneur active le chauffage, et "
+         "dans la fenêtre de l'environnement, la température de la pièce monte. À 24 degrés, le contrôleur coupe le "
+         "chauffage. Les heures sont identiques d'une fenêtre à l'autre : c'est le même instant.")
+
+# ------------------------------------------------------------------ 9. user station (real screenshot)
+
+s = new_slide("Exécution réelle : le poste utilisateur", "Sami",
+              "START, SET_TEMPERATURE, STATUS et STOP envoyés par M4 ; décision de M7 SPARK pour chacun")
+picture(s, CAP / "cap_user.png", 0.55, 1.45, 7.4, 5.5)
+bullets(s, 8.2, 1.6, 4.65, 5.3, [
+    [("M4 ", ), "lit l'état (INFO), puis envoie chaque commande avec le numéro de séquence suivant"],
+    [("Réponse : ", ), "ACCEPT (VALID_COMMAND), état, consigne, latence (1 à 17 ms)"],
+    [("M7 SPARK ", ), "affiche la décision de chaque commande, et aussi les attaques rejetées (seq 3 et 4)"],
+    [("Après l'arrêt de l'IA, ", ), "M7 indique ML=INDISPONIBLE : SET 23 et STOP sont acceptés par les règles seules"],
+], size=14, space=6)
+notes(s, "SAMI (35 s). Le poste utilisateur, à gauche, envoie START, SET_TEMPERATURE à 24, STATUS, puis plus tard "
+         "SET_TEMPERATURE à 23 et STOP. Chaque réponse arrive avec la décision, l'état du système et la latence. À "
+         "droite, SPARK affiche sa décision pour chaque commande. On y voit aussi les deux attaques rejetées, et "
+         "après l'arrêt de l'IA, la mention ML indisponible.")
 
 # ------------------------------------------------------------------ 7. threat model
 
@@ -473,53 +537,54 @@ notes(s, "RYAN (45 s). Notre modèle de menace : l'attaquant est sur le réseau,
          "Nous avons les trois attaques demandées par le plan, plus trois extensions. La troisième colonne dit "
          "quel composant détecte chaque attaque : c'est la clé de l'architecture hybride.")
 
-# ------------------------------------------------------------------ 8. real run attacks
+# ------------------------------------------------------------------ 11. real run attacks
 
 s = new_slide("Exécution réelle : SPARK bloque ce que l'IA ne voit pas", "Ryan",
-              "Pour le rejeu, les 80 °C et la transition interdite, l'IA répond NORMAL ; SPARK rejette quand même")
-picture(s, FIG / "term_B_attacks.png", 0.55, 1.5, 12.25, 4.5)
-text(s, 0.55, 6.1, 12.25, 0.8, [[("Chaque rejet est écrit dans le journal de sécurité ", {"bold": True}),
-                                  ("(results/distributed/security_log.jsonl) : commande, source, avis IA, décision, raison, latence. "
-                                   "Au 5ᵉ rejet, le système entre en état sûr et le chauffage est coupé.", {})]],
-     size=14, color=INK)
-notes(s, "RYAN (45 s). Quatre fenêtres au même moment : l'attaquant, le contrôleur, l'IA et SPARK. Regardez la "
-         "fenêtre de l'IA : pour le rejeu, la température de 80 degrés et le START interdit, elle répond NORMAL, "
-         "parce que ces messages ressemblent à du trafic normal. La fenêtre SPARK montre que chaque commande est "
-         "rejetée avec sa raison exacte. Aucune n'est exécutée, et toutes sont journalisées.")
+              "Capture d'écran réelle : attaquant M5, contrôleur M2, IA M6, SPARK M7")
+picture(s, CAP / "cap_attack.png", 0.55, 1.45, 12.25, 4.3)
+logr = [json.loads(l) for l in open(RES / "terminal_runs" / "scenario_auto" / "security_log.jsonl")]
+att = [r for r in logr if r["client"] == "attacker"][:2]
+log_lines = ["# results/terminal_runs/scenario_auto/security_log.jsonl (champs choisis)"] + [
+    json.dumps({k: r[k] for k in ("time", "client", "command", "value", "seq", "ml_class", "decision", "reason")})
+    for r in att]
+code(s, 0.55, 5.85, 12.25, 1.05, log_lines, size=10)
+notes(s, "RYAN (40 s). Quatre fenêtres pendant l'attaque. L'attaquant rejoue une commande avec un ancien numéro, "
+         "puis demande 80 degrés. Dans la fenêtre de l'IA, les deux sont NORMAL. Dans la fenêtre SPARK, les deux "
+         "sont rejetées : commande rejouée, température invalide. Le contrôleur écrit « commande non exécutée, "
+         "écrite au journal ». En bas, ces deux lignes telles qu'elles sont dans le journal de sécurité.")
 
-# ------------------------------------------------------------------ 9. hybrid flood
+# ------------------------------------------------------------------ 12. hybrid flood
 
-s = new_slide("Architecture hybride : l'inondation est vue par l'IA", "Ibrahim",
+s = new_slide("Architecture hybride : l'inondation est vue par l'IA", "Ryan",
               "Chaque message est valide seul : SPARK ne peut pas le voir, mais l'IA détecte le rythme anormal")
-picture(s, FIG / "seq_3_hybrid.png", 0.55, 1.45, 5.6, 4.0)
-picture(s, FIG / "term_C_flood.png", 6.35, 1.45, 6.45, 4.0)
-flood = [r for r in seclog if r["client"] == "attacker" and r["command"] == "STATUS" and r["message_valid"]]
-blocked = sum(r["decision"] == "REJECT" for r in flood)
-bullets(s, 0.55, 5.55, 12.2, 1.45, [
-    [("Résultat : ", ), f"{blocked} des {len(flood)} commandes de la rafale bloquées (la 1ʳᵉ arrive après un intervalle normal ; STATUS est en lecture seule)"],
-    [("Garantie prouvée : ", ), "l'avis de l'IA peut ajouter un rejet, jamais en retirer un ; l'état sûr arrête le système"],
-], size=15)
-notes(s, "IBRAHIM (40 s). L'inondation est l'inverse : chaque commande prise seule est valide, donc les règles "
-         "de SPARK l'accepteraient. C'est l'IA qui voit que vingt commandes arrivent en 200 millisecondes et "
-         "répond SUSPICIOUS. SPARK transforme cet avis en rejet, puis passe en état sûr. Ce qui est prouvé : "
-         "l'IA peut ajouter un rejet mais ne peut jamais faire accepter une commande que les règles refusent.")
+picture(s, FIG / "seq_3_hybrid.png", 0.55, 1.45, 4.6, 4.1)
+picture(s, CAP / "cap_flood.png", 5.35, 1.45, 7.45, 4.1)
+fl = [json.loads(l) for l in open(RES / "terminal_runs" / "scenario_inondation" / "security_log.jsonl")]
+fl = [r for r in fl if r["client"] == "attacker"]
+bullets(s, 0.55, 5.7, 12.2, 1.3, [
+    [("Capture réelle : ", ), f"{sum(r['decision'] == 'REJECT' for r in fl)} des {len(fl)} STATUS bloqués ; M6 : intervalle 0,025 s → SUSPICIOUS (1,00) ; M7 : REJECT ML_THREAT_DETECTED [ETAT SUR]"],
+    [("Garantie prouvée : ", ), "l'avis de l'IA peut ajouter un rejet, jamais en retirer un"],
+], size=14)
+notes(s, "RYAN (35 s). L'inondation est le cas inverse. Chaque STATUS est valide, donc les règles l'accepteraient. "
+         "Mais l'IA voit des commandes toutes les 25 millisecondes et répond SUSPICIOUS avec un score de 1. SPARK "
+         "transforme cet avis en rejet, puis passe en état sûr. Dix-neuf commandes sur vingt sont bloquées ; la "
+         "première passe car elle arrive après un intervalle normal.")
 
-# ------------------------------------------------------------------ 10. failures
+# ------------------------------------------------------------------ 13. failures
 
-s = new_slide("Défaillances : panne de l'IA, panne de SPARK", "Ibrahim",
-              "Unité arrêtée pendant l'exécution (processus tué) ; comportement observé dans le journal")
-picture(s, FIG / "seq_4_failures.png", 0.55, 1.5, 7.0, 5.45)
-rows = [["Cas testé (failure_handling.csv)", "Décision", "Raison"]] + \
-       [[r["test"], r["actual"], r["reason"]] for r in fail]
-table(s, 7.75, 1.6, 5.05, rows, col_w=[2.0, 0.8, 2.25], size=10, row_h=0.42)
-text(s, 7.75, 5.3, 5.05, 1.4, [[("IA indisponible : ", {"bold": True}), ("les règles décident seules.", {})],
-                               [("IA incohérente : ", {"bold": True}), ("rejet (possible manipulation).", {})],
-                               [("SPARK indisponible : ", {"bold": True}), ("tout est rejeté (fail closed).", {})]],
+s = new_slide("Défaillance : arrêt de l'IA pendant l'exécution", "Ibrahim",
+              "Ctrl+C dans le terminal M6 ; le système continue avec les règles SPARK seules")
+picture(s, FIG / "seq_4_failures.png", 0.55, 1.45, 5.3, 4.2)
+picture(s, CAP / "cap_mldown.png", 6.0, 1.45, 6.8, 4.2)
+text(s, 0.55, 5.8, 12.25, 1.15, [[("IA arrêtée : ", {"bold": True}), ("M6 « arret du processus » ; M2 « unite ML injoignable → SPARK decidera avec les regles seules » ; "
+                                   "M7 ML=INDISPONIBLE : SET 23 et STOP de l'utilisateur acceptés, 80 °C de l'attaquant rejeté.", {})],
+                                 [("SPARK arrêté (diagramme, bas) : ", {"bold": True}), ("tout est rejeté, SPARK_UNAVAILABLE (fail closed). ", {}),
+                                  ("7/7 cas de panne testés (failure_handling.csv).", {"bold": True})]],
      size=13)
-notes(s, "IBRAHIM (35 s). Nous avons arrêté chaque unité pendant l'exécution. Si l'IA est en panne, SPARK décide "
-         "avec ses seules règles : la commande valide passe, la température de 80 degrés est toujours rejetée. Si "
-         "SPARK est en panne, le contrôleur rejette tout et arrête le système : on ne fonctionne jamais sans la "
-         "couche de sécurité. Le tableau montre les 7 cas de panne testés, tous conformes.")
+notes(s, "IBRAHIM (35 s). Pendant l'exécution, nous arrêtons l'IA avec Ctrl+C. Sa fenêtre affiche l'arrêt. Le "
+         "contrôleur le détecte : unité IA injoignable, SPARK décide avec les règles seules. Dans la fenêtre SPARK, "
+         "l'utilisateur peut encore changer la consigne et arrêter le système, mais les 80 degrés de l'attaquant "
+         "sont toujours rejetés. Et si c'est SPARK qui tombe, le diagramme montre que tout est rejeté.")
 
 # ------------------------------------------------------------------ 11. ML
 
@@ -615,16 +680,11 @@ rows = [["Propriété du plan (section 6)", "Où elle est prouvée"],
         ["7. IA invalide ou absente sans danger", "Post : ML_Allows"],
         ["8. Décision finale toujours par SPARK", "architecture : seul M7 renvoie ACCEPT"]]
 table(s, 0.55, 1.6, 7.3, rows, col_w=[3.7, 3.6], size=12, row_h=0.46, bold_first_col=False)
-rows = [["Résultat GNATprove", "Nombre"], ["Contrats fonctionnels (2 Post)", "2"],
-        ["Absence d'erreur à l'exécution", "2"], ["Initialisation", "1"], ["Terminaison", "11"],
-        ["Total prouvé", "16 / 16"]]
-table(s, 8.15, 1.6, 4.65, rows, col_w=[3.35, 1.3], size=12, row_h=0.42,
-      fills=lambda r, c, v: RGBColor(0xD8, 0xEF, 0xDA) if r == 5 else None)
-c = rect(s, 8.15, 4.35, 4.65, 2.55, LIGHT, radius=0.06)
-text(s, 8.3, 4.42, 4.4, 0.35, "La spécification est-elle bonne ?", size=14, bold=True, color=NAVY)
-text(s, 8.3, 4.82, 4.4, 2.0, ["Contrôle par mutation : nous injectons 5 bugs dans le code "
-                              "(borne de température, rejeu, transition, état sûr…).",
-                              [("5 / 5 détectés par GNATprove ", {"bold": True, "color": GREEN}),
+picture(s, CAP / "cap_gnatprove.png", 8.1, 1.55, 4.75, 2.75)
+caption(s, 8.1, 4.3, 4.75, "Sortie réelle de gnatprove (fin) : « all checks proved (16 checks) »")
+c = rect(s, 8.1, 4.75, 4.75, 2.15, LIGHT, radius=0.06)
+text(s, 8.25, 4.82, 4.5, 2.0, [[("16 = ", {"bold": True}), ("2 contrats fonctionnels + 2 absences d'erreur + 1 initialisation + 11 terminaisons ; 0 justifiée à la main.", {})],
+                              [("Mutation : ", {"bold": True}), ("5 bugs injectés, ", {}), ("5 / 5 détectés ", {"bold": True, "color": GREEN}),
                                ("(spark/proof/mutation_check.txt).", {})]], size=12.5)
 notes(s, "IBRAHIM (50 s). Les seize preuves, ce sont seize obligations générées par GNATprove : deux contrats "
          "fonctionnels, qui contiennent les huit propriétés du plan, deux vérifications d'absence d'erreur à "
@@ -645,18 +705,12 @@ bullets(s, 0.55, 1.6, 5.9, 5.3, [
     [("Reproductible : ", ), "deux exécutions complètes donnent des fichiers de résultats identiques"],
     [("Pannes : ", ), "7 cas d'IA absente, incohérente ou contredite"],
 ], size=15)
-rows = [["Fichier de tests", "Tests", "Ce qui est vérifié"],
-        ["test_spark_process.py", "31", "programme Ada réel : règles, JSON, état sûr"],
-        ["test_live_simulation.py", "12", "chaîne simulateur → IA → SPARK"],
-        ["test_spark_adapter.py", "10", "traduction des requêtes et réponses"],
-        ["test_distributed.py", "8", "7 processus TCP : attaques, pannes, chauffage"],
-        ["test_ml_spark_pipeline.py", "8", "avis IA transmis à SPARK"],
-        ["test_evaluate_configs.py", "6", "métriques et 3 configurations"],
-        ["test_attack_generator.py", "4", "génération des attaques"],
-        ["test_hybrid_integration.py", "4", "décisions hybrides de bout en bout"],
-        ["Total", "83", "83 réussis (pytest)"]]
-table(s, 6.7, 1.6, 6.1, rows, col_w=[2.45, 0.65, 3.0], size=11.5, row_h=0.47,
-      fills=lambda r, c, v: RGBColor(0xD8, 0xEF, 0xDA) if r == 9 else None)
+picture(s, CAP / "cap_pytest.png", 6.6, 1.55, 6.25, 3.3)
+caption(s, 6.6, 4.88, 6.25, "Sortie réelle de pytest -v (fin) : « 83 passed »")
+text(s, 6.6, 5.3, 6.25, 1.6, [[("83 tests : ", {"bold": True}), ("programme SPARK 31 · simulation en direct 12 · adaptateur SPARK 10 · "
+                                "simulateur distribué 8 · pipeline IA → SPARK 8 · évaluation 6 · attaques 4 · intégration hybride 4", {})],
+                              [("75 → 83 : ", {"bold": True}), ("les 8 tests du simulateur distribué (7 processus TCP) ont été ajoutés en décembre.", {})]],
+     size=12.5)
 notes(s, "RYAN (40 s). Pour l'évaluation, nous générons un flux de sept cents événements avec une graine fixe, "
          "et nous le passons dans les trois configurations. Tout se reproduit avec un seul script, qui garde la "
          "sortie complète de chaque étape. À droite, ce que couvrent les 83 tests : 75 de la version précédente "
@@ -752,29 +806,35 @@ notes(s, "RYAN (30 s). Le coût de la sécurité formelle est négligeable : une
          "aller-retour TCP ajoute un peu de temps, mais une commande complète reste autour de 14 ms. Le débit "
          "de l'hybride est limité par l'IA, pas par SPARK.")
 
-# ------------------------------------------------------------------ 17. contributions
+# ------------------------------------------------------------------ 20. git history
 
-s = new_slide("Contributions individuelles", "Sami", "Historique complet dans le dépôt Git (7 pull requests fusionnées, septembre à décembre)")
-cols = [("Sami Diouf", PURPLE, "Simulation et IA", ["Simulateur et générateur de trafic normal", "Jeu de données (1 300 commandes, 13 caractéristiques)",
-                                                     "Random Forest et régression logistique", "Évaluation, détection par type, importance des variables", "Détecteur IA (ml/detector.py)"]),
-        ("Ibrahim Badiane", BLUE, "Ada/SPARK et preuves", ["Couche de sécurité Ada/SPARK (règles 1 à 7, état sûr)", "Contrats, invariant, 16/16 preuves GNATprove",
-                                                           "Contrôle par mutation (5/5 bugs détectés)", "Programme stdin/stdout et décodage JSON strict", "31 tests du programme Ada"]),
-        ("Ryan Darwich", RED, "Attaques, intégration, tests", ["Générateur d'attaques", "Intégration simulateur → IA → SPARK, fail closed",
-                                                               "Journal de sécurité", "Évaluation des 3 configurations et des pannes", "Mesures de performance, tests d'intégration"])]
-for i, (name, col, role, items) in enumerate(cols):
-    x = 0.55 + i * 4.15
-    head = rect(s, x, 1.6, 3.95, 0.95, col, radius=0.1)
-    shape_text(head, [(name, {"size": 18, "bold": True}), (role, {"size": 12})])
-    rect(s, x, 2.65, 3.95, 3.1, LIGHT, radius=0.05)
-    bullets(s, x + 0.1, 2.75, 3.75, 3.0, items, size=13, space=4)
-c = rect(s, 0.55, 5.95, 12.25, 0.95, MID, radius=0.08)
-shape_text(c, [("Décembre, après vos commentaires — Ibrahim (commit c9a5f10, 16 déc.) : ", {"size": 13, "bold": True, "color": NAVY}),
-               ("simulateur distribué à 7 processus TCP d'après votre exemple, graines fixes, "
-                "diagrammes de séquence tirés des traces, 8 tests distribués", {"size": 13, "color": INK})],
-           align=PP_ALIGN.CENTER)
-notes(s, "SAMI (25 s). Chacun a une partie identifiable, visible dans l'historique Git. Le simulateur distribué, "
-         "le modèle thermique et la reproductibilité ont été faits ensemble en décembre, à la suite de vos "
-         "commentaires. [À ajuster par l'équipe si la répartition réelle est différente.]")
+import subprocess
+WHO = {"sami diouf": "Sami", "Samsoldier41": "Sami", "rypydinho": "Ryan", "Ryan Darwich": "Ryan", "Ibrahim": "Ibrahim"}
+gl = subprocess.run(["git", "log", "--no-merges", "--reverse", "--date=short", "--format=%ad|%an|%h|%s"],
+                    cwd=ROOT, capture_output=True, text=True).stdout.strip().splitlines()
+gl = [l.split("|", 3) for l in gl]
+gl = [(d, WHO.get(a, a), h, m) for d, a, h, m in gl]
+s = new_slide("Qui a fait quoi, et quand : l'historique Git", "Sami",
+              "git log --no-merges, dépôt Samsoldier41/CSI4900-Hybrid-Cybersecurity (" + str(len(gl)) + " commits)")
+half = (len(gl) + 1) // 2
+for k, part in enumerate((gl[:half], gl[half:])):
+    lines = [f"{d} {a:<7} {h} {m[:44]}" for d, a, h, m in part]
+    box = rect(s, 0.55 + k * 6.2, 1.5, 6.05, 4.75, LIGHT, radius=0.03)
+    t = text(s, 0.65 + k * 6.2, 1.55, 5.9, 4.65, [], size=9)
+    tf = t.text_frame
+    for n, line in enumerate(lines):
+        para = tf.paragraphs[0] if n == 0 else tf.add_paragraph()
+        r = para.add_run(); r.text = line; r.font.name = MONO; r.font.size = Pt(9)
+        r.font.color.rgb = SPEAKER.get(line.split()[1], INK)
+count = {n: sum(a == n for _, a, _, _ in gl) for n in ("Sami", "Ryan", "Ibrahim")}
+text(s, 0.55, 6.35, 12.25, 0.6, [[("Sami ", {"bold": True, "color": PURPLE}), (f"{count['Sami']} commits (sept.–nov.) : simulateur, données, IA · ", {}),
+                                  ("Ryan ", {"bold": True, "color": RED}), (f"{count['Ryan']} commits (sept.–nov.) : attaques, intégration, évaluation · ", {}),
+                                  ("Ibrahim ", {"bold": True, "color": BLUE}), (f"{count['Ibrahim']} commits (sept.–déc.) : SPARK, preuves ; simulateur distribué le 16 déc.", {})]],
+     size=12)
+notes(s, "SAMI (30 s). Voici l'historique réel du dépôt, sans les fusions. Chaque ligne : la date, l'auteur, le "
+         "commit. De septembre à novembre : moi le simulateur et l'IA, Ryan les attaques et l'intégration, Ibrahim "
+         "la couche SPARK. Le simulateur distribué, construit d'après votre exemple, a été ajouté par Ibrahim le "
+         "16 décembre, après vos commentaires.")
 
 # ------------------------------------------------------------------ 18. limitations
 
@@ -818,6 +878,48 @@ text(s, 0.8, 6.15, 11.8, 0.6, "Merci. Questions ?", size=26, bold=True, color=WH
 notes(s, "IBRAHIM (20 s). En résumé : l'IA détecte ce que les règles ne voient pas, SPARK garantit ce que l'IA ne "
          "peut pas garantir, et ensemble aucune attaque n'est acceptée, pour un coût de calcul négligeable. "
          "Merci, nous répondons à vos questions.")
+
+# ------------------------------------------------------------------ annexes: answers to the questions
+
+s = new_slide("Annexe A · Chauffage : pourquoi 57 s et non 39 s ?", None,
+              "Exécution complète (python distributed/run_demo.py) ; gris = système arrêté, orange = chauffage actif")
+picture(s, FIG / "temperature.png", 0.55, 1.45, 7.6, 2.75)
+rows = [["Temps", "Événement (security_log.jsonl)", "État"],
+        ["≈ 35 s", "5ᵉ rejet (message malformé) → état sûr", "STOPPED"],
+        ["≈ 39 s", "« R » : 1ᵉʳ STATUS de l'utilisateur, rejeté par l'IA (faux positif)", "STOPPED"],
+        ["42–54 s", "5 STATUS acceptés : chaque acceptation efface un rejet ; état sûr levé", "STOPPED"],
+        ["≈ 57 s", "START accepté → le contrôleur peut chauffer", "RUNNING"]]
+table(s, 0.55, 4.35, 12.25, rows, col_w=[1.2, 9.3, 1.75], size=12, row_h=0.42)
+bullets(s, 8.35, 1.55, 4.5, 2.7, [
+    "Le seuil ne compte que si le système tourne (desired_mode, controller.py l. 51)",
+    "En état sûr, SPARK n'accepte que STATUS",
+    "Le système ne redémarre jamais seul : il faut un START légitime",
+], size=13, space=5)
+
+s = new_slide("Annexe B · D'où viennent les 19 rejets en plus de l'hybride ?", None,
+              "results/event_log.csv : les 50 rejets ont tous la raison ML_THREAT_DETECTED (faux positifs de l'IA)")
+rows = [["Commandes normales", "IA seule", "Hybride"],
+        ["envoyées pendant l'état sûr", "0", "102"],
+        ["STATUS envoyés (seule commande permise en état sûr)", "224", "280"],
+        ["faux positifs sur START / STOP / SET_TEMPERATURE", "0 / 242", "0 / 186"],
+        ["faux positifs sur STATUS", "31", "50"],
+        ["… dont pendant l'état sûr", "0", "25"]]
+table(s, 0.55, 1.6, 8.0, rows, col_w=[5.2, 1.4, 1.4], size=13, row_h=0.5)
+bullets(s, 8.85, 1.6, 4.0, 5.2, [
+    "SPARK n'ajoute aucun rejet de commande normale",
+    "L'IA ne se trompe que sur STATUS (l'inondation de l'entraînement = rafales de STATUS)",
+    "En hybride, les attaques déclenchent l'état sûr ; l'opérateur n'envoie alors que des STATUS",
+    "Événement par événement : 29 communs, 2 propres à l'IA seule, 21 propres à l'hybride (dont 19 en état sûr)",
+], size=13, space=6)
+
+s = new_slide("Annexe C · 92,31 % → 90,4 %, et 75 → 83 tests", None)
+bullets(s, 0.55, 1.5, 12.2, 5.4, [
+    [("92,31 % venait d'une exécution sans graine aléatoire fixe : ", ), "jeu de données et découpage entraînement/test différents à chaque exécution"],
+    [("Nous avons fixé les graines ", ), "(random.seed(42) dans les générateurs, random_state=42 dans les modèles, graine 7 pour le flux d'évaluation)"],
+    [("Deux exécutions complètes de reproduce_results.sh ", ), "donnent des fichiers de résultats identiques : 90,38 % est le chiffre reproductible"],
+    [("75 → 83 tests : ", ), "les 75 tests précédents + les 8 tests de tests/test_distributed.py (7 processus, attaques, pannes, chauffage)"],
+    [("Sorties complètes : ", ), "results/experiment_logs/04_random_forest.txt et 12_pytest.txt"],
+], size=17, space=10)
 
 # Optional: replace the speaker notes with an external script (Markdown, one "## Diapo N" section per slide)
 ORAL = Path(os.environ.get("CSI4900_NOTES", ""))

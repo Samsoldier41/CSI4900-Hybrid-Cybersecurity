@@ -1,0 +1,13 @@
+[16:16:10.367] M4 UTILISATEUR temperature actuelle 16.95 C | consigne 22.0 C | etat STOPPED | actionneur OFF
+[16:16:10.397] M4 UTILISATEUR envoi de START (seq 1)
+[16:16:10.414] M4 UTILISATEUR reponse : ACCEPT (VALID_COMMAND) | etat RUNNING, consigne 22.0 C | 16.7 ms
+[16:16:24.475] M4 UTILISATEUR temperature actuelle 21.91 C | consigne 22.0 C | etat RUNNING | actionneur OFF
+[16:16:24.502] M4 UTILISATEUR envoi de SET_TEMPERATURE 24.0 (seq 2)
+[16:16:24.517] M4 UTILISATEUR reponse : ACCEPT (VALID_COMMAND) | etat RUNNING, consigne 24.0 C | 14.4 ms
+[16:16:34.570] M4 UTILISATEUR envoi de STATUS (seq 3)
+[16:16:34.586] M4 UTILISATEUR reponse : ACCEPT (VALID_COMMAND) | etat RUNNING, consigne 24.0 C | 15.1 ms
+[16:17:00.644] M4 UTILISATEUR envoi de SET_TEMPERATURE 23.0 (seq 4)
+[16:17:00.647] M4 UTILISATEUR reponse : ACCEPT (VALID_COMMAND) | etat RUNNING, consigne 23.0 C | 1.9 ms
+[16:17:08.707] M4 UTILISATEUR envoi de STOP (seq 5)
+[16:17:08.708] M4 UTILISATEUR reponse : ACCEPT (VALID_COMMAND) | etat STOPPED, consigne 23.0 C | 0.9 ms
+[16:17:08.736] M4 UTILISATEUR temperature actuelle 22.80 C | consigne 23.0 C | etat STOPPED | actionneur OFF

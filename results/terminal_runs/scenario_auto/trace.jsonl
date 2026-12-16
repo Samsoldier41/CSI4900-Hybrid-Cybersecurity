@@ -1,0 +1,298 @@
+{"t": 1797455759.816994, "from": "actuator", "to": "environment", "label": "PING"}
+{"t": 1797455764.2135448, "from": "controller", "to": "environment", "label": "PING"}
+{"t": 1797455764.2140632, "from": "controller", "to": "actuator", "label": "PING"}
+{"t": 1797455764.214488, "from": "controller", "to": "ml", "label": "PING"}
+{"t": 1797455764.2148721, "from": "controller", "to": "spark", "label": "PING"}
+{"t": 1797455765.7238321, "from": "thermostat", "to": "environment", "label": "PING"}
+{"t": 1797455765.724318, "from": "thermostat", "to": "controller", "label": "PING"}
+{"t": 1797455765.724706, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455765.724975, "from": "thermostat", "to": "controller", "label": "TEMP 17.3 C"}
+{"t": 1797455766.7271302, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455766.7279308, "from": "thermostat", "to": "controller", "label": "TEMP 17.3 C"}
+{"t": 1797455767.7338161, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455767.735935, "from": "thermostat", "to": "controller", "label": "TEMP 17.2 C"}
+{"t": 1797455768.742964, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455768.74508, "from": "thermostat", "to": "controller", "label": "TEMP 17.1 C"}
+{"t": 1797455769.752241, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455769.754164, "from": "thermostat", "to": "controller", "label": "TEMP 16.9 C"}
+{"t": 1797455770.364973, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797455770.3670511, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797455770.396244, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797455770.397456, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797455770.3976262, "from": "user", "to": "controller", "label": "COMMAND START"}
+{"t": 1797455770.397863, "from": "controller", "to": "ml", "label": "ANALYZE START"}
+{"t": 1797455770.412879, "from": "ml", "to": "controller", "label": "normal 0.04", "reply": true}
+{"t": 1797455770.413093, "from": "controller", "to": "spark", "label": "DECIDE START"}
+{"t": 1797455770.413592, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797455770.413758, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797455770.41402, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797455770.414283, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455770.414398, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797455770.414639, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797455770.758838, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455770.760978, "from": "thermostat", "to": "controller", "label": "TEMP 17.1 C"}
+{"t": 1797455771.768071, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455771.770118, "from": "thermostat", "to": "controller", "label": "TEMP 17.5 C"}
+{"t": 1797455772.77346, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455772.774817, "from": "thermostat", "to": "controller", "label": "TEMP 18.0 C"}
+{"t": 1797455773.779145, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455773.781271, "from": "thermostat", "to": "controller", "label": "TEMP 18.6 C"}
+{"t": 1797455774.783905, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455774.7858298, "from": "thermostat", "to": "controller", "label": "TEMP 19.0 C"}
+{"t": 1797455775.78806, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455775.790283, "from": "thermostat", "to": "controller", "label": "TEMP 19.6 C"}
+{"t": 1797455776.797055, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455776.799073, "from": "thermostat", "to": "controller", "label": "TEMP 20.0 C"}
+{"t": 1797455777.803683, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455777.805793, "from": "thermostat", "to": "controller", "label": "TEMP 20.4 C"}
+{"t": 1797455778.8123891, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455778.8144488, "from": "thermostat", "to": "controller", "label": "TEMP 20.9 C"}
+{"t": 1797455779.818219, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455779.8200908, "from": "thermostat", "to": "controller", "label": "TEMP 21.4 C"}
+{"t": 1797455780.8266041, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455780.828657, "from": "thermostat", "to": "controller", "label": "TEMP 21.8 C"}
+{"t": 1797455781.835417, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455781.837335, "from": "thermostat", "to": "controller", "label": "TEMP 22.2 C"}
+{"t": 1797455781.838583, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797455781.840093, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797455781.841184, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455781.841635, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797455782.847512, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455782.8498151, "from": "thermostat", "to": "controller", "label": "TEMP 22.0 C"}
+{"t": 1797455783.854482, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455783.856519, "from": "thermostat", "to": "controller", "label": "TEMP 21.9 C"}
+{"t": 1797455784.473921, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797455784.47559, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797455784.5010638, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797455784.502306, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797455784.502486, "from": "user", "to": "controller", "label": "COMMAND SET_TEMPERATURE 24.0"}
+{"t": 1797455784.502742, "from": "controller", "to": "ml", "label": "ANALYZE SET_TEMPERATURE"}
+{"t": 1797455784.5153952, "from": "ml", "to": "controller", "label": "normal 0.00", "reply": true}
+{"t": 1797455784.515606, "from": "controller", "to": "spark", "label": "DECIDE SET_TEMPERATURE"}
+{"t": 1797455784.5160801, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797455784.5162518, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797455784.516549, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797455784.5168629, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455784.5169861, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797455784.517173, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797455784.861705, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455784.863735, "from": "thermostat", "to": "controller", "label": "TEMP 22.0 C"}
+{"t": 1797455785.870462, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455785.871926, "from": "thermostat", "to": "controller", "label": "TEMP 22.4 C"}
+{"t": 1797455786.878704, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455786.8806882, "from": "thermostat", "to": "controller", "label": "TEMP 22.8 C"}
+{"t": 1797455787.887577, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455787.889606, "from": "thermostat", "to": "controller", "label": "TEMP 23.1 C"}
+{"t": 1797455788.896561, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455788.898551, "from": "thermostat", "to": "controller", "label": "TEMP 23.5 C"}
+{"t": 1797455789.904456, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455789.906207, "from": "thermostat", "to": "controller", "label": "TEMP 24.0 C"}
+{"t": 1797455789.907498, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797455789.908771, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797455789.909848, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455789.910296, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797455790.9161909, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455790.918252, "from": "thermostat", "to": "controller", "label": "TEMP 23.8 C"}
+{"t": 1797455791.920943, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455791.92297, "from": "thermostat", "to": "controller", "label": "TEMP 23.5 C"}
+{"t": 1797455792.928836, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455792.930841, "from": "thermostat", "to": "controller", "label": "TEMP 23.4 C"}
+{"t": 1797455792.9324539, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797455792.933929, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797455792.934994, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455792.935415, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797455793.9397361, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455793.941652, "from": "thermostat", "to": "controller", "label": "TEMP 23.8 C"}
+{"t": 1797455794.569244, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797455794.5706758, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797455794.5708768, "from": "user", "to": "controller", "label": "COMMAND STATUS"}
+{"t": 1797455794.571143, "from": "controller", "to": "ml", "label": "ANALYZE STATUS"}
+{"t": 1797455794.585548, "from": "ml", "to": "controller", "label": "normal 0.03", "reply": true}
+{"t": 1797455794.585718, "from": "controller", "to": "spark", "label": "DECIDE STATUS"}
+{"t": 1797455794.586056, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797455794.58624, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797455794.948215, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455794.950216, "from": "thermostat", "to": "controller", "label": "TEMP 24.2 C"}
+{"t": 1797455794.951686, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797455794.952872, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797455794.954031, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455794.954531, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797455795.95611, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455795.958019, "from": "thermostat", "to": "controller", "label": "TEMP 24.0 C"}
+{"t": 1797455796.964378, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455796.9662158, "from": "thermostat", "to": "controller", "label": "TEMP 23.8 C"}
+{"t": 1797455797.9700348, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455797.972358, "from": "thermostat", "to": "controller", "label": "TEMP 23.6 C"}
+{"t": 1797455798.979682, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455798.981718, "from": "thermostat", "to": "controller", "label": "TEMP 23.4 C"}
+{"t": 1797455798.983289, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797455798.984823, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797455798.9859672, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455798.986379, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797455799.987558, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455799.989517, "from": "thermostat", "to": "controller", "label": "TEMP 23.8 C"}
+{"t": 1797455800.7448251, "from": "attacker", "to": "controller", "label": "INFO (espionnage)"}
+{"t": 1797455800.746389, "from": "controller", "to": "attacker", "label": "INFO", "reply": true}
+{"t": 1797455800.7466729, "from": "attacker", "to": "controller", "label": "REJEU seq 3"}
+{"t": 1797455800.746965, "from": "controller", "to": "ml", "label": "ANALYZE SET_TEMPERATURE"}
+{"t": 1797455800.761578, "from": "ml", "to": "controller", "label": "normal 0.01", "reply": true}
+{"t": 1797455800.761777, "from": "controller", "to": "spark", "label": "DECIDE SET_TEMPERATURE"}
+{"t": 1797455800.762182, "from": "spark", "to": "controller", "label": "REJECT REPLAYED_COMMAND", "reply": true}
+{"t": 1797455800.7624068, "from": "controller", "to": "attacker", "label": "REJECT REPLAYED_COMMAND", "reply": true}
+{"t": 1797455800.996496, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455800.998281, "from": "thermostat", "to": "controller", "label": "TEMP 24.2 C"}
+{"t": 1797455800.9996731, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797455801.001004, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797455801.0021482, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455801.0025961, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797455802.0077639, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455802.009799, "from": "thermostat", "to": "controller", "label": "TEMP 24.0 C"}
+{"t": 1797455803.016621, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455803.018666, "from": "thermostat", "to": "controller", "label": "TEMP 23.8 C"}
+{"t": 1797455804.0252512, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455804.027199, "from": "thermostat", "to": "controller", "label": "TEMP 23.7 C"}
+{"t": 1797455805.033956, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455805.035906, "from": "thermostat", "to": "controller", "label": "TEMP 23.5 C"}
+{"t": 1797455805.037333, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797455805.038646, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797455805.0398688, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455805.0403452, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797455805.335995, "from": "attacker", "to": "controller", "label": "INFO (espionnage)"}
+{"t": 1797455805.337779, "from": "controller", "to": "attacker", "label": "INFO", "reply": true}
+{"t": 1797455805.337996, "from": "attacker", "to": "controller", "label": "SET_TEMPERATURE 80"}
+{"t": 1797455805.338368, "from": "controller", "to": "ml", "label": "ANALYZE SET_TEMPERATURE"}
+{"t": 1797455805.353889, "from": "ml", "to": "controller", "label": "normal 0.00", "reply": true}
+{"t": 1797455805.35409, "from": "controller", "to": "spark", "label": "DECIDE SET_TEMPERATURE"}
+{"t": 1797455805.35448, "from": "spark", "to": "controller", "label": "REJECT INVALID_TEMPERATURE", "reply": true}
+{"t": 1797455805.3546948, "from": "controller", "to": "attacker", "label": "REJECT INVALID_TEMPERATURE", "reply": true}
+{"t": 1797455806.045283, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455806.047333, "from": "thermostat", "to": "controller", "label": "TEMP 23.8 C"}
+{"t": 1797455807.054105, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455807.056149, "from": "thermostat", "to": "controller", "label": "TEMP 24.2 C"}
+{"t": 1797455807.057666, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797455807.05879, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797455807.0595682, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455807.059936, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797455808.065768, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455808.067818, "from": "thermostat", "to": "controller", "label": "TEMP 24.0 C"}
+{"t": 1797455809.0707462, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455809.073001, "from": "thermostat", "to": "controller", "label": "TEMP 23.8 C"}
+{"t": 1797455810.080074, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455810.082067, "from": "thermostat", "to": "controller", "label": "TEMP 23.7 C"}
+{"t": 1797455811.088851, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455811.090763, "from": "thermostat", "to": "controller", "label": "TEMP 23.4 C"}
+{"t": 1797455811.0919528, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797455811.092976, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797455811.0937119, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455811.0940318, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797455812.0996852, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455812.1006029, "from": "thermostat", "to": "controller", "label": "TEMP 23.9 C"}
+{"t": 1797455813.103574, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455813.105578, "from": "thermostat", "to": "controller", "label": "TEMP 24.3 C"}
+{"t": 1797455813.107216, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797455813.1083899, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797455813.109225, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455813.109571, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797455814.110425, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455814.1110752, "from": "thermostat", "to": "controller", "label": "TEMP 24.1 C"}
+{"t": 1797455815.116833, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455815.1191921, "from": "thermostat", "to": "controller", "label": "TEMP 23.9 C"}
+{"t": 1797455816.121713, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455816.1237938, "from": "thermostat", "to": "controller", "label": "TEMP 23.7 C"}
+{"t": 1797455817.13045, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455817.13263, "from": "thermostat", "to": "controller", "label": "TEMP 23.4 C"}
+{"t": 1797455817.13418, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797455817.13533, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797455817.1362119, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455817.136601, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797455818.142462, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455818.144428, "from": "thermostat", "to": "controller", "label": "TEMP 23.9 C"}
+{"t": 1797455819.147899, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455819.150165, "from": "thermostat", "to": "controller", "label": "TEMP 24.3 C"}
+{"t": 1797455819.1514828, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797455819.152722, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797455819.153643, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455819.1542091, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797455820.1601868, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455820.161747, "from": "thermostat", "to": "controller", "label": "TEMP 24.1 C"}
+{"t": 1797455820.6430879, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797455820.644779, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797455820.6450171, "from": "user", "to": "controller", "label": "COMMAND SET_TEMPERATURE 23.0"}
+{"t": 1797455820.64535, "from": "controller", "to": "ml", "label": "ANALYZE SET_TEMPERATURE"}
+{"t": 1797455820.6455228, "from": "controller", "to": "spark", "label": "DECIDE SET_TEMPERATURE"}
+{"t": 1797455820.645973, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797455820.6462238, "from": "controller", "to": "actuator", "label": "ACTUATE COOL"}
+{"t": 1797455820.646579, "from": "actuator", "to": "environment", "label": "effet COOL"}
+{"t": 1797455820.646941, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455820.647073, "from": "actuator", "to": "controller", "label": "etat = COOL", "reply": true}
+{"t": 1797455820.647298, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797455821.166359, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455821.1684349, "from": "thermostat", "to": "controller", "label": "TEMP 23.6 C"}
+{"t": 1797455822.175026, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455822.176985, "from": "thermostat", "to": "controller", "label": "TEMP 22.8 C"}
+{"t": 1797455822.178096, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797455822.1794088, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797455822.180465, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455822.180951, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797455823.1868658, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455823.189003, "from": "thermostat", "to": "controller", "label": "TEMP 22.5 C"}
+{"t": 1797455824.196094, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455824.198087, "from": "thermostat", "to": "controller", "label": "TEMP 22.4 C"}
+{"t": 1797455824.199481, "from": "controller", "to": "actuator", "label": "ACTUATE HEAT"}
+{"t": 1797455824.200808, "from": "actuator", "to": "environment", "label": "effet HEAT"}
+{"t": 1797455824.2018602, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455824.202264, "from": "actuator", "to": "controller", "label": "etat = HEAT", "reply": true}
+{"t": 1797455825.2056751, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455825.207537, "from": "thermostat", "to": "controller", "label": "TEMP 22.8 C"}
+{"t": 1797455825.926549, "from": "attacker", "to": "controller", "label": "INFO (espionnage)"}
+{"t": 1797455825.928305, "from": "controller", "to": "attacker", "label": "INFO", "reply": true}
+{"t": 1797455825.92849, "from": "attacker", "to": "controller", "label": "SET_TEMPERATURE 80"}
+{"t": 1797455825.9288409, "from": "controller", "to": "ml", "label": "ANALYZE SET_TEMPERATURE"}
+{"t": 1797455825.9290218, "from": "controller", "to": "spark", "label": "DECIDE SET_TEMPERATURE"}
+{"t": 1797455825.929441, "from": "spark", "to": "controller", "label": "REJECT INVALID_TEMPERATURE", "reply": true}
+{"t": 1797455825.9296598, "from": "controller", "to": "attacker", "label": "REJECT INVALID_TEMPERATURE", "reply": true}
+{"t": 1797455826.214293, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455826.2161589, "from": "thermostat", "to": "controller", "label": "TEMP 23.2 C"}
+{"t": 1797455826.217612, "from": "controller", "to": "actuator", "label": "ACTUATE OFF"}
+{"t": 1797455826.2188532, "from": "actuator", "to": "environment", "label": "effet OFF"}
+{"t": 1797455826.2199192, "from": "environment", "to": "actuator", "label": "ok", "reply": true}
+{"t": 1797455826.2206779, "from": "actuator", "to": "controller", "label": "etat = OFF", "reply": true}
+{"t": 1797455827.22682, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455827.228528, "from": "thermostat", "to": "controller", "label": "TEMP 22.9 C"}
+{"t": 1797455828.233152, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455828.234998, "from": "thermostat", "to": "controller", "label": "TEMP 22.8 C"}
+{"t": 1797455828.7052329, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797455828.707197, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797455828.707463, "from": "user", "to": "controller", "label": "COMMAND STOP"}
+{"t": 1797455828.70788, "from": "controller", "to": "ml", "label": "ANALYZE STOP"}
+{"t": 1797455828.708072, "from": "controller", "to": "spark", "label": "DECIDE STOP"}
+{"t": 1797455828.7085829, "from": "spark", "to": "controller", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797455828.708822, "from": "controller", "to": "user", "label": "ACCEPT VALID_COMMAND", "reply": true}
+{"t": 1797455828.735125, "from": "user", "to": "controller", "label": "INFO"}
+{"t": 1797455828.736305, "from": "controller", "to": "user", "label": "INFO", "reply": true}
+{"t": 1797455829.237092, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455829.2390988, "from": "thermostat", "to": "controller", "label": "TEMP 22.6 C"}
+{"t": 1797455830.245827, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455830.2478971, "from": "thermostat", "to": "controller", "label": "TEMP 22.5 C"}
+{"t": 1797455831.2547898, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455831.256869, "from": "thermostat", "to": "controller", "label": "TEMP 22.3 C"}
+{"t": 1797455832.2615209, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455832.263534, "from": "thermostat", "to": "controller", "label": "TEMP 22.1 C"}
+{"t": 1797455833.2693708, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455833.2713752, "from": "thermostat", "to": "controller", "label": "TEMP 21.9 C"}
+{"t": 1797455834.278115, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455834.2790148, "from": "thermostat", "to": "controller", "label": "TEMP 21.8 C"}
+{"t": 1797455835.285312, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455835.287431, "from": "thermostat", "to": "controller", "label": "TEMP 21.6 C"}
+{"t": 1797455836.2941928, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455836.295947, "from": "thermostat", "to": "controller", "label": "TEMP 21.4 C"}
+{"t": 1797455837.3028, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455837.3048909, "from": "thermostat", "to": "controller", "label": "TEMP 21.3 C"}
+{"t": 1797455838.307657, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455838.309495, "from": "thermostat", "to": "controller", "label": "TEMP 21.1 C"}
+{"t": 1797455839.315969, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455839.318114, "from": "thermostat", "to": "controller", "label": "TEMP 21.0 C"}
+{"t": 1797455840.321984, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455840.323736, "from": "thermostat", "to": "controller", "label": "TEMP 20.8 C"}
+{"t": 1797455841.330337, "from": "thermostat", "to": "environment", "label": "lecture"}
+{"t": 1797455841.332335, "from": "thermostat", "to": "controller", "label": "TEMP 20.7 C"}

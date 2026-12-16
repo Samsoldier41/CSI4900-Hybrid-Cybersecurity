@@ -1,0 +1,103 @@
+[16:17:29.134] M2 CONTROLEUR  demarrage : etat STOPPED, consigne 22.0 C, sources autorisees ['authorized_user']
+[16:17:29.134] M2 CONTROLEUR  processus pid 20489 en ecoute sur 127.0.0.1:5102 (TCP)
+[16:17:29.134] M2 CONTROLEUR  connexion a ENVIRONNEMENT (127.0.0.1:5100) ...
+[16:17:29.135] M2 CONTROLEUR  connexion etablie avec ENVIRONNEMENT (pid 20447, port 5100)
+[16:17:29.135] M2 CONTROLEUR  connexion a M3 ACTIONNEUR (127.0.0.1:5103) ...
+[16:17:29.136] M2 CONTROLEUR  connexion etablie avec M3 ACTIONNEUR (pid 20457, port 5103)
+[16:17:29.136] M2 CONTROLEUR  connexion a M6 ML (127.0.0.1:5106) ...
+[16:17:29.136] M2 CONTROLEUR  connexion etablie avec M6 ML (pid 20466, port 5106)
+[16:17:29.136] M2 CONTROLEUR  connexion a M7 SPARK (127.0.0.1:5107) ...
+[16:17:29.136] M2 CONTROLEUR  connexion etablie avec M7 SPARK (pid 20475, port 5107)
+[16:17:29.136] M2 CONTROLEUR  pret : en attente du capteur et des postes clients
+[16:17:30.649] M2 CONTROLEUR  <- M1 CAPTEUR : 17.36 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:31.653] M2 CONTROLEUR  <- M1 CAPTEUR : 17.26 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:32.662] M2 CONTROLEUR  <- M1 CAPTEUR : 17.10 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:33.671] M2 CONTROLEUR  <- M1 CAPTEUR : 17.01 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:34.679] M2 CONTROLEUR  <- M1 CAPTEUR : 16.99 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:35.158] M2 CONTROLEUR  <- M4 UTILISATEUR : START (seq 1, source authorized_user)
+[16:17:35.174] M2 CONTROLEUR     avis ML : NORMAL (score 0.04)
+[16:17:35.175] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> systeme demarre (RUNNING)
+[16:17:35.175] M2 CONTROLEUR  decision de regulation : 16.99 C < consigne 22.0 C -> chauffage necessaire
+[16:17:35.176] M2 CONTROLEUR  actionneur confirme : etat HEAT
+[16:17:35.688] M2 CONTROLEUR  <- M1 CAPTEUR : 17.18 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[16:17:36.696] M2 CONTROLEUR  <- M1 CAPTEUR : 17.65 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[16:17:37.705] M2 CONTROLEUR  <- M1 CAPTEUR : 18.20 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[16:17:38.714] M2 CONTROLEUR  <- M1 CAPTEUR : 18.63 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[16:17:39.723] M2 CONTROLEUR  <- M1 CAPTEUR : 19.17 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[16:17:40.731] M2 CONTROLEUR  <- M1 CAPTEUR : 19.67 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[16:17:41.643] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 2, source authorized_user)
+[16:17:41.658] M2 CONTROLEUR     avis ML : NORMAL (score 0.04)
+[16:17:41.659] M2 CONTROLEUR     decision SPARK : ACCEPT (VALID_COMMAND) -> etat envoye : RUNNING, 19.67 C, consigne 22.0 C
+[16:17:41.672] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 3, source authorized_user)
+[16:17:41.686] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.686] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:41.697] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 4, source authorized_user)
+[16:17:41.711] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.711] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:41.723] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 5, source authorized_user)
+[16:17:41.736] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.736] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:41.736] M2 CONTROLEUR  <- M1 CAPTEUR : 20.07 C (consigne 22.0 C, RUNNING, actionneur HEAT)
+[16:17:41.749] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 6, source authorized_user)
+[16:17:41.761] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.762] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:41.775] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 7, source authorized_user)
+[16:17:41.787] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.787] M2 CONTROLEUR     ENTREE EN ETAT SUR (5 rejets recents) : systeme arrete, seul STATUS est accepte
+[16:17:41.787] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:41.787] M2 CONTROLEUR  decision de regulation : systeme arrete -> arret de l'actionneur
+[16:17:41.788] M2 CONTROLEUR  actionneur confirme : etat OFF
+[16:17:41.801] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 8, source authorized_user)
+[16:17:41.813] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.813] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:41.826] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 9, source authorized_user)
+[16:17:41.839] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.839] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:41.850] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 10, source authorized_user)
+[16:17:41.862] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.862] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:41.875] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 11, source authorized_user)
+[16:17:41.887] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.887] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:41.900] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 12, source authorized_user)
+[16:17:41.912] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.913] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:41.926] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 13, source authorized_user)
+[16:17:41.937] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.938] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:41.951] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 14, source authorized_user)
+[16:17:41.963] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.963] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:41.976] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 15, source authorized_user)
+[16:17:41.988] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:41.989] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:42.002] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 16, source authorized_user)
+[16:17:42.013] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:42.014] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:42.027] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 17, source authorized_user)
+[16:17:42.039] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:42.039] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:42.052] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 18, source authorized_user)
+[16:17:42.064] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:42.064] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:42.077] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 19, source authorized_user)
+[16:17:42.089] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:42.090] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:42.103] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 20, source authorized_user)
+[16:17:42.115] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:42.115] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:42.128] M2 CONTROLEUR  <- M5 ATTAQUANT : STATUS (seq 21, source authorized_user)
+[16:17:42.140] M2 CONTROLEUR     avis ML : SUSPICIOUS (score 1.00)
+[16:17:42.140] M2 CONTROLEUR     decision SPARK : REJECT (ML_THREAT_DETECTED) -> commande NON executee, ecrite au journal de securite
+[16:17:42.745] M2 CONTROLEUR  <- M1 CAPTEUR : 19.92 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:43.754] M2 CONTROLEUR  <- M1 CAPTEUR : 19.78 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:44.763] M2 CONTROLEUR  <- M1 CAPTEUR : 19.73 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:45.770] M2 CONTROLEUR  <- M1 CAPTEUR : 19.57 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:46.779] M2 CONTROLEUR  <- M1 CAPTEUR : 19.48 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:47.784] M2 CONTROLEUR  <- M1 CAPTEUR : 19.30 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:48.789] M2 CONTROLEUR  <- M1 CAPTEUR : 19.20 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:49.797] M2 CONTROLEUR  <- M1 CAPTEUR : 19.07 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:50.805] M2 CONTROLEUR  <- M1 CAPTEUR : 19.03 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:51.814] M2 CONTROLEUR  <- M1 CAPTEUR : 18.89 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:52.823] M2 CONTROLEUR  <- M1 CAPTEUR : 18.73 C (consigne 22.0 C, STOPPED, actionneur OFF)
+[16:17:53.257] M2 CONTROLEUR  arret du processus demande (Ctrl+C) : le port est ferme

@@ -1,0 +1,20 @@
+[16:17:23.231] ENVIRONNEMENT  demarrage : piece a 18.0 C, exterieur 12.0 C
+[16:17:23.231] ENVIRONNEMENT  processus pid 20447 en ecoute sur 127.0.0.1:5100 (TCP)
+[16:17:23.436] ENVIRONNEMENT  temperature de la piece 17.98 C (mode OFF)
+[16:17:25.480] ENVIRONNEMENT  temperature de la piece 17.78 C (mode OFF)
+[16:17:27.525] ENVIRONNEMENT  temperature de la piece 17.59 C (mode OFF)
+[16:17:29.563] ENVIRONNEMENT  temperature de la piece 17.41 C (mode OFF)
+[16:17:31.600] ENVIRONNEMENT  temperature de la piece 17.23 C (mode OFF)
+[16:17:33.641] ENVIRONNEMENT  temperature de la piece 17.06 C (mode OFF)
+[16:17:35.175] ENVIRONNEMENT  effet de l'actionneur : mode HEAT
+[16:17:35.687] ENVIRONNEMENT  temperature de la piece 17.25 C (mode HEAT)
+[16:17:37.728] ENVIRONNEMENT  temperature de la piece 18.26 C (mode HEAT)
+[16:17:39.777] ENVIRONNEMENT  temperature de la piece 19.24 C (mode HEAT)
+[16:17:41.788] ENVIRONNEMENT  effet de l'actionneur : mode OFF
+[16:17:41.818] ENVIRONNEMENT  temperature de la piece 20.06 C (mode OFF)
+[16:17:43.865] ENVIRONNEMENT  temperature de la piece 19.80 C (mode OFF)
+[16:17:45.910] ENVIRONNEMENT  temperature de la piece 19.54 C (mode OFF)
+[16:17:47.956] ENVIRONNEMENT  temperature de la piece 19.30 C (mode OFF)
+[16:17:49.999] ENVIRONNEMENT  temperature de la piece 19.06 C (mode OFF)
+[16:17:52.032] ENVIRONNEMENT  temperature de la piece 18.82 C (mode OFF)
+[16:17:53.257] ENVIRONNEMENT  arret du processus demande (Ctrl+C) : le port est ferme

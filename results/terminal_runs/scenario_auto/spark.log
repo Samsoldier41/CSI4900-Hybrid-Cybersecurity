@@ -1,0 +1,12 @@
+[16:16:00.789] M7 SPARK       demarrage du programme Ada/SPARK verifie (mode avec etat)
+[16:16:00.792] M7 SPARK       processus pid 20286 en ecoute sur 127.0.0.1:5107 (TCP)
+[16:16:00.792] M7 SPARK       en attente des demandes de decision
+[16:16:10.413] M7 SPARK       START           seq=1 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND
+[16:16:24.516] M7 SPARK       SET_TEMPERATURE seq=2 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND
+[16:16:34.586] M7 SPARK       STATUS          seq=3 autorise=True valide=True ML=NORMAL -> ACCEPT VALID_COMMAND
+[16:16:40.762] M7 SPARK       SET_TEMPERATURE seq=3 autorise=True valide=True ML=NORMAL -> REJECT REPLAYED_COMMAND
+[16:16:45.354] M7 SPARK       SET_TEMPERATURE seq=4 autorise=True valide=True ML=NORMAL -> REJECT INVALID_TEMPERATURE
+[16:17:00.645] M7 SPARK       SET_TEMPERATURE seq=4 autorise=True valide=True ML=INDISPONIBLE -> ACCEPT VALID_COMMAND
+[16:17:05.929] M7 SPARK       SET_TEMPERATURE seq=5 autorise=True valide=True ML=INDISPONIBLE -> REJECT INVALID_TEMPERATURE
+[16:17:08.708] M7 SPARK       STOP            seq=5 autorise=True valide=True ML=INDISPONIBLE -> ACCEPT VALID_COMMAND
+[16:17:21.869] M7 SPARK       arret du processus demande (Ctrl+C) : le port est ferme

@@ -1,0 +1,42 @@
+[16:15:59.815] M3 ACTIONNEUR  demarrage : etat initial OFF
+[16:15:59.815] M3 ACTIONNEUR  processus pid 20268 en ecoute sur 127.0.0.1:5103 (TCP)
+[16:15:59.815] M3 ACTIONNEUR  connexion a ENVIRONNEMENT (127.0.0.1:5100) ...
+[16:15:59.817] M3 ACTIONNEUR  connexion etablie avec ENVIRONNEMENT (pid 20258, port 5100)
+[16:15:59.817] M3 ACTIONNEUR  en attente des commandes du controleur
+[16:16:10.413] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[16:16:10.414] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[16:16:21.839] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[16:16:21.841] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[16:16:24.516] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[16:16:24.517] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[16:16:29.908] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[16:16:29.910] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[16:16:32.933] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[16:16:32.935] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[16:16:34.952] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[16:16:34.954] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[16:16:38.984] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[16:16:38.986] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[16:16:41.000] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[16:16:41.002] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[16:16:45.038] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[16:16:45.040] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[16:16:47.058] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[16:16:47.060] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[16:16:51.092] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[16:16:51.094] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[16:16:53.108] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[16:16:53.109] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[16:16:57.135] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[16:16:57.136] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[16:16:59.152] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[16:16:59.154] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[16:17:00.646] M3 ACTIONNEUR  commande recue du controleur : COOL -> REFROIDISSEMENT ACTIVE
+[16:17:00.647] M3 ACTIONNEUR  nouvel etat communique au controleur : COOL
+[16:17:02.179] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[16:17:02.181] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[16:17:04.200] M3 ACTIONNEUR  commande recue du controleur : HEAT -> CHAUFFAGE ACTIVE
+[16:17:04.202] M3 ACTIONNEUR  nouvel etat communique au controleur : HEAT
+[16:17:06.218] M3 ACTIONNEUR  commande recue du controleur : OFF -> ARRET
+[16:17:06.220] M3 ACTIONNEUR  nouvel etat communique au controleur : OFF
+[16:17:21.869] M3 ACTIONNEUR  arret du processus demande (Ctrl+C) : le port est ferme
