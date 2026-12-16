@@ -10,6 +10,8 @@ Needs python-pptx:  pip install python-pptx
 
 import csv
 import json
+import os
+import re
 import statistics
 from pathlib import Path
 
@@ -437,10 +439,10 @@ s = new_slide("Exécution réelle : la température suit la consigne", "Sami",
 picture(s, FIG / "term_A_normal.png", 0.55, 1.5, 12.25, 2.75)
 picture(s, FIG / "temperature.png", 0.55, 4.3, 8.9, 2.65)
 bullets(s, 9.6, 4.45, 3.25, 2.5, [
-    "Zones orange : chauffage actif",
+    "Orange : chauffage actif ; gris : système arrêté",
     "A : START puis consigne 24 °C",
     "B, C : attaques → état sûr, chauffage coupé",
-    "R : l'utilisateur rétablit le système",
+    "R : début du rétablissement ; le chauffage ne reprend qu'au START accepté",
     "D, E : pannes de l'IA puis de SPARK",
 ], size=12, space=3)
 notes(s, "SAMI (45 s). En haut, les vraies sorties des quatre processus au même moment : le capteur mesure, "
@@ -752,7 +754,7 @@ notes(s, "RYAN (30 s). Le coût de la sécurité formelle est négligeable : une
 
 # ------------------------------------------------------------------ 17. contributions
 
-s = new_slide("Contributions individuelles", "Sami", "Historique complet dans le dépôt Git (6 pull requests fusionnées)")
+s = new_slide("Contributions individuelles", "Sami", "Historique complet dans le dépôt Git (7 pull requests fusionnées, septembre à décembre)")
 cols = [("Sami Diouf", PURPLE, "Simulation et IA", ["Simulateur et générateur de trafic normal", "Jeu de données (1 300 commandes, 13 caractéristiques)",
                                                      "Random Forest et régression logistique", "Évaluation, détection par type, importance des variables", "Détecteur IA (ml/detector.py)"]),
         ("Ibrahim Badiane", BLUE, "Ada/SPARK et preuves", ["Couche de sécurité Ada/SPARK (règles 1 à 7, état sûr)", "Contrats, invariant, 16/16 preuves GNATprove",
@@ -766,9 +768,9 @@ for i, (name, col, role, items) in enumerate(cols):
     rect(s, x, 2.65, 3.95, 3.1, LIGHT, radius=0.05)
     bullets(s, x + 0.1, 2.75, 3.75, 3.0, items, size=13, space=4)
 c = rect(s, 0.55, 5.95, 12.25, 0.95, MID, radius=0.08)
-shape_text(c, [("Travail commun (décembre) : ", {"size": 13, "bold": True, "color": NAVY}),
-               ("simulateur distribué à 7 processus TCP, modèle thermique, résultats reproductibles (graines fixes), "
-                "diagrammes de séquence tirés des traces réelles, 8 tests distribués", {"size": 13, "color": INK})],
+shape_text(c, [("Décembre, après vos commentaires — Ibrahim (commit c9a5f10, 16 déc.) : ", {"size": 13, "bold": True, "color": NAVY}),
+               ("simulateur distribué à 7 processus TCP d'après votre exemple, graines fixes, "
+                "diagrammes de séquence tirés des traces, 8 tests distribués", {"size": 13, "color": INK})],
            align=PP_ALIGN.CENTER)
 notes(s, "SAMI (25 s). Chacun a une partie identifiable, visible dans l'historique Git. Le simulateur distribué, "
          "le modèle thermique et la reproductibilité ont été faits ensemble en décembre, à la suite de vos "
@@ -816,6 +818,16 @@ text(s, 0.8, 6.15, 11.8, 0.6, "Merci. Questions ?", size=26, bold=True, color=WH
 notes(s, "IBRAHIM (20 s). En résumé : l'IA détecte ce que les règles ne voient pas, SPARK garantit ce que l'IA ne "
          "peut pas garantir, et ensemble aucune attaque n'est acceptée, pour un coût de calcul négligeable. "
          "Merci, nous répondons à vos questions.")
+
+# Optional: replace the speaker notes with an external script (Markdown, one "## Diapo N" section per slide)
+ORAL = Path(os.environ.get("CSI4900_NOTES", ""))
+if os.environ.get("CSI4900_NOTES") and ORAL.exists():
+    for part in ORAL.read_text(encoding="utf-8").split("\n## Diapo ")[1:]:
+        num = int(part.split(" ", 1)[0])
+        meta = re.search(r"\*\*Qui :\*\* (\w+) · \*\*Durée :\*\* ([^·]+?) · \*\*Montrer :\*\* (.+)", part)
+        body = " ".join(l[2:].strip() for l in part.splitlines() if l.startswith("> ")).replace("**", "")
+        if meta and body and num <= len(prs.slides):
+            notes(prs.slides[num - 1], f"{meta[1].upper()} ({meta[2].strip()}). Montrer : {meta[3].strip()}\n\n{body}")
 
 prs.save(OUT)
 print("saved", OUT, "slides:", len(prs.slides))

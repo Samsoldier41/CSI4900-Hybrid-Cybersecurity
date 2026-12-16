@@ -16,10 +16,11 @@ reach the ML or SPARK units directly. Scenarios:
 Usage: python attacker.py <scenario>
 """
 
+import os
 import sys
 import time
 
-from common import Logger, send
+from common import Logger, connect, send
 
 log = Logger("attacker")
 SPOOFED = "authorized_user"
@@ -82,9 +83,35 @@ SCENARIOS = {"replay": replay, "unauthorized": unauthorized, "flooding": floodin
              "bad_temp": bad_temp, "bad_transition": bad_transition, "malformed": malformed}
 
 
-if __name__ == "__main__":
-    name = sys.argv[1] if len(sys.argv) > 1 else "all"
+def run(name):
     names = list(SCENARIOS) if name == "all" else [name]
     for n in names:
         SCENARIOS[n]()
         time.sleep(1.5)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        run(sys.argv[1])
+        sys.exit()
+    # interactive mode (one terminal for the attacker during the live demo)
+    log(f"demarrage du poste attaquant (pid {os.getpid()})")
+    connect("attacker", "controller", log)
+    print("Attaques : " + " | ".join(SCENARIOS) + " | all | quit")
+    while True:
+        try:
+            words = input("attaquant> ").split()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+        if not words:
+            continue
+        if words[0].lower() == "quit":
+            break
+        if words[0].lower() not in SCENARIOS and words[0].lower() != "all":
+            print("attaque inconnue")
+            continue
+        try:
+            run(words[0].lower())
+        except ConnectionError as e:
+            log(f"erreur : {e}")

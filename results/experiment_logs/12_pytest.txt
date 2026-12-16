@@ -2,82 +2,118 @@
 platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/.venv/bin/python
 cachedir: .pytest_cache
 rootdir: /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity
-collecting ... collected 75 items
+collecting ... collected 83 items
 
 tests/test_attack_generator.py::test_replay_reuses_a_real_sequence_number PASSED [  1%]
 tests/test_attack_generator.py::test_unauthorized_comes_from_untrusted_source PASSED [  2%]
-tests/test_attack_generator.py::test_flooding_produces_many_records_fast PASSED [  4%]
-tests/test_attack_generator.py::test_all_attack_records_are_labelled_as_attacks PASSED [  5%]
-tests/test_evaluate_configs.py::test_stream_is_repeatable PASSED         [  6%]
-tests/test_evaluate_configs.py::test_stream_has_every_attack_type PASSED [  8%]
-tests/test_evaluate_configs.py::test_normal_command_fits_state PASSED    [  9%]
-tests/test_evaluate_configs.py::test_flood_gap_is_tiny PASSED            [ 10%]
-tests/test_evaluate_configs.py::test_metrics_math PASSED                 [ 12%]
-tests/test_evaluate_configs.py::test_ml_cannot_override_spark PASSED     [ 13%]
-tests/test_hybrid_integration.py::test_normal_command_accepted PASSED    [ 14%]
-tests/test_hybrid_integration.py::test_replay_attack_rejected PASSED     [ 16%]
-tests/test_hybrid_integration.py::test_unauthorized_command_rejected PASSED [ 17%]
-tests/test_hybrid_integration.py::test_ml_detected_threat_rejected PASSED [ 18%]
-tests/test_live_simulation.py::test_normal_start_runs PASSED             [ 20%]
-tests/test_live_simulation.py::test_replay_rejected_and_not_run PASSED   [ 21%]
-tests/test_live_simulation.py::test_unauthorized_does_not_change_sim PASSED [ 22%]
-tests/test_live_simulation.py::test_flood_is_rejected PASSED             [ 24%]
-tests/test_live_simulation.py::test_bad_temperature_never_runs PASSED    [ 25%]
-tests/test_live_simulation.py::test_safe_mode_stops_sim_after_flood PASSED [ 26%]
-tests/test_live_simulation.py::test_spark_only_has_no_ml PASSED          [ 28%]
-tests/test_live_simulation.py::test_ml_only_has_no_rules PASSED          [ 29%]
-tests/test_live_simulation.py::test_request_without_ml_has_no_ml_fields PASSED [ 30%]
-tests/test_live_simulation.py::test_request_with_ml_is_uppercase PASSED  [ 32%]
-tests/test_live_simulation.py::test_spark_crash_rejects_everything PASSED [ 33%]
-tests/test_live_simulation.py::test_security_log_file_written PASSED     [ 34%]
-tests/test_ml_spark_pipeline.py::test_normal_command_classification PASSED [ 36%]
-tests/test_ml_spark_pipeline.py::test_suspicious_command_classification PASSED [ 37%]
-tests/test_ml_spark_pipeline.py::test_normal_request_fields PASSED       [ 38%]
-tests/test_ml_spark_pipeline.py::test_suspicious_request_fields PASSED   [ 40%]
-tests/test_ml_spark_pipeline.py::test_ml_scores_are_valid PASSED         [ 41%]
-tests/test_ml_spark_pipeline.py::test_ml_values_match_spark_request PASSED [ 42%]
-tests/test_ml_spark_pipeline.py::test_unauthorized_flag_is_preserved PASSED [ 44%]
-tests/test_ml_spark_pipeline.py::test_replay_sequence_is_preserved PASSED [ 45%]
-tests/test_spark_adapter.py::test_valid_command_request PASSED           [ 46%]
-tests/test_spark_adapter.py::test_unauthorized_command PASSED            [ 48%]
-tests/test_spark_adapter.py::test_replay_sequence PASSED                 [ 49%]
-tests/test_spark_adapter.py::test_temperature_request PASSED             [ 50%]
-tests/test_spark_adapter.py::test_suspicious_ml_assessment PASSED        [ 52%]
-tests/test_spark_adapter.py::test_accept_response PASSED                 [ 53%]
-tests/test_spark_adapter.py::test_reject_response PASSED                 [ 54%]
-tests/test_spark_adapter.py::test_invalid_message PASSED                 [ 56%]
-tests/test_spark_adapter.py::test_stop_command PASSED                    [ 57%]
-tests/test_spark_adapter.py::test_ml_score PASSED                        [ 58%]
-tests/test_spark_process.py::test_valid_command_accepted PASSED          [ 60%]
-tests/test_spark_process.py::test_invalid_message_rejected PASSED        [ 61%]
-tests/test_spark_process.py::test_unauthorized_rejected PASSED           [ 62%]
-tests/test_spark_process.py::test_unknown_source_rejected PASSED         [ 64%]
-tests/test_spark_process.py::test_replay_rejected PASSED                 [ 65%]
-tests/test_spark_process.py::test_temperature_in_range_accepted[16] PASSED [ 66%]
-tests/test_spark_process.py::test_temperature_in_range_accepted[22.5] PASSED [ 68%]
-tests/test_spark_process.py::test_temperature_in_range_accepted[30] PASSED [ 69%]
-tests/test_spark_process.py::test_temperature_in_range_accepted[30.0] PASSED [ 70%]
-tests/test_spark_process.py::test_temperature_out_of_range_rejected[15.9] PASSED [ 72%]
-tests/test_spark_process.py::test_temperature_out_of_range_rejected[30.1] PASSED [ 73%]
-tests/test_spark_process.py::test_temperature_out_of_range_rejected[-5] PASSED [ 74%]
-tests/test_spark_process.py::test_temperature_out_of_range_rejected[1000] PASSED [ 76%]
-tests/test_spark_process.py::test_temperature_out_of_range_rejected[None] PASSED [ 77%]
-tests/test_spark_process.py::test_start_while_running_rejected PASSED    [ 78%]
-tests/test_spark_process.py::test_stop_while_stopped_rejected PASSED     [ 80%]
-tests/test_spark_process.py::test_suspicious_ml_rejected PASSED          [ 81%]
-tests/test_spark_process.py::test_ml_cannot_override_deterministic_rules PASSED [ 82%]
-tests/test_spark_process.py::test_unavailable_ml_falls_back_to_rules PASSED [ 84%]
-tests/test_spark_process.py::test_invalid_ml_rejected[1.5-0.9] PASSED    [ 85%]
-tests/test_spark_process.py::test_invalid_ml_rejected[-0.1-0.9] PASSED   [ 86%]
-tests/test_spark_process.py::test_invalid_ml_rejected[0.9-0.9] PASSED    [ 88%]
-tests/test_spark_process.py::test_invalid_ml_rejected[0.1-0.2] PASSED    [ 89%]
-tests/test_spark_process.py::test_tiny_scores_in_exponent_form PASSED    [ 90%]
+tests/test_attack_generator.py::test_flooding_produces_many_records_fast PASSED [  3%]
+tests/test_attack_generator.py::test_all_attack_records_are_labelled_as_attacks PASSED [  4%]
+tests/test_distributed.py::test_normal_commands_accepted PASSED          [  6%]
+tests/test_distributed.py::test_heater_warms_the_room PASSED             [  7%]
+tests/test_distributed.py::test_each_attack_rejected_for_its_reason PASSED [  8%]
+tests/test_distributed.py::test_no_harmful_attack_accepted PASSED        [  9%]
+tests/test_distributed.py::test_flooding_detected_by_ml PASSED           [ 10%]
+tests/test_distributed.py::test_safe_state_entered_and_left PASSED       [ 12%]
+tests/test_distributed.py::test_ml_failure_rules_decide_alone PASSED     [ 13%]
+tests/test_distributed.py::test_spark_failure_fails_closed PASSED        [ 14%]
+tests/test_evaluate_configs.py::test_stream_is_repeatable PASSED         [ 15%]
+tests/test_evaluate_configs.py::test_stream_has_every_attack_type PASSED [ 16%]
+tests/test_evaluate_configs.py::test_normal_command_fits_state PASSED    [ 18%]
+tests/test_evaluate_configs.py::test_flood_gap_is_tiny PASSED            [ 19%]
+tests/test_evaluate_configs.py::test_metrics_math PASSED                 [ 20%]
+tests/test_evaluate_configs.py::test_ml_cannot_override_spark PASSED     [ 21%]
+tests/test_hybrid_integration.py::test_normal_command_accepted PASSED    [ 22%]
+tests/test_hybrid_integration.py::test_replay_attack_rejected PASSED     [ 24%]
+tests/test_hybrid_integration.py::test_unauthorized_command_rejected PASSED [ 25%]
+tests/test_hybrid_integration.py::test_ml_detected_threat_rejected PASSED [ 26%]
+tests/test_live_simulation.py::test_normal_start_runs PASSED             [ 27%]
+tests/test_live_simulation.py::test_replay_rejected_and_not_run PASSED   [ 28%]
+tests/test_live_simulation.py::test_unauthorized_does_not_change_sim PASSED [ 30%]
+tests/test_live_simulation.py::test_flood_is_rejected PASSED             [ 31%]
+tests/test_live_simulation.py::test_bad_temperature_never_runs PASSED    [ 32%]
+tests/test_live_simulation.py::test_safe_mode_stops_sim_after_flood PASSED [ 33%]
+tests/test_live_simulation.py::test_spark_only_has_no_ml PASSED          [ 34%]
+tests/test_live_simulation.py::test_ml_only_has_no_rules PASSED          [ 36%]
+tests/test_live_simulation.py::test_request_without_ml_has_no_ml_fields PASSED [ 37%]
+tests/test_live_simulation.py::test_request_with_ml_is_uppercase PASSED  [ 38%]
+tests/test_live_simulation.py::test_spark_crash_rejects_everything PASSED [ 39%]
+tests/test_live_simulation.py::test_security_log_file_written PASSED     [ 40%]
+tests/test_ml_spark_pipeline.py::test_normal_command_classification PASSED [ 42%]
+tests/test_ml_spark_pipeline.py::test_suspicious_command_classification PASSED [ 43%]
+tests/test_ml_spark_pipeline.py::test_normal_request_fields PASSED       [ 44%]
+tests/test_ml_spark_pipeline.py::test_suspicious_request_fields PASSED   [ 45%]
+tests/test_ml_spark_pipeline.py::test_ml_scores_are_valid PASSED         [ 46%]
+tests/test_ml_spark_pipeline.py::test_ml_values_match_spark_request PASSED [ 48%]
+tests/test_ml_spark_pipeline.py::test_unauthorized_flag_is_preserved PASSED [ 49%]
+tests/test_ml_spark_pipeline.py::test_replay_sequence_is_preserved PASSED [ 50%]
+tests/test_spark_adapter.py::test_valid_command_request PASSED           [ 51%]
+tests/test_spark_adapter.py::test_unauthorized_command PASSED            [ 53%]
+tests/test_spark_adapter.py::test_replay_sequence PASSED                 [ 54%]
+tests/test_spark_adapter.py::test_temperature_request PASSED             [ 55%]
+tests/test_spark_adapter.py::test_suspicious_ml_assessment PASSED        [ 56%]
+tests/test_spark_adapter.py::test_accept_response PASSED                 [ 57%]
+tests/test_spark_adapter.py::test_reject_response PASSED                 [ 59%]
+tests/test_spark_adapter.py::test_invalid_message PASSED                 [ 60%]
+tests/test_spark_adapter.py::test_stop_command PASSED                    [ 61%]
+tests/test_spark_adapter.py::test_ml_score PASSED                        [ 62%]
+tests/test_spark_process.py::test_valid_command_accepted PASSED          [ 63%]
+tests/test_spark_process.py::test_invalid_message_rejected PASSED        [ 65%]
+tests/test_spark_process.py::test_unauthorized_rejected PASSED           [ 66%]
+tests/test_spark_process.py::test_unknown_source_rejected PASSED         [ 67%]
+tests/test_spark_process.py::test_replay_rejected PASSED                 [ 68%]
+tests/test_spark_process.py::test_temperature_in_range_accepted[16] PASSED [ 69%]
+tests/test_spark_process.py::test_temperature_in_range_accepted[22.5] PASSED [ 71%]
+tests/test_spark_process.py::test_temperature_in_range_accepted[30] PASSED [ 72%]
+tests/test_spark_process.py::test_temperature_in_range_accepted[30.0] PASSED [ 73%]
+tests/test_spark_process.py::test_temperature_out_of_range_rejected[15.9] PASSED [ 74%]
+tests/test_spark_process.py::test_temperature_out_of_range_rejected[30.1] PASSED [ 75%]
+tests/test_spark_process.py::test_temperature_out_of_range_rejected[-5] PASSED [ 77%]
+tests/test_spark_process.py::test_temperature_out_of_range_rejected[1000] PASSED [ 78%]
+tests/test_spark_process.py::test_temperature_out_of_range_rejected[None] PASSED [ 79%]
+tests/test_spark_process.py::test_start_while_running_rejected PASSED    [ 80%]
+tests/test_spark_process.py::test_stop_while_stopped_rejected PASSED     [ 81%]
+tests/test_spark_process.py::test_suspicious_ml_rejected PASSED          [ 83%]
+tests/test_spark_process.py::test_ml_cannot_override_deterministic_rules PASSED [ 84%]
+tests/test_spark_process.py::test_unavailable_ml_falls_back_to_rules PASSED [ 85%]
+tests/test_spark_process.py::test_invalid_ml_rejected[1.5-0.9] PASSED    [ 86%]
+tests/test_spark_process.py::test_invalid_ml_rejected[-0.1-0.9] PASSED   [ 87%]
+tests/test_spark_process.py::test_invalid_ml_rejected[0.9-0.9] PASSED    [ 89%]
+tests/test_spark_process.py::test_invalid_ml_rejected[0.1-0.2] PASSED    [ 90%]
+tests/test_spark_process.py::test_tiny_scores_in_exponent_form PASSED    [ 91%]
 tests/test_spark_process.py::test_malformed_requests_rejected[not json] PASSED [ 92%]
 tests/test_spark_process.py::test_malformed_requests_rejected[{"Command": "REBOOT"}] PASSED [ 93%]
-tests/test_spark_process.py::test_malformed_requests_rejected[{"Command": "STATUS", "Command": "STOP"}] PASSED [ 94%]
+tests/test_spark_process.py::test_malformed_requests_rejected[{"Command": "STATUS", "Command": "STOP"}] PASSED [ 95%]
 tests/test_spark_process.py::test_malformed_requests_rejected[{"Command": ["STATUS"]}] PASSED [ 96%]
 tests/test_spark_process.py::test_stateful_tracks_state_and_sequence PASSED [ 97%]
 tests/test_spark_process.py::test_stateful_ignores_caller_state PASSED   [ 98%]
 tests/test_spark_process.py::test_safe_mode_after_repeated_rejections PASSED [100%]
 
-============================== 75 passed in 1.43s ==============================
+=============================== warnings summary ===============================
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64
+  /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85
+  /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89
+.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89
+  /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/.venv/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+.venv/lib/python3.9/site-packages/matplotlib/_mathtext.py:45
+  /Users/ibrahimb/Documents/GitHub/CSI4900-Hybrid-Cybersecurity/.venv/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 83 passed, 14 warnings in 55.71s =======================

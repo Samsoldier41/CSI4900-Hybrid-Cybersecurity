@@ -15,7 +15,7 @@ import json
 import threading
 import time
 
-from common import Logger, reply_label, serve
+from common import Logger, listening, reply_label, serve
 
 T_OUTSIDE = 12.0     # outdoor temperature (C)
 TAU = 60.0           # heat-loss time constant (s)
@@ -59,5 +59,8 @@ if __name__ == "__main__":
     log(f"demarrage : piece a {state['temperature']:.1f} C, exterieur {T_OUTSIDE} C")
     threading.Thread(target=physics, daemon=True).start()
     server = serve("environment", handle)
-    log("en ecoute")
-    server.serve_forever()
+    listening(log, "environment")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        log("arret du processus demande (Ctrl+C) : le port est ferme")

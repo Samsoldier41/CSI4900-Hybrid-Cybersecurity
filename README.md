@@ -2,274 +2,168 @@
 
 ## Overview
 
-This project implements a software-only cybersecurity prototype for a simulated smart temperature-control embedded system.
+This project is a software-only cybersecurity prototype for a simulated smart temperature-control
+embedded system (a thermostat). It combines:
 
-The architecture combines:
+- a Python simulation of the embedded system, run as separate communicating processes;
+- a machine-learning anomaly detector (Random Forest) that gives **advice only**;
+- an Ada/SPARK security layer whose deterministic rules are **formally proved** with GNATprove and
+  which always makes the final ACCEPT/REJECT decision;
+- simulated cyberattacks and an evaluation of three configurations: ML only, SPARK only, hybrid.
 
-- Python-based embedded-system simulation
-- Machine-learning anomaly detection
-- Ada/SPARK formal verification and deterministic security rules
-- Simulated cybersecurity attacks and system-level testing
+The ML can add a rejection but can never make SPARK accept a command that the rules refuse. If the
+ML unit fails, the rules decide alone; if the SPARK unit fails, every command is rejected (fail closed).
 
-The machine-learning component is advisory only. Final security-critical command acceptance or rejection is handled by the Ada/SPARK security layer.
+## Team
 
-## Team Components
+| Member | Component | Main folders |
+|---|---|---|
+| Sami Diouf | Simulation and AI/ML: simulator, normal traffic, dataset, Random Forest, Logistic Regression, evaluation, detector | `simulator/`, `ml/` |
+| Ibrahim Badiane | Ada/SPARK security layer: rules, contracts, invariant, GNATprove proofs, mutation check; distributed simulator | `spark/`, `distributed/` |
+| Ryan Darwich | Attacks, integration and tests: attack generator, live integration, 3-configuration evaluation, security log | `attacks/`, `integration/`, `tests/` |
 
-### Simulation and AI/ML
-Responsible for:
-
-- Temperature-control simulator
-- Normal command generation
-- Dataset construction and preprocessing
-- Feature engineering
-- Random Forest model
-- Logistic Regression model
-- Model evaluation and comparison
-- Attack-type detection analysis
-- Feature-importance analysis
-- ML threat detector interface
-
-### Ada/SPARK Security Layer
-
-Responsible for deterministic security enforcement, contracts, assertions, invariants, and formal verification.
-
-### Attack Simulation and Integration
-
-Responsible for attack implementation, including:
-
-- Replay attacks
-- Unauthorized/invalid-command attacks
-- Command flooding
-- End-to-end system integration and testing
+The full history (who did what, and when) is in the Git log: `git log --format='%h %ad %an | %s' --date=short`.
 
 ## Project Structure
 
 ```text
 CSI4900-Hybrid-Cybersecurity/
-│
-├── data/
-│   ├── normal_traffic.json
-│   ├── normal_dataset.json
-│   ├── ml_dataset.csv
-│   └── development_ml_dataset.csv
-│
-├── simulator/
-│   ├── __init__.py
-│   ├── simulator.py
-│   └── command_generator.py
-│
-├── ml/
-│   ├── dataset_builder.py
-│   ├── development_attack_generator.py
-│   ├── random_forest_model.py
-│   ├── logistic_regression_model.py
-│   ├── compare_models.py
-│   ├── attack_type_evaluation.py
-│   ├── feature_importance.py
-│   └── detector.py
-│
-├── results/
-├── requirements.txt
-├── .gitignore
-└── README.md
+├── simulator/          temperature simulator and normal command generator
+├── attacks/            attack generator (replay, unauthorized, flooding) and attack dataset
+├── ml/                 dataset builder, Random Forest, Logistic Regression, evaluation, detector
+├── spark/              Ada/SPARK security layer (src/), proofs (proof/), demos (demo/)
+├── integration/        Python <-> SPARK bridge, live simulation, 3-configuration evaluation
+├── distributed/        distributed simulator: one process per machine, JSON over TCP
+├── tests/              83 automated tests (pytest)
+├── docs/               report chapters and final presentation
+├── results/            metrics (CSV), figures, experiment logs, distributed run logs
+├── reproduce_results.sh  regenerates every result from scratch
+└── requirements.txt
 ```
-
-Generated datasets and trained model files are excluded from Git where appropriate and can be regenerated from the source code.
 
 ## Installation
 
-Python 3 is required.
-
-Install dependencies:
+Python 3.9+ and, for the SPARK layer, [Alire](https://alire.ada.dev) (GNAT and GNATprove).
 
 ```bash
 python -m pip install -r requirements.txt
 ```
+```bash
+cd spark && alr build && cd ..
+```
 
-## Running the Simulator
-
-Run the basic temperature-control simulation:
+## Reproducing All Results
 
 ```bash
-python simulator/simulator.py
+bash reproduce_results.sh
 ```
 
-Generate normal traffic:
+The script regenerates the normal traffic, the ML and attack datasets, both models, the SPARK
+program and its proofs, the mutation check, the tests and the 3-configuration evaluation. Random
+seeds are fixed (`42` for data and models, `7` for the evaluation stream), so two runs give identical
+result files. The complete output of each step is kept in `results/experiment_logs/`.
+
+## Distributed Simulator
+
+Each machine is a separate Python process; machines exchange JSON messages over TCP (127.0.0.1).
+
+| Machine | Process | Role | Port |
+|---|---|---|---|
+| Environment | `distributed/environment.py` | thermal model of the room | 5100 |
+| M1 Sensor | `distributed/thermostat.py` | reads the room every second, sends `TEMP_READING` | client |
+| M2 Controller | `distributed/controller.py` | regulation; for each command: ML advice → SPARK decision → execution | 5102 |
+| M3 Actuator | `distributed/actuator.py` | heater / cooler | 5103 |
+| M4 User | `distributed/user_station.py` | `START`, `STOP`, `STATUS`, `SET_TEMPERATURE`, `INFO` | client |
+| M5 Attacker | `distributed/attacker.py` | replay, unauthorized, flooding, 80 °C, forbidden transition, malformed message | client |
+| M6 ML unit | `distributed/ml_unit.py` | Random Forest advice | 5106 |
+| M7 SPARK unit | `distributed/spark_unit.py` | runs the proved Ada/SPARK program | 5107 |
+
+One terminal per machine (macOS), then type commands in the user and attacker windows:
 
 ```bash
-python simulator/command_generator.py
+bash distributed/launch_terminals.sh
 ```
 
-This generates 1,000 normal command records for development.
-
-## Building the ML Dataset
-
-Run:
+Timed scenario in the same windows (start, commands, attacks, ML unit stopped):
 
 ```bash
-python ml/dataset_builder.py
+bash distributed/launch_terminals.sh --auto
 ```
 
-This converts simulator output into an ML-ready dataset and performs feature engineering.
-
-Features include:
-
-- Command type
-- Previous command
-- Sequence number
-- Time since previous command
-- Requested temperature
-- Current temperature
-- Target temperature
-- Source identifier
-- Authorization status
-- Current and previous system state
-- Message validity
-- Recent command rejections
-
-## Development Attack Dataset
-
-Run:
+All scenarios in a single terminal (normal operation, attacks, flooding, ML failure, SPARK failure):
 
 ```bash
-python ml/development_attack_generator.py
+python distributed/run_demo.py
 ```
 
-This generates temporary synthetic attack samples for development and testing of the ML pipeline.
-
-The development dataset includes:
-
-- Normal traffic
-- Replay attacks
-- Unauthorized-command attacks
-- Command flooding
-
-These synthetic attacks are for development purposes only. Final experiments must use attack traffic generated by the integrated project attack component.
-
-## Random Forest
-
-Run:
-
-```bash
-python ml/random_forest_model.py
-```
-
-The script trains and evaluates a Random Forest binary classifier and produces:
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- False-positive rate
-- False-negative rate
-- Confusion matrix
-
-## Logistic Regression
-
-Run:
-
-```bash
-python ml/logistic_regression_model.py
-```
-
-This provides a second ML model for comparison with Random Forest.
-
-## Model Comparison
-
-Run:
-
-```bash
-python ml/compare_models.py
-```
-
-Both models are evaluated using the same train/test split.
-
-## Attack-Type Evaluation
-
-Run:
-
-```bash
-python ml/attack_type_evaluation.py
-```
-
-This measures detection performance separately for:
-
-- Replay attacks
-- Unauthorized commands
-- Command flooding
-
-## Feature Importance
-
-Run:
-
-```bash
-python ml/feature_importance.py
-```
-
-This produces Random Forest feature-importance results and a visualization.
-
-## ML Threat Detector Interface
-
-Run:
-
-```bash
-python ml/detector.py
-```
-
-The ML detector produces an advisory assessment in the form:
-
-```json
-{
-    "classification": "suspicious",
-    "threat_score": 0.99,
-    "confidence": 0.99,
-    "model": "random_forest"
-}
-```
-
-The ML component does not make the final security decision.
-
-Its output is intended to be passed to the Ada/SPARK security layer, which applies deterministic security rules and makes the final accept/reject decision.
+Stop every machine: `bash distributed/stop_all.sh`. Every command is written to
+`results/distributed/security_log.jsonl` (source, ML advice, decision, reason, latency).
 
 ## Ada/SPARK Security Layer
 
-Requires [Alire](https://alire.ada.dev). Build the decision program and run the proofs:
-
 ```bash
 cd spark
-alr build
-alr exec -- gnatprove -P spark_security.gpr --level=2
+alr exec -- gnatprove -P spark_security.gpr --level=2 --report=all
 ```
 
-The program is written to `spark/bin/` and used from Python through `integration/spark_process.py`. See [spark/README.md](spark/README.md) for the protocol, [spark/VERIFICATION.md](spark/VERIFICATION.md) for the proved properties, and [spark/demo/README.md](spark/demo/README.md) for the demonstrations.
+Result: **16/16 checks proved**, none justified by hand (2 functional contracts, 2 run-time checks,
+1 initialization, 11 termination). A mutation check (`spark/demo/mutation_check.py`) injects 5 bugs:
+all 5 are detected by GNATprove. See [spark/README.md](spark/README.md) for the protocol and
+[spark/VERIFICATION.md](spark/VERIFICATION.md) for the proved properties.
 
-## Current Development Results
+## Results
 
-Using the temporary synthetic development dataset:
+All numbers below come from `results/*.csv`, produced by `reproduce_results.sh`.
 
-| Model | Accuracy | Precision | Recall | F1 | FPR | FNR |
-|---|---:|---:|---:|---:|---:|---:|
-| Random Forest | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 |
-| Logistic Regression | 0.9829 | 0.9615 | 1.0000 | 0.9804 | 0.0300 | 0.0000 |
+### ML models
 
-Random Forest development attack detection:
+Dataset: 1,300 commands (1,000 normal from the simulator, 300 attacks: 50 replay, 50 unauthorized,
+200 flooding), 13 features, stratified 80/20 split (260 test commands).
 
-- Normal: 200/200 correctly classified
-- Replay: 55/55 detected
-- Unauthorized: 48/48 detected
-- Flooding: 47/47 detected
+| Model | Accuracy | Precision | Recall | F1 | FPR |
+|---|---:|---:|---:|---:|---:|
+| Random Forest (200 trees) | 0.904 | 0.754 | 0.867 | 0.806 | 0.085 |
+| Logistic Regression | 0.908 | 0.750 | 0.900 | 0.818 | 0.090 |
 
-These results are preliminary development results and must not be interpreted as final experimental performance. The synthetic development attacks contain relatively strong distinguishing characteristics.
+Random Forest per traffic type: normal 183/200, replay 0/8, unauthorized 11/11, flooding 41/41.
+Most important feature: time since the previous command (55 %).
 
-## Current Limitations
+### ML only vs SPARK only vs hybrid
 
-The current ML pipeline uses temporary synthetic attack samples to allow independent development before team integration.
+Same stream of 700 events (466 normal, 234 attacks of 6 types) for every configuration.
 
-Final evaluation will require:
+| Configuration | Attacks accepted | Normal rejected | Accuracy | Recall | F1 |
+|---|---:|---:|---:|---:|---:|
+| ML only | 66 | 31 | 0.861 | 0.718 | 0.776 |
+| SPARK only | 138 | 0 | 0.803 | 0.410 | 0.582 |
+| **Hybrid ML + SPARK** | **0** | 50 | **0.929** | **1.000** | **0.903** |
 
-1. Integration with the final attack generator.
-2. Regeneration of the labelled dataset.
-3. Retraining both ML models.
-4. Recalculation of all evaluation metrics.
-5. Integration of ML output with the Ada/SPARK security layer.
-6. End-to-end testing of the complete hybrid architecture.
+Attacks blocked per type (ML only / SPARK only / hybrid): replay 17 % / 100 % / 100 %,
+unauthorized 100 / 100 / 100, flooding 100 / 0 / 100, 80 °C 0 / 100 / 100,
+forbidden transition 0 / 100 / 100, malformed 24 / 100 / 100.
+
+The 50 normal commands rejected by the hybrid are all ML false positives on `STATUS`; they are more
+numerous than with ML only because, after attacks, the hybrid enters its safe state, where the
+operator can only send `STATUS`.
+
+### Failures and performance
+
+- 7/7 failure cases handled correctly (`results/failure_handling.csv`): ML missing, ML output out of
+  range or inconsistent, ML saying NORMAL for an invalid command.
+- Mean decision time: SPARK 0.03 ms, ML 10.7 ms (in process); about 14 ms per command in the
+  distributed simulator. SPARK accounts for about 0.3 % of the decision time.
+
+### Tests
+
+`python -m pytest` → **83 passed**: SPARK program (31), live simulation (12), SPARK adapter (10),
+distributed simulator (8), ML → SPARK pipeline (8), configuration evaluation (6), attack generator (4),
+hybrid integration (4).
+
+## Limitations
+
+- Authorization relies on a declared source identifier; messages are neither signed nor encrypted.
+- The ML model was trained on three attack types only and does not detect replays; its false
+  positives (10.7 % of normal commands in the hybrid) cannot be overridden by SPARK, by design.
+- An attacker can trigger the safe state on purpose: the system stops rather than run under attack.
+- JSON decoding and the TCP layer are tested but not formally proved; all machines run on one host.
+- Synthetic data, simplified thermal model and accelerated time.

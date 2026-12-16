@@ -12,9 +12,10 @@ Usage:
     python user_station.py SET_TEMPERATURE 24
 """
 
+import os
 import sys
 
-from common import Logger, send
+from common import Logger, connect, send
 
 SOURCE = "authorized_user"
 log = Logger("user")
@@ -58,12 +59,14 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         run(sys.argv[1:])
         sys.exit()
-    log("poste utilisateur connecte au controleur")
+    log(f"demarrage du poste utilisateur (pid {os.getpid()}), source {SOURCE}")
+    connect("user", "controller", log)
     print("Commandes : info | start | stop | status | set 24 | quit")
     while True:
         try:
             words = input("utilisateur> ").split()
-        except EOFError:
+        except (EOFError, KeyboardInterrupt):
+            print()
             break
         if not words:
             continue

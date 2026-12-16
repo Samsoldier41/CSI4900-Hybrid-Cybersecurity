@@ -10,7 +10,7 @@ Messages:
 
 import json
 
-from common import Logger, reply_label, send, serve
+from common import Logger, connect, listening, reply_label, send, serve
 
 log = Logger("actuator")
 current = {"mode": "OFF"}
@@ -33,5 +33,10 @@ def handle(line):
 if __name__ == "__main__":
     log("demarrage : etat initial OFF")
     server = serve("actuator", handle)
+    listening(log, "actuator")
+    connect("actuator", "environment", log)
     log("en attente des commandes du controleur")
-    server.serve_forever()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        log("arret du processus demande (Ctrl+C) : le port est ferme")

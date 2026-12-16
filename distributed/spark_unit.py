@@ -19,7 +19,7 @@ import json
 import threading
 import time
 
-from common import Logger, reply_label, serve
+from common import Logger, listening, reply_label, serve
 from integration.spark_process import SparkSecurityLayer
 
 log = Logger("spark")
@@ -47,5 +47,9 @@ if __name__ == "__main__":
     log("demarrage du programme Ada/SPARK verifie (mode avec etat)")
     spark = SparkSecurityLayer(stateful=True)
     server = serve("spark", handle)
-    log("en ecoute des demandes de decision")
-    server.serve_forever()
+    listening(log, "spark")
+    log("en attente des demandes de decision")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        log("arret du processus demande (Ctrl+C) : le port est ferme")
