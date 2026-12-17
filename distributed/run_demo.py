@@ -54,8 +54,9 @@ def attacker(name):
 
 
 def pause(seconds):
-    # fast mode keeps >= 1.5 s between user commands (training gaps are 1-5 s)
-    time.sleep(min(seconds, 1.5) if FAST else seconds)
+    # fast mode keeps >= 3 s between user commands (training gaps are 1-5 s;
+    # at 1.5 s the ML may flag the recovery STATUS and the safe state never ends)
+    time.sleep(min(seconds, 3) if FAST else seconds)
 
 
 def banner(text):
